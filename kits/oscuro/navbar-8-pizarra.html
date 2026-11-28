@@ -1,0 +1,95 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Navbar 8 · Pizarra táctica</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Navbar 8 · Pizarra táctica. Sin barra: dos fichas de vidrio en las esquinas (escudo + nombre a la izquierda,
+   Contacto y PIZARRA a la derecha). PIZARRA abre una cancha dibujada donde cada sección es un jugador en su
+   posición; la sección activa es la ficha dorada con el 7. En desktop la pizarra cae desde el botón (origen arriba
+   a la derecha); en mobile ocupa el ancho y la cancha se pone vertical, con fichas grandes para el pulgar. */
+.glass{background:#121822e0;border:1px solid var(--line);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.corner{position:fixed;top:18px;z-index:70;display:flex;align-items:center;gap:8px}
+.cl{left:24px}.cr{right:24px}
+.chip{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px 0 8px;border-radius:12px;text-decoration:none}
+.chip img{width:34px;height:auto}
+.chip span{display:flex;flex-direction:column;line-height:1}
+.chip b{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:.05em;color:var(--ink)}
+.chip small{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-radius:12px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:transform .16s ease-out}
+.btn:active{transform:scale(.97)}
+.btn.pz{background:var(--acc2);color:var(--bg);border-color:transparent}
+.btn.pz svg{transition:transform .25s var(--ease)}
+.open .btn.pz svg{transform:rotate(45deg)}
+.corner.cl{transition:transform .3s var(--ease),opacity .2s}
+.scrolled .corner.cl{transform:translateY(-140%);opacity:0}
+/* Pizarra */
+.board{position:fixed;top:82px;right:24px;z-index:69;width:560px;border-radius:16px;padding:18px;transform-origin:100% 0;
+  transform:scale(.95) translateY(-6px);opacity:0;pointer-events:none;transition:transform .25s var(--ease),opacity .18s ease}
+.open .board{transform:none;opacity:1;pointer-events:auto}
+.bh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.bh b{font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:.04em;color:var(--ink)}
+.bh small{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.pitch{position:relative;aspect-ratio:105/68;border-radius:10px;background:
+  repeating-linear-gradient(90deg,#16301f 0 10%,#14291b 10% 20%);border:1px solid #f5f0e826;overflow:hidden}
+.pitch svg{position:absolute;inset:0;width:100%;height:100%}
+.pitch svg *{fill:none;stroke:#f5f0e840;stroke-width:1.2}
+.p{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;
+  opacity:0;transition:opacity .2s ease}
+.open .p{opacity:1}
+.p i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ink);color:var(--ink);
+  font-style:normal;font-family:var(--disp);font-size:20px;padding-top:2px;transition:transform .16s ease-out,background .2s,border-color .2s,color .2s}
+.p span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:#080c12cc;padding:3px 7px;border-radius:4px;white-space:nowrap}
+.p[aria-current] i{background:var(--acc2);border-color:var(--acc2);color:var(--bg)}
+.p[aria-current] span{color:var(--acc2)}
+.p:active i{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.p:not([aria-current]):hover i{background:var(--acc);border-color:var(--acc)}}
+.legend{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+.legend a{color:var(--ink);text-decoration:none}
+.scrim{position:fixed;inset:0;z-index:68;background:#0007;opacity:0;pointer-events:none;transition:opacity .2s}
+.open .scrim{opacity:1;pointer-events:auto}
+/* Mobile: fichas compactas, la pizarra a todo el ancho y la cancha vertical */
+.pz .t{display:inline}
+@media (max-width:760px){
+  .corner{top:12px}.cl{left:12px}.cr{right:12px}
+  .chip{height:48px;padding:0 12px 0 6px;gap:10px}.chip img{width:30px}.chip b{font-size:19px}.chip small{font-size:11px}
+  .btn{height:48px;padding:0 14px}.btn.ct{display:none}
+  .board{top:70px;left:12px;right:12px;width:auto;padding:14px;transform-origin:calc(100% - 40px) 0}
+  .pitch{aspect-ratio:68/88}
+  .pitch svg.h{display:none}
+  .p i{width:46px;height:46px;font-size:22px}
+}
+@media (min-width:761px){.pitch svg.v{display:none}}
+</style></head><body>
+<div class="corner cl"><a class="chip glass" href="#hero" aria-label="{{full}}, ir al inicio"><img src="{{crest}}" alt=""><span><b>{{full}}</b><small>{{number}} · {{position}}</small></span></a></div>
+<div class="corner cr">
+  <a class="btn ct glass" href="#contact">Contacto</a>
+  <button class="btn pz" id="pz" aria-expanded="false" aria-controls="board"><span class="t">Pizarra</span>
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2"/></svg></button>
+</div>
+<div class="scrim" id="scrim"></div>
+<nav class="board glass" id="board" aria-label="Secciones">
+  <div class="bh"><b>La pizarra</b><small id="cur">Inicio</small></div>
+  <div class="pitch" id="pitch">
+    <svg class="h" viewBox="0 0 105 68" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="101" height="64"/><line x1="52.5" y1="2" x2="52.5" y2="66"/><circle cx="52.5" cy="34" r="9.15"/><rect x="2" y="13.8" width="16.5" height="40.3"/><rect x="86.5" y="13.8" width="16.5" height="40.3"/><rect x="2" y="24.8" width="5.5" height="18.3"/><rect x="97.5" y="24.8" width="5.5" height="18.3"/></svg>
+    <svg class="v" viewBox="0 0 68 88" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="64" height="84"/><line x1="2" y1="44" x2="66" y2="44"/><circle cx="34" cy="44" r="8"/><rect x="14" y="2" width="40" height="14"/><rect x="14" y="72" width="40" height="14"/><rect x="25" y="2" width="18" height="5"/><rect x="25" y="81" width="18" height="5"/></svg>
+  </div>
+  <div class="legend"><span>Tocá una ficha para ir</span><a href="{{instagram.u}}" target="_blank" rel="noopener">{{instagram.h}}</a></div>
+</nav>
+<main id="demo"></main>
+<script src="player.js"></script><script src="kit.js"></script><script src="demo.js"></script><script src="navkit.js"></script>
+<script>
+// Posiciones en % (desktop: cancha horizontal que ataca a la derecha; mobile: vertical que ataca hacia arriba)
+const POS_H=[[10,50],[32,24],[32,76],[55,50],[76,22],[86,62]], POS_V=[[50,88],[24,68],[76,68],[50,48],[24,24],[64,13]]
+const pitch=document.getElementById('pitch'),pz=document.getElementById('pz'),curEl=document.getElementById('cur')
+pitch.insertAdjacentHTML('beforeend',NAVL.map(([l,h],i)=>`<a class="p" href="${h}" style="transition-delay:${40*i}ms"><i>${String(i+1).padStart(2,'0')}</i><span>${l}</span></a>`).join(''))
+const ps=[...pitch.querySelectorAll('.p')]
+function lay(){const v=matchMedia('(max-width:760px)').matches;ps.forEach((a,i)=>{const [x,y]=(v?POS_V:POS_H)[i]||[50,50];a.style.left=x+'%';a.style.top=y+'%'})}
+lay();addEventListener('resize',lay)
+NK.spy(h=>{ps.forEach((a,i)=>{if(a.getAttribute('href')===h){a.setAttribute('aria-current','true');a.querySelector('i').textContent=P.number;curEl.textContent=NAVL[i][0]}else{a.removeAttribute('aria-current');a.querySelector('i').textContent=String(i+1).padStart(2,'0')}})})
+NK.scroll(y=>document.body.classList.toggle('scrolled',y>innerHeight*.6&&!document.body.classList.contains('open')))
+function tog(v){document.body.classList.toggle('open',v);pz.setAttribute('aria-expanded',v)}
+pz.onclick=()=>tog(!document.body.classList.contains('open'));document.getElementById('scrim').onclick=()=>tog(false)
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){tog(false);NK.go(e)}})
+addEventListener('keydown',e=>e.key==='Escape'&&tog(false))
+NK.autoOpen(()=>tog(true))
+</script>
+<script src="bind.js"></script>
+</body></html>
