@@ -1,0 +1,88 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// DATOS DEL JUGADOR · Kit oscuro (clásico: fondo oscuro, Bebas Neue + Barlow)
+// Es el único archivo que hay que editar para adaptar las previews a otro
+// jugador (más las fotos de img/). Los textos de los HTML usan {{campo}} y las
+// listas se arman desde acá. El ejemplo cargado es el de Guido Mainero.
+// ─────────────────────────────────────────────────────────────────────────────
+window.P = {
+  // Identidad
+  first: 'Guido', last: 'Mainero', full: 'Guido Mainero', initials: 'GM',
+  number: '7', number2: '07',
+  position: 'Extremo derecho', positionShort: 'ED', positionDetail: 'extremo por la derecha',
+  nationality: 'Argentina', natCode: 'ARG', flag: 'img/bandera.webp',
+  birthPlace: 'Córdoba', birthPlaceShort: 'Córdoba, ARG',
+  foot: 'Derecho', age: '31', birthDate: '23/03/1995', height: '1.79', weight: '70',
+
+  // Club actual
+  club: 'Platense', clubFull: 'Club Atlético Platense', clubCountry: 'Argentina', clubCountryCode: 'ARG',
+  crest: 'img/escudo-actual.webp',
+  league: 'Liga Profesional · Argentina',
+  loanFrom: '',
+
+  // Textos
+  statsHook: 'La cifra que lo define: asistencias con la camiseta de Platense.',
+  zoneText: 'Juega de <b>extremo por la derecha</b>: encara, mete el centro y aparece en los goles importantes.',
+  dossierLead: 'hoy es el 7 de',
+  bio: 'Extremo cordobés surgido en Instituto. Pasó por Vélez, Defensa y Justicia, Iquique y Sarmiento. Hoy es el 7 de Platense, campeón del Apertura 2025.',
+  claim: 'El 7 de los goles importantes',
+  instagram: { user: 'guidomainero', h: '@guidomainero', u: 'https://www.instagram.com/guidomainero/' },
+  year: '2026', seasonLabel: '2026', seasonShort: '2026',
+
+  // Fotos (en img/)
+  photos: {
+    heroFront: 'img/recorte-frente.webp',  // recorte de frente
+    heroWide: 'img/hero-ancho.webp',       // foto de cancha en alta (hero de relleno de los navbar)
+    portrait: 'img/retrato.webp',          // retrato vertical (menú del Navbar 5)
+  },
+  alts: {
+    heroFront: 'Guido Mainero con la camiseta de Platense',
+    heroWide: 'Guido Mainero festeja con los puños en alto en la Copa Argentina',
+    portrait: 'Guido Mainero conduce la pelota con la camiseta blanca de Platense',
+  },
+
+  // Partidos de EJEMPLO para la preview. En React salen de useMatches / el panel /admin.
+  lastMatch: { home: 'PLA', away: 'NOB', homeName: 'Platense', awayName: "Newell's", hs: '2', as: '0', date: '22 NOV', note: 'Final' },
+  nextMatch: { home: 'PLA', away: 'EST', homeName: 'Platense', awayName: 'Estudiantes', date: '30 NOV', venue: 'Ciudad de Vicente López' },
+
+  // Temporada
+  season: [
+    { k: 'pj', l: 'Partidos', v: '77' },
+    { k: 'asis', l: 'Asistencias', v: '14', hl: true },
+    { k: 'goles', l: 'Goles', v: '9' },
+    { k: 'min', l: 'Minutos', v: "5,832'" },
+    { k: 'pases', l: 'Pases', v: '1225' },
+    { k: 'val', l: 'Valoración', v: '8.9' },
+  ],
+  attrs: [['Pase', 88], ['Visión', 91], ['Regate', 85], ['Tiro', 90], ['Resistencia', 89], ['Velocidad', 87]],
+
+  clubs: [
+    { n: 'Platense', c: 'Argentina', y: '2024 — Act.', l: 'img/escudo-actual.webp', t: ['Liga Apertura 2025'], i: '', cur: true, y0: 2024 },
+  ],
+  videos: [], gallery: [], galleryCats: [['all', 'Todas']], press: [],
+
+  social: [
+    { l: 'Instagram', h: '@guidomainero', u: 'https://www.instagram.com/guidomainero/' },
+    { l: 'Transfermarkt', h: '/guido-mainero', u: 'https://www.transfermarkt.com.ar/guido-mainero/profil/spieler/441270' },
+  ],
+  reps: [
+    { role: 'Contacto profesional', n: 'Corner Football Agency', h: '@cornerfootballagency', u: 'https://www.instagram.com/cornerfootballagency', img: '', for: 'Clubes y transferencias' },
+    { role: 'Representante', n: 'LED Sports', h: '@_ledsports', u: 'https://www.instagram.com/_ledsports/', img: 'img/led.webp', for: 'Marcas y acciones comerciales' },
+  ],
+
+  // Links del menú (los href tienen que coincidir con los id de las secciones)
+  nav: [['Inicio', '#hero'], ['Estadísticas', '#stats'], ['Videos', '#videos'], ['Galería', '#gallery'], ['Prensa', '#press'], ['Contacto', '#contact']],
+};
+
+// Alias que usan los HTML (no editar)
+(function (P) {
+  P.s = Object.fromEntries(P.season.map(s => [s.k, s.v]));
+  P.hl = P.season.find(s => s.hl) || P.season[0];
+  P.mainStat = P.hl;
+  P.clubCount = P.clubs.length;
+  P.loanText = P.loanFrom ? ', a préstamo de ' + P.loanFrom : '';
+  P.media = Math.round(P.attrs.reduce((a, [, v]) => a + v, 0) / P.attrs.length);
+  window.NAVL = P.nav; window.SEASON = P.season; window.CONTACT = { social: P.social, reps: P.reps };
+  window.CLUBS = P.clubs; window.VIDS = P.videos; window.GAL = P.gallery; window.CATS = P.galleryCats; window.PRESS = P.press;
+  window.SEASON_ORDER = keys => { const a = keys.map(k => P.season.find(s => s.k === k)).filter(Boolean); return a.concat(P.season.filter(s => !a.includes(s))); };
+  window.ATTRS = P.attrs; window.SEASON_BY = k => P.season.find(s => s.k === k) || { v: '', l: '' };
+})(window.P);

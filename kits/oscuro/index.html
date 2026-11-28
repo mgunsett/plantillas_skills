@@ -1,0 +1,74 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparador kit oscuro</title>
+<!-- Comparador del kit oscuro: elegís sección y opción, y se ve en desktop 1440 y mobile 390 (en Navbar, también con el menú abierto).
+     Se abre directo (doble clic) o publicando la salida de empaquetar.mjs junto con este archivo. -->
+<style>
+@font-face{font-family:'Bebas Neue';src:url(fonts/BebasNeue.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;src:url(fonts/BarlowCondensed-600.woff2) format('woff2')}
+:root{--bg:#F5F0E8;--panel:#FFFFFF;--line:#DDD3C2;--fg:#14110D;--muted:#6B6256;--acc:#70533F;--acc2:#9C755A;color-scheme:light;--display:'Bebas Neue',Impact,sans-serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080C12;--panel:#0F141C;--line:#232A36;--fg:#F5F0E8;--muted:#8A8F9E;--acc:#C9A84C;--acc2:#9C755A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#080C12;--panel:#0F141C;--line:#232A36;--fg:#F5F0E8;--muted:#8A8F9E;--acc:#C9A84C;--acc2:#9C755A;color-scheme:dark}
+*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:1560px;margin:0 auto;padding:28px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.k{font:600 12px/1.2 var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+h1{font:400 clamp(34px,4.4vw,56px)/1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin-top:8px;color:var(--acc)}h1 span{color:var(--acc2)}
+.tabs,.secs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.secs button{font:600 13px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:999px;cursor:pointer}
+.tabs button b{color:var(--acc2);margin-right:8px}
+.tabs button[aria-selected="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc)}.tabs button[aria-selected="true"] b{color:var(--bg)}
+.secs button[aria-selected="true"]{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+#tabs{margin-bottom:20px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.stage.three{grid-template-columns:minmax(0,1fr) 240px 240px}
+.dev{min-width:0}.dev .lbl{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.frame{position:relative;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#000}
+.frame.d{aspect-ratio:1440/900}.frame.m{aspect-ratio:390/844;border-radius:26px;border-width:6px;border-color:#2A2118}
+.frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+#mo{display:none}.three #mo{display:block}
+.info{margin-top:22px;border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+.info h2{font:400 34px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;color:var(--acc);margin-top:8px}
+.info p{color:var(--muted);line-height:1.6;margin-top:10px;max-width:72ch}
+.info ul{margin-top:10px;padding-left:18px;color:var(--muted);line-height:1.6}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:14px;line-height:1.55;color:var(--muted)}
+.note b{color:var(--fg)}
+a.open{color:var(--acc2);font:600 12px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+@media (max-width:1000px){.stage,.stage.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dev.d{grid-column:1/-1}.stage:not(.three) .dev.m{grid-column:1/-1;max-width:300px;margin:0 auto;width:100%}.info{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap">
+  <header class="top"><div><div class="k">{{full}} · rediseño · kit oscuro</div><h1><span id="h1s">Navbar</span> · <span id="cnt" style="color:inherit"></span> opciones</h1></div><div class="secs" role="tablist" id="secs" aria-label="Sección"></div></header>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Opción"></div>
+  <div class="stage" id="stage">
+    <div class="dev d"><div class="lbl"><span class="k">Desktop 1440</span><a class="open" id="openD" target="_blank">Abrir completo ↗</a></div><div class="frame d"><iframe id="fd" title="Vista desktop" width="1440" height="900"></iframe></div></div>
+    <div class="dev m"><div class="lbl"><span class="k">Mobile 390</span></div><div class="frame m"><iframe id="fm" title="Vista mobile" width="390" height="844"></iframe></div></div>
+    <div class="dev m" id="mo"><div class="lbl"><span class="k">Menú abierto</span></div><div class="frame m"><iframe id="fo" title="Vista mobile con el menú abierto" width="390" height="844"></iframe></div></div>
+  </div>
+  <section class="info" aria-live="polite"><div><div class="k" id="iNum"></div><h2 id="iTitle"></h2><p id="iDesc"></p><ul id="iList"></ul></div>
+    <div class="note" id="note"></div></section>
+</div>
+<script>
+const NOTE={_:'<b>Datos reales de Guido.</b> Fotos, escudo, contactos y números salen de su landing actual.',navbar:'<b>Probalo con scroll.</b> Abrí cada opción completa: abajo del hero hay secciones de relleno para ver el estado al bajar y cómo marca la sección activa. Los partidos del zócalo (opción 4) son de ejemplo: en la landing salen del panel <b>/admin</b>, como hoy.'}
+const SECS={
+ navbar:['Navbar',[
+  ['navbar-1-capsula','Cápsula con dorsal','Cápsula flotante y translúcida, centrada arriba. A la izquierda el 7 en un círculo marrón con MAINERO · ED; al centro los links, con una píldora que se desliza hasta la sección activa; a la derecha Contacto en dorado.',['Se esconde al bajar y vuelve al subir.','Mobile: la cápsula ocupa el ancho y el menú es una hoja que sube desde abajo, con links grandes numerados, Contacto e Instagram.']],
+  ['navbar-2-escudo','Escudo al centro','Barra a todo el ancho con el escudo de Platense y el nombre al centro, y los links repartidos a los lados. Transparente sobre el hero; al pasarlo se vuelve oscura y aparece una línea marrón y dorada abajo.',['La sección activa se subraya en dorado.','Mobile: dorsal a la izquierda, escudo al centro y un cajón lateral marrón con los links grandes y el 7 gigante de fondo.']],
+  ['navbar-3-riel','Riel lateral','Riel vertical fijo a la izquierda con las iniciales GM, el 7, un índice numerado 01 a 06 (el activo se estira y muestra el nombre al pasar el mouse), Instagram y bandera.',['Deja libre todo el ancho de arriba para el hero.','Obliga a correr el contenido 84 px a la derecha en desktop.','Mobile: cabecera mínima arriba y una barra de secciones abajo, tipo app, que sigue a la sección activa.']],
+  ['navbar-4-zocalo','Zócalo de partido','Una franja marrón arriba con el último resultado, el próximo partido y la temporada corriendo, y debajo la barra oscura con el 7 dorado, nombre, posición y club.',['Al bajar, la franja se esconde y queda solo la barra.','En React los partidos salen de useMatches (el mismo panel /admin del MatchBox).','Mobile: la franja sigue corriendo y el menú se despliega con los links en grilla y una tarjeta con los dos partidos.']],
+  ['navbar-5-indice','Índice a pantalla completa','Barra mínima (GM_7, Contacto y MENÚ) que se invierte sola sobre fondos claros u oscuros. El menú abre a pantalla completa con una cortina marrón, los links gigantes numerados y el retrato de Guido.',['Abajo de los links: Corner Football Agency, LED Sports e Instagram.','Ya tiene componente React (NavbarIndex.jsx), así que es el más rápido de implementar.','Mobile: el retrato queda arriba como portada y los links debajo.']]]],
+}
+const ORDER=Object.keys(SECS),tabs=document.getElementById('tabs'),secs=document.getElementById('secs'),stage=document.getElementById('stage')
+let sec='navbar',cur={};try{const v=JSON.parse(localStorage.getItem('kitOscuro')||'{}');if(SECS[v.sec])sec=v.sec;cur=v.cur||{}}catch(e){}
+ORDER.forEach(k=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=SECS[k][0];b.onclick=()=>pickSec(k);secs.appendChild(b)})
+function pickSec(k){sec=k;[...secs.children].forEach((b,j)=>b.setAttribute('aria-selected',ORDER[j]===k));h1s.textContent=SECS[k][0];cnt.textContent=SECS[k][1].length
+ stage.classList.toggle('three',k==='navbar');note.innerHTML=NOTE[k]||NOTE._
+ tabs.innerHTML='';SECS[k][1].forEach((o,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML='<b>'+(i+1)+'</b>'+o[1];b.onclick=()=>sel(i);tabs.appendChild(b)});sel(cur[k]||0)}
+function sel(i){cur[sec]=i;try{localStorage.setItem('kitOscuro',JSON.stringify({sec,cur}))}catch(e){}const [f,t,d,l]=SECS[sec][1][i]
+ ;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));fd.src=fm.src=openD.href=f+'.html';fo.src=sec==='navbar'?f+'.html#open':'about:blank'
+ iNum.textContent=SECS[sec][0]+' · opción '+(i+1);iTitle.textContent=t;iDesc.textContent=d;iList.innerHTML=(l||[]).map(x=>'<li>'+x+'</li>').join('');fit()}
+function fit(){[[fd,1440],[fm,390],[fo,390]].forEach(([f,w])=>{const c=f.parentElement.clientWidth;if(c)f.style.transform='scale('+(c/w)+')'})}
+new ResizeObserver(fit).observe(stage);pickSec(sec)
+</script>
+<script src="player.js"></script><script src="bind.js"></script>
+</body></html>
