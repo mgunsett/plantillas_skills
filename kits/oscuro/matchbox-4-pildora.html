@@ -1,0 +1,69 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MatchBox 4 · Píldora</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* MatchBox 4 · Píldora. Lo mínimo a la vista: una píldora abajo a la derecha con el próximo partido
+   (punto que late, siglas y fecha). Al tocarla se abre hacia arriba una tarjeta con los dos partidos,
+   que crece desde la píldora. No tapa al jugador. Mobile: la píldora va centrada abajo, a lo ancho. */
+.mb{position:fixed;right:80px;bottom:40px;z-index:5;display:flex;flex-direction:column;align-items:flex-end}
+.pill{display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 18px;border-radius:999px;border:1px solid var(--line);
+  background:#080c12e0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);
+  opacity:0;animation:in .7s var(--ease) .4s forwards;transition:transform .16s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pill:active{transform:scale(.97)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 0 #c9a84c88;animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px #c9a84c00}100%{box-shadow:0 0 0 0 #c9a84c00}}
+.pill .k{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.pill .t{display:flex;align-items:center;gap:7px;font-family:var(--disp);font-size:22px;letter-spacing:.03em;line-height:1}
+.pill .t i{font-style:normal;font-family:var(--cond);font-size:11px;font-weight:700;color:var(--gray)}
+.pill .d{display:grid;place-items:center;height:38px;padding:0 14px;border-radius:999px;background:var(--acc);color:#fff;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.pill .cr{width:22px;height:22px}
+.pill .ch{width:16px;height:16px;margin-left:-2px;transition:transform .25s var(--ease)}
+.open .pill .ch{transform:rotate(180deg)}
+/* Tarjeta */
+.card{width:340px;margin-bottom:10px;border-radius:18px;border:1px solid var(--line);background:#0b1017f2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:8px;transform-origin:100% 100%;transform:scale(.95) translateY(8px);opacity:0;pointer-events:none;transition:transform .22s var(--ease),opacity .16s ease}
+.open .card{transform:none;opacity:1;pointer-events:auto}
+.mt{padding:14px;border-radius:12px}
+.mt+.mt{background:#f5f0e808;margin-top:6px}
+.mt .k{display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+.mt .k b{color:var(--acc2);font-weight:600}
+.ln{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px}
+.ln .s{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);min-width:0}
+.ln .s.r{flex-direction:row-reverse;text-align:right}
+.ln .cr{width:30px;height:30px}
+.ln .c{font-family:var(--disp);font-size:30px;line-height:1;color:var(--ink);white-space:nowrap}
+.ln .c em{font-style:normal;color:var(--acc2)}
+.ln .c.vs{color:transparent;-webkit-text-stroke:1.1px var(--acc2);font-size:26px}
+.mt .f{margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+.mt .f b{color:var(--acc2);font-weight:600}
+@media (max-width:1100px){.mb{right:24px}}
+@media (max-width:700px){
+  .mb{left:10px;right:10px;bottom:12px;align-items:stretch}
+  .pill{justify-content:space-between;padding:0 6px 0 14px}.pill .k{display:none}
+  .card{width:auto;transform-origin:50% 100%}
+}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style></head><body>
+<div class="bgh" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/fondo-hero-m.webp"><img src="img/fondo-hero-d.webp" alt=""></picture></div>
+<section class="mb" id="mb" aria-label="Partidos">
+  <div class="card" id="card" role="region" aria-label="Último y próximo partido"></div>
+  <button class="pill" id="pill" aria-expanded="false" aria-controls="card"></button>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="mb.js"></script>
+<script>
+const L=P.lastMatch,N=P.nextMatch,hw=+L.hs>+L.as,aw=+L.as>+L.hs
+pill.innerHTML=`<span class="dot"></span><span class="k">Próximo</span><span class="t">${MB.crest(N.hc,N.home)}${N.home}<i>vs</i>${N.away}${MB.crest(N.ac,N.away)}</span><span class="d">${N.date} · ${N.time}</span><svg class="ch" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>`
+card.innerHTML=`<div class="mt"><div class="k"><span><b>${L.note}</b></span><span>${L.comp}</span></div>
+ <div class="ln"><span class="s">${MB.crest(L.hc,L.home)}${L.homeName}</span><span class="c">${hw?'<em>'+L.hs+'</em>':L.hs} - ${aw?'<em>'+L.as+'</em>':L.as}</span><span class="s r">${MB.crest(L.ac,L.away)}${L.awayName}</span></div>
+ <div class="f">${L.venue}</div></div>
+ <div class="mt"><div class="k"><span><b>● Próximo</b></span><span>${N.comp}</span></div>
+ <div class="ln"><span class="s">${MB.crest(N.hc,N.home)}${N.homeName}</span><span class="c vs">VS</span><span class="s r">${MB.crest(N.ac,N.away)}${N.awayName}</span></div>
+ <div class="f"><b>${N.date} · ${N.time}</b> · ${N.venue}</div></div>`
+function tog(v){mb.classList.toggle('open',v);pill.setAttribute('aria-expanded',v)}
+pill.onclick=()=>tog(!mb.classList.contains('open'))
+addEventListener('keydown',e=>e.key==='Escape'&&tog(false))
+document.addEventListener('click',e=>{if(!mb.contains(e.target))tog(false)})
+if(location.hash==='#open')setTimeout(()=>tog(true),500)
+</script>
+<script src="bind.js"></script>
+</body></html>

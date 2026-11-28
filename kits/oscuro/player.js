@@ -46,9 +46,9 @@ window.P = {
     portrait: 'Retrato de Guido Mainero con la camiseta blanca de Platense',
   },
 
-  // Partidos de EJEMPLO para la preview. En React salen de useMatches / el panel /admin.
-  lastMatch: { home: 'PLA', away: 'NOB', homeName: 'Platense', awayName: "Newell's", hs: '2', as: '0', date: '22 NOV', note: 'Final' },
-  nextMatch: { home: 'PLA', away: 'EST', homeName: 'Platense', awayName: 'Estudiantes', date: '30 NOV', venue: 'Ciudad de Vicente López' },
+  // Partidos (los cargados hoy en el panel /admin; la fecha del último es de ejemplo). En React salen de useMatches.
+  lastMatch: { home: 'SLO', away: 'PLA', homeName: 'San Lorenzo', awayName: 'Platense', hs: '0', as: '2', date: '23 NOV', note: 'Final', comp: 'Liga Profesional', venue: 'Estadio Pedro Bidegain', hc: 'img/esc_sanlorenzo.webp', ac: 'img/escudo-actual.webp' },
+  nextMatch: { home: 'BOC', away: 'PLA', homeName: 'Boca Juniors', awayName: 'Platense', date: '2 DIC', time: '20:00', iso: '2026-12-02T20:00:00-03:00', venue: 'Estadio Único Madre de Ciudades', comp: 'Copa Argentina', hc: '', ac: 'img/escudo-actual.webp' },
 
   // Temporada
   season: [

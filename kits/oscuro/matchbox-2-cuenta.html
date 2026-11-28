@@ -1,0 +1,62 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MatchBox 2 · Cuenta regresiva</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* MatchBox 2 · Cuenta regresiva. Panel en el lugar de la MatchBox actual (derecha, a media altura): el próximo
+   partido manda, con días, horas y minutos que bajan en vivo, los dos escudos y el estadio. Abajo, una línea
+   fina con el último resultado. Mobile: tarjeta a todo el ancho abajo, con la cuenta en una fila. */
+.cd{position:fixed;right:80px;top:60%;z-index:5;width:330px;transform:translateY(-50%);border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  background:#080c12d9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;animation:in .8s var(--ease) .3s forwards}
+@keyframes in{from{opacity:0;transform:translate(16px,-50%)}to{opacity:1;transform:translateY(-50%)}}
+.cd:before{content:"";position:absolute;left:0;top:0;width:40px;height:3px;background:var(--acc)}
+.hd{display:flex;justify-content:space-between;padding:16px 20px 0;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.hd b{color:var(--acc2);font-weight:600}
+.teams{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 4px}
+.tm{display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;text-align:center}
+.tm .cr{width:44px;height:44px}.tm .sig{font-size:13px}
+.tm .nm{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);line-height:1.15}
+.vs{font-family:var(--disp);font-size:30px;color:transparent;-webkit-text-stroke:1.2px var(--acc2)}
+.clock{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.clock div{display:flex;flex-direction:column;align-items:center;padding:12px 0}
+.clock div+div{border-left:1px solid var(--line)}
+.clock b{font-family:var(--disp);font-weight:400;font-size:46px;line-height:.9;color:var(--ink);font-variant-numeric:tabular-nums}
+.clock small{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);margin-top:4px}
+.where{padding:12px 20px 16px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.where b{color:var(--acc2);font-weight:600}
+.last{display:flex;align-items:center;gap:10px;padding:12px 20px;background:#f5f0e80a;border-top:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+.last .cr{width:20px;height:20px}
+.last b{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:.02em;color:var(--ink);line-height:1}
+.last em{margin-left:auto;font-style:normal;color:var(--acc2)}
+@media (max-width:1100px){.cd{right:24px}}
+@media (max-width:700px){
+  .cd{left:10px;right:10px;top:auto;bottom:12px;width:auto;transform:none;animation-name:inm}
+  @keyframes inm{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .hd{padding:12px 14px 0;font-size:11px}
+  .main{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px}
+  .teams{padding:10px 0 0 14px;gap:8px}.tm{width:auto}.tm .nm{display:none}.tm .cr{width:34px;height:34px}.vs{font-size:22px}
+  .clock{margin:10px 14px 0 4px;border:0}.clock div{padding:6px 0}.clock b{font-size:34px}.clock small{font-size:10px}
+  .where{padding:6px 14px 10px;font-size:11px}
+  .last{padding:9px 14px;font-size:11px}.last b{font-size:19px}
+}
+</style></head><body>
+<div class="bgh" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/fondo-hero-m.webp"><img src="img/fondo-hero-d.webp" alt=""></picture></div>
+<section class="cd" aria-label="Próximo partido">
+  <div class="hd"><span><b>●</b> Próximo partido</span><span id="comp"></span></div>
+  <div class="main"><div class="teams" id="teams"></div>
+  <div class="clock" role="timer" aria-live="off"><div><b id="dd">0</b><small>Días</small></div><div><b id="hh">00</b><small>Horas</small></div><div><b id="mm">00</b><small>Min</small></div></div></div>
+  <div class="where" id="where"></div>
+  <div class="last" id="last"></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="mb.js"></script>
+<script>
+const L=P.lastMatch,N=P.nextMatch
+comp.textContent=N.comp
+teams.innerHTML=`<div class="tm">${MB.crest(N.hc,N.home)}<span class="nm">${N.homeName}</span></div><span class="vs">VS</span><div class="tm">${MB.crest(N.ac,N.away)}<span class="nm">${N.awayName}</span></div>`
+where.innerHTML=`<b>${N.date} · ${N.time}</b> · ${N.venue}`
+last.innerHTML=`<span>Último</span>${MB.crest(L.hc,L.home)}<b>${L.home} ${L.hs}-${L.as} ${L.away}</b>${MB.crest(L.ac,L.away)}<em>${L.note}</em>`
+// Cuenta regresiva: con iso (fecha y hora del partido). En React sale del panel /admin.
+const T=new Date(N.iso).getTime(),pad=n=>String(n).padStart(2,'0')
+function tick(){const ms=Math.max(0,T-Date.now()),m=Math.floor(ms/6e4);dd.textContent=Math.floor(m/1440);hh.textContent=pad(Math.floor(m/60)%24);mm.textContent=pad(m%60)}
+tick();setInterval(tick,15000)
+</script>
+<script src="bind.js"></script>
+</body></html>

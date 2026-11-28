@@ -18,7 +18,7 @@ if (!kitArg) { console.error('Uso: node previews/empaquetar.mjs <kit> [salida] [
 const KIT = path.resolve(kitArg)
 const KIT_NAME = path.basename(KIT)
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
-const SECCIONES = { navbar: '00-navbar', hero: '01-hero', stats: '03-estadisticas', videos: '04-videos', galeria: '05-galeria', prensa: '06-prensa', contacto: '07-contacto', footer: '08-footer', clubes: '09-clubes' }
+const SECCIONES = { navbar: '00-navbar', hero: '01-hero', matchbox: '01-hero', stats: '03-estadisticas', videos: '04-videos', galeria: '05-galeria', prensa: '06-prensa', contacto: '07-contacto', footer: '08-footer', clubes: '09-clubes' }
 const MIME = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', woff2: 'font/woff2' }
 const ASSET_RX = /(?:img|fonts)\/[\w.-]+\.(?:webp|png|jpe?g|svg|woff2)/g
 
