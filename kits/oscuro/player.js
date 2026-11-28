@@ -30,14 +30,20 @@ window.P = {
 
   // Fotos (en img/)
   photos: {
-    heroFront: 'img/recorte-frente.webp',  // recorte de frente
-    heroWide: 'img/hero-ancho.webp',       // foto de cancha en alta (hero de relleno de los navbar)
-    portrait: 'img/retrato.webp',          // retrato vertical (menú del Navbar 5)
+    heroFront: 'img/recorte-frente.webp',  // recorte de frente (Hero 2)
+    heroBall: 'img/recorte-frente.webp',   // recorte con la pelota (Hero 1)
+    heroCelebrate: 'img/recorte-frente.webp', // recorte de cuerpo entero (Hero 6)
+    heroBack: 'img/recorte-espalda.webp',  // recorte de espaldas con el dorsal (Hero 7)
+    heroWide: 'img/hero-ancho.webp',       // foto de cancha en alta (Hero 3 y navbars)
+    portrait: 'img/retrato.webp',          // retrato vertical (Hero 5 y menú del Navbar 5)
   },
   alts: {
     heroFront: 'Guido Mainero con la camiseta de Platense',
     heroWide: 'Guido Mainero festeja con los puños en alto en la Copa Argentina',
-    portrait: 'Guido Mainero conduce la pelota con la camiseta blanca de Platense',
+    heroBall: 'Guido Mainero con la pelota y la camiseta blanca de Platense',
+    heroCelebrate: 'Guido Mainero con la camiseta blanca de Platense',
+    heroBack: 'Guido Mainero de espaldas con el 7 de Platense',
+    portrait: 'Retrato de Guido Mainero con la camiseta blanca de Platense',
   },
 
   // Partidos de EJEMPLO para la preview. En React salen de useMatches / el panel /admin.
