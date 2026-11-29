@@ -1,0 +1,103 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clubes 7 · Color de club</title>
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{background:var(--bg)}
+/* Clubes 7 · Color de club (basada en Smoothie Slider, MotionSites). Cada club inunda la pantalla con el color de
+   su camiseta: el nombre enorme atrás, el escudo grande al centro y las piezas flotando a distintas profundidades
+   (años, vínculo, país y dos escudos desenfocados en las esquinas). Al cambiar, el club nuevo entra como un panel
+   que barre desde el costado mientras el anterior se corre; cada capa se mueve a su velocidad. Arranca en el actual. */
+.c7{position:relative;height:calc(100 * var(--sv));min-height:620px;overflow:hidden;background:var(--bg);user-select:none;touch-action:pan-y}
+.sl{position:absolute;inset:0;background:var(--b);color:var(--fg);clip-path:inset(0 0 0 100%)}
+.sl.on{clip-path:inset(0)}
+.sl .ly{position:absolute;inset:0}
+.word{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);font-family:var(--disp);font-size:min(var(--wf),48vh);line-height:.8;letter-spacing:.01em;white-space:nowrap;color:var(--fg);opacity:.92}
+.crest{position:absolute;left:50%;top:50%;width:min(36vh,30vw);aspect-ratio:1;transform:translate(-50%,-46%)}
+.crest>div{width:100%;height:100%;border-radius:50%;background:#f5f0e8;display:grid;place-items:center;box-shadow:0 40px 80px #0000006b,0 8px 18px #00000040;animation:bob 6s ease-in-out infinite}
+.crest img{width:72%;height:72%;object-fit:contain}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.blur{position:absolute;width:min(30vh,22vw);aspect-ratio:1;border-radius:50%;background:#f5f0e8;display:grid;place-items:center;filter:blur(9px);opacity:.55}
+.blur img{width:70%;height:70%;object-fit:contain}
+.blur.bl{left:-5vw;bottom:-8vh}.blur.tr{right:-4vw;top:16vh;width:min(22vh,16vw)}
+.chip{position:absolute;display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:12px;background:var(--chip);border:1px solid var(--chipb);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chip small{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.chip b{font-family:var(--disp);font-weight:400;font-size:clamp(22px,2vw,32px);line-height:1;letter-spacing:.02em}
+.chip.yr{left:17%;top:24%}.chip.vn{right:16%;top:30%}.chip.ps{right:21%;bottom:22%}.chip.tt{left:15%;bottom:24%;background:var(--acc2);color:#0b0f15;border-color:transparent}
+.ui{position:absolute;inset:0;z-index:5;pointer-events:none;color:var(--uic,#fff);transition:color .6s ease}
+.ui>*{pointer-events:auto}
+.ui .hd{position:absolute;left:60px;top:44px}
+.ui .hd .k{font-size:13px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;opacity:.8}
+.ui .hd h2{font-size:clamp(40px,4vw,60px);line-height:.9;margin-top:6px}
+.ui .ix{position:absolute;right:60px;top:52px;font-size:14px;font-weight:700;letter-spacing:.24em}
+.ui .ft{position:absolute;left:0;right:0;bottom:32px;display:flex;justify-content:space-between;align-items:center;padding:0 48px}
+.ui .nm{font-size:14px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;text-align:center}
+.ui .dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.ui .dots button{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35;padding:0;transition:opacity .3s,width .3s}
+.ui .dots button[aria-current=true]{opacity:1;width:22px;border-radius:4px}
+.ui .ar{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;color:inherit;transition:transform .16s ease-out,background .2s}
+.ui .ar:active{transform:scale(.94)}.ui .ar:disabled{opacity:.3}
+.ui .ar svg{width:34px;height:14px}
+.ui,.ui *{text-shadow:0 1px 6px #00000026}
+@media (hover:hover) and (pointer:fine){.ui .ar:not(:disabled):hover{background:#ffffff1f}}
+@media (max-width:820px){
+  .ui .hd{left:20px;top:28px}.ui .ix{right:20px;top:34px}
+  .ui .ft{padding:0 10px;bottom:22px}
+  .word{top:37%;font-size:min(var(--wfm),40vh);transform:translate(-50%,-50%)}
+  .crest{top:61%;width:min(50vw,28vh);transform:translate(-50%,-50%)}
+  .blur{width:40vw}.blur.tr{width:26vw}
+  .chip{padding:9px 12px}.chip b{font-size:22px}.chip small{font-size:11px}
+  .chip.yr{left:5%;top:19%}.chip.vn{right:5%;top:21%}.chip.ps{right:6%;bottom:18%}.chip.tt{left:5%;bottom:17%;max-width:46%}
+  .chip.tt b{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.crest>div{animation:none}}
+</style></head><body>
+<section class="c7" id="clubes" aria-roledescription="carrusel" aria-label="Clubes de {{full}}">
+  <div id="slides"></div>
+  <div class="ui" id="ui">
+    <div class="hd"><div class="k">Trayectoria · {{clubCount}} clubes</div><h2>Clubes</h2></div>
+    <div class="ix" id="ix"></div>
+    <div class="ft">
+      <button class="ar" id="prev" aria-label="Club anterior"><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M33 7H2M8 1L2 7l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div><div class="nm" id="nm" aria-live="polite"></div><div class="dots" id="dots"></div></div>
+      <button class="ar" id="next" aria-label="Club siguiente"><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M1 7h31M26 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    </div>
+  </div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+// Del debut al actual. El color de fondo sale de la camiseta: si es blanca, se usa su detalle (rayas, banda, V).
+const L=[...CLUBS].reverse().sort((a,b)=>(!!a.cur-!!b.cur)||(a.y0-b.y0)),n=L.length
+const lum=h=>{const c=h.replace('#','').match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+const pad=i=>String(i+1).padStart(2,'0')
+const S=L.map(c=>{const k=c.kit||{base:'#2a2f3a',alt:'#3a404c'},b=lum(k.base)>.7?k.alt:k.base,light=lum(b)>.45
+ return{c,b,fg:light?'#0b0f15':'#ffffff',chip:light?'#0b0f1514':'#ffffff1f',chipb:light?'#0b0f1526':'#ffffff33'}})
+slides.innerHTML=S.map(({c,b,fg,chip,chipb},i)=>{const len=c.n.length
+ return `<div class="sl" data-i="${i}" aria-hidden="true" style="--b:${b};--fg:${fg};--chip:${chip};--chipb:${chipb};--wf:${(150/Math.max(len,5)).toFixed(1)}vw;--wfm:${(185/Math.max(len,5)).toFixed(1)}vw">
+  <div class="ly" data-d="1.35"><div class="blur bl"><img src="${c.l}" alt=""></div><div class="blur tr"><img src="${c.l}" alt=""></div></div>
+  <div class="ly" data-d=".55"><div class="word">${c.n.toUpperCase()}</div></div>
+  <div class="ly" data-d="1"><div class="crest"><div><img src="${c.l}" alt="Escudo de ${c.n}"></div></div></div>
+  <div class="ly" data-d="1.2"><div class="chip yr"><small>Años</small><b>${c.y}</b></div><div class="chip vn"><small>Vínculo</small><b>${c.cur?'Actual':c.i||'Pase'}</b></div></div>
+  <div class="ly" data-d=".8"><div class="chip ps"><small>País</small><b>${c.c}</b></div>${c.t&&c.t.length?`<div class="chip tt"><small>Campeón</small><b>${c.t[0]}</b></div>`:''}</div>
+ </div>`}).join('')
+const SL=[...slides.children]
+dots.innerHTML=S.map(({c},i)=>`<button aria-label="${c.n}, ${c.y}"></button>`).join('');const DT=[...dots.children]
+let cur=-1,busy=false
+const E='cubic-bezier(.77,0,.18,1)',reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+function ui(i){const s=S[i];document.getElementById('ui').style.setProperty('--uic',s.fg);nm.textContent=s.c.n+' · '+s.c.y;ix.textContent=pad(i)+' / '+String(n).padStart(2,'0')
+ DT.forEach((d,j)=>d.setAttribute('aria-current',j===i));prev.disabled=i===0;next.disabled=i===n-1
+ SL.forEach((el,j)=>el.setAttribute('aria-hidden',j!==i))}
+function go(i){i=Math.max(0,Math.min(n-1,i));if(i===cur||busy)return
+ const old=SL[cur],nw=SL[i],dir=i>cur?1:-1,first=cur<0;cur=i;ui(i)
+ if(first||reduce){SL.forEach(s=>{s.classList.remove('on');s.style.zIndex=0});nw.classList.add('on');nw.style.zIndex=1;return}
+ busy=true;SL.forEach(s=>s.style.zIndex=s===old?1:0);nw.style.zIndex=2;nw.classList.add('on')
+ const D=1100,from=dir>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'
+ nw.animate([{clipPath:from},{clipPath:'inset(0 0 0 0)'}],{duration:D,easing:E})
+ // Paralaje: cada capa entra/sale a su velocidad
+ nw.querySelectorAll('.ly').forEach(l=>l.animate([{transform:`translateX(${dir*28*l.dataset.d}vw)`},{transform:'none'}],{duration:D,easing:E}))
+ old.querySelectorAll('.ly').forEach(l=>l.animate([{transform:'none'},{transform:`translateX(${-dir*16*l.dataset.d}vw)`}],{duration:D,easing:E}))
+ setTimeout(()=>{old.classList.remove('on');busy=false},D)}
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);DT.forEach((d,j)=>d.onclick=()=>go(j))
+const sec=document.getElementById('clubes')
+sec.tabIndex=-1;addEventListener('keydown',e=>{const r=sec.getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5){if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)}})
+let x0=null;sec.addEventListener('pointerdown',e=>x0=e.clientX);sec.addEventListener('pointerup',e=>{if(x0!=null&&Math.abs(e.clientX-x0)>50)go(cur+(e.clientX<x0?1:-1));x0=null})
+go(L.findIndex(c=>c.cur)>=0?L.findIndex(c=>c.cur):n-1)
+</script>
+</body></html>
