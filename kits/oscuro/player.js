@@ -71,6 +71,13 @@ window.P = {
     { n: 'Vélez Sarsfield', kit: { base: '#F3F0EA', alt: '#1C4A96', pat: 'v' }, c: 'Argentina', y: '2018 — 2020', l: 'img/esc_velez.webp', t: [], i: '', y0: 2018 },
     { n: 'Instituto', kit: { base: '#F3F0EA', alt: '#D21F26', pat: 'stripes' }, c: 'Argentina', y: '2014 — 2017', l: 'img/esc_instituto.webp', t: [], i: 'Debut', y0: 2014 },
   ],
+  // Video principal (YouTube) y 3 reels de Instagram. Los reels llevan el link al posteo (u) y una portada (img).
+  highlight: { yt: 'rxANUne9Bzg', t: 'Highlights 2026', d: '0:46', src: 'Platense · Temporada 2026', img: 'img/v-highlight.webp', pos: '50% 30%' },
+  reels: [
+    { t: 'Festejo con la tribuna', tag: 'Liga Profesional', img: 'img/v-reel1.webp', pos: '50% 35%', u: 'https://www.instagram.com/guidomainero/' },
+    { t: 'Conducción a toda velocidad', tag: 'Copa Libertadores', img: 'img/v-reel2.webp', pos: '45% 40%', u: 'https://www.instagram.com/guidomainero/' },
+    { t: 'Remate de chilena', tag: 'Liga Profesional', img: 'img/v-reel3.webp', pos: '50% 30%', u: 'https://www.instagram.com/guidomainero/' },
+  ],
   videos: [], gallery: [], galleryCats: [['all', 'Todas']], press: [],
 
   social: [
@@ -95,7 +102,7 @@ window.P = {
   P.loanText = P.loanFrom ? ', a préstamo de ' + P.loanFrom : '';
   P.media = Math.round(P.attrs.reduce((a, [, v]) => a + v, 0) / P.attrs.length);
   window.NAVL = P.nav; window.SEASON = P.season; window.CONTACT = { social: P.social, reps: P.reps };
-  window.CLUBS = P.clubs; window.VIDS = P.videos; window.GAL = P.gallery; window.CATS = P.galleryCats; window.PRESS = P.press;
+  window.CLUBS = P.clubs; window.VIDS = P.videos; window.HL = P.highlight; window.REELS = P.reels; window.GAL = P.gallery; window.CATS = P.galleryCats; window.PRESS = P.press;
   window.SEASON_ORDER = keys => { const a = keys.map(k => P.season.find(s => s.k === k)).filter(Boolean); return a.concat(P.season.filter(s => !a.includes(s))); };
   window.ATTRS = P.attrs; window.SEASON_BY = k => P.season.find(s => s.k === k) || { v: '', l: '' };
 })(window.P);
