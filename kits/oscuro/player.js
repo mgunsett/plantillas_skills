@@ -66,7 +66,7 @@ window.P = {
     { n: 'Platense', kit: { base: '#F3F0EA', alt: '#4A2E1F', pat: 'band' }, c: 'Argentina', y: '2024 — Act.', l: 'img/escudo-actual.webp', t: ['Liga Apertura 2025'], i: '', cur: true, y0: 2024 },
     { n: 'Instituto', kit: { base: '#F3F0EA', alt: '#D21F26', pat: 'stripes' }, c: 'Argentina', y: '2024', l: 'img/esc_instituto.webp', t: [], i: '', y0: 2024 },
     { n: 'Sarmiento', kit: { base: '#0A6E3C', alt: '#F3F0EA', pat: 'trim' }, c: 'Argentina', y: '2021 — 2023', l: 'img/esc_sarmiento.webp', t: [], i: '', y0: 2021 },
-    { n: 'Dep. Iquique', kit: { base: '#4FB0E5', alt: '#F3F0EA', pat: 'trim' }, c: 'Chile', y: '2021', l: 'img/esc_iquique.webp', t: [], i: 'Préstamo', y0: 2021 },
+    { n: 'Dep. Iquique', g: 'img/esc_iquique_ghost.webp', kit: { base: '#4FB0E5', alt: '#F3F0EA', pat: 'trim' }, c: 'Chile', y: '2021', l: 'img/esc_iquique.webp', t: [], i: 'Préstamo', y0: 2021 },
     { n: 'Defensa y Justicia', kit: { base: '#F3CF13', alt: '#0B7A3B', pat: 'trim' }, c: 'Argentina', y: '2020', l: 'img/esc_defensa.webp', t: [], i: 'Préstamo', y0: 2020 },
     { n: 'Vélez Sarsfield', kit: { base: '#F3F0EA', alt: '#1C4A96', pat: 'v' }, c: 'Argentina', y: '2018 — 2020', l: 'img/esc_velez.webp', t: [], i: '', y0: 2018 },
     { n: 'Instituto', kit: { base: '#F3F0EA', alt: '#D21F26', pat: 'stripes' }, c: 'Argentina', y: '2014 — 2017', l: 'img/esc_instituto.webp', t: [], i: 'Debut', y0: 2014 },

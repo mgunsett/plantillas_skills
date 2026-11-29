@@ -6,7 +6,7 @@ html,body{background:var(--bg)}
    club actual de izquierda a derecha, con el escudo de cada club como parada sobre una línea que se va pintando
    de dorado hasta hoy. Cada parada tiene una tarjeta alta con los años en grande, el nombre, el país, el vínculo,
    los títulos y el escudo gigante de fondo. Abajo, una regla con los años y la barra de avance del carril.
-   Arranca mostrando el club actual. Entrada: la línea se dibuja y las tarjetas suben en orden. */
+   Entrada: la línea se dibuja y las tarjetas suben en orden. */
 .c8 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
 .c8 .sh{margin-bottom:0}
 .sum{display:flex;gap:28px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
@@ -23,7 +23,7 @@ html,body{background:var(--bg)}
 .rail.drag{cursor:grabbing;scroll-snap-type:none}
 .row{position:relative;display:flex;gap:28px;width:max-content;padding:0 0 10px}
 .line{position:absolute;left:0;right:0;top:56px;height:2px;background:#f5f0e81f}
-.line i{position:absolute;inset:0;background:linear-gradient(90deg,#9c755a 0%,var(--acc2) 100%);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.65,0,.35,1) .2s}
+.line i{position:absolute;inset:0;background:linear-gradient(90deg,var(--acc2) 0%,#9c755a 100%);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.65,0,.35,1) .2s}
 .in .line i{transform:scaleX(var(--p,1))}
 .st{position:relative;flex:none;width:clamp(300px,26vw,380px);scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;
   opacity:0;translate:0 26px;transition:opacity .7s ease,translate .9s var(--ease);transition-delay:calc(.3s + var(--i) * 90ms)}
@@ -85,12 +85,12 @@ html,body{background:var(--bg)}
   <div class="prog"><i id="bar"></i></div>
 </section>
 <script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
-// Del debut (izquierda) al club actual (derecha)
-const L=[...CLUBS].reverse().sort((a,b)=>(!!a.cur-!!b.cur)||(a.y0-b.y0)),n=L.length
+// Del club actual (izquierda) al debut (derecha)
+const L=[...CLUBS].sort((a,b)=>(!!b.cur-!!a.cur)||(b.y0-a.y0)),n=L.length
 const CUP='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v4M8 20h8"/></svg>'
 row.insertAdjacentHTML('beforeend',L.map((c,i)=>`<article class="st${c.cur?' cur':''}" style="--i:${i}">
   <div class="node"><img src="${c.l}" alt="Escudo de ${c.n}"></div>
-  <div class="card">${c.cur?'<span class="now">Actual</span>':''}<img class="ghost" src="${c.l}" alt="">
+  <div class="card">${c.cur?'<span class="now">Actual</span>':''}<img class="ghost" src="${c.g||c.l}" alt="">
     <div class="yr tab">${c.y}</div><h3 class="nm">${c.n}</h3>
     <div class="meta"><span>${c.c}</span>${c.i?`<span class="v">${c.i}</span>`:''}</div>
     ${c.t&&c.t.length?`<div class="tt">${CUP}<div><b>Campeón</b><span>${c.t.join(' · ')}</span></div></div>`:''}
@@ -114,8 +114,6 @@ rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=t
 addEventListener('pointermove',e=>{if(!down)return;if(Math.abs(e.clientX-x0)>4){moved=true;rail.classList.add('drag')}rail.scrollLeft=s0-(e.clientX-x0)})
 addEventListener('pointerup',()=>{if(down){down=false;rail.classList.remove('drag')}})
 ruler();
-// Arranca mostrando el club actual
-const cur=row.querySelector('.st.cur');if(cur)rail.scrollLeft=cur.offsetLeft-(rail.clientWidth-cur.offsetWidth)/2
 upd()
 const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){rail.classList.add('in');io.disconnect()}},{threshold:.2});io.observe(rail)
 </script>
