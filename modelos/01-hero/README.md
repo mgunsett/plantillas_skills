@@ -82,3 +82,18 @@ Seis opciones en paleta clara (blanco, azul del club y rojo) con tipografía Nip
   - **Datos extra en `playerData`:** `heroCutout`, `heroCutoutAlt` y `country` (por ejemplo, 'Perú'; `nationality` queda para el gentilicio).
   - **Montaje:** el hero mide `100svh` (mínimo 640 px en desktop y 780 en mobile) y no es sticky. Si venías del hero del starter, sacá el `mt="-100vh"` de `App.jsx`.
   - **Pendiente:** con el celular en horizontal usa el diseño mobile y ocupa casi dos pantallas.
+
+## MatchBox del kit oscuro (diseñadas para Guido Mainero)
+
+Seis opciones armadas sobre el hero real de la landing (`kits/oscuro/matchbox-*.html`, fondo en `img/fondo-hero-*.webp`). Usan los partidos de `player.js` (`lastMatch`, `nextMatch`) y, si un equipo no tiene escudo, su sigla en un círculo.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| O1 | Zócalo de TV | Alternativa | [html](previews/oscuro-1-zocalo.html) |
+| O2 | Cuenta regresiva | Alternativa (necesita fecha y hora completas en el panel) | [html](previews/oscuro-2-cuenta.html) |
+| O3 | Dos entradas | Alternativa | [html](previews/oscuro-3-tickets.html) |
+| O4 | Píldora | Alternativa | [html](previews/oscuro-4-pildora.html) |
+| O5 | Tarjeta doble | Alternativa | [html](previews/oscuro-5-doble.html) |
+| O6 | **Tarjeta en filas** | ✅ Aplicado en Guido Mainero | [html](previews/oscuro-6-filas.html) |
+
+- **O6 · React:** [`react/MatchBoxFilas.jsx`](react/MatchBoxFilas.jsx). Reemplaza al `MatchBox.jsx` del starter con la misma API (`variant="float"` en desktop, `variant="strip"` en mobile) y usa `useMatches`. Tema: `brand.amber` (filete y ganador), `brand.bone`, `brand.gray` y `brand.dark`. Las siglas salen de una tabla de equipos argentinos y, si no está, de las 3 primeras letras; si el escudo no carga, muestra la sigla.
