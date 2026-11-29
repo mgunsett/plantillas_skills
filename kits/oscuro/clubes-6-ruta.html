@@ -1,0 +1,119 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clubes 6 · Ruta</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Clubes 6 · Ruta. La carrera dibujada como un recorrido de viaje: cada club es una parada en la ciudad de su
+   estadio, unidas en orden por una línea dorada, con los kilómetros de cada tramo y el total. Sin contorno de
+   países: una cuadrícula de latitud y longitud, la cordillera marcada y los nombres de Argentina y Chile.
+   Al pasar por un club de la lista se ilumina su parada. Entrada: la ruta se dibuja y las paradas aparecen en orden. */
+.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.map{position:relative;border:1px solid var(--line);border-radius:16px;background:radial-gradient(80% 60% at 70% 75%,#151c27,var(--bg2));overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.gr line{stroke:#f5f0e80f;stroke-width:1}
+.gr text{fill:#8a8f9e99;font:600 calc(10px * var(--z,1)) var(--cond);letter-spacing:.12em}
+.cty{fill:#f5f0e814;font-family:var(--disp);letter-spacing:.3em}
+.sea{fill:#8a8f9e66;font:500 12px var(--cond);letter-spacing:.3em;text-transform:uppercase}
+.andes{fill:none;stroke:#f5f0e83d;stroke-width:1.2;stroke-dasharray:1 5;stroke-linecap:round}
+.andes-t{fill:#8a8f9e99;font:600 10px var(--cond);letter-spacing:.28em;text-transform:uppercase}
+.route{fill:none;stroke:var(--acc2);stroke-width:calc(2px * var(--z,1));stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.2s cubic-bezier(.65,0,.35,1) .2s}
+.on .route{stroke-dashoffset:0}
+.dot{fill:var(--bg);stroke:var(--acc2);stroke-width:2}
+.lead{stroke:#f5f0e84d;stroke-width:1}
+.stop{opacity:0;transition:opacity .4s ease;transition-delay:calc(.3s + var(--i) * 300ms)}
+.on .stop{opacity:1}
+.bd circle{fill:var(--surf);stroke:#f5f0e859;stroke-width:1;transition:fill .2s,stroke .2s}
+.bd text{fill:var(--ink);font:700 calc(13px * var(--z,1)) var(--cond);letter-spacing:.04em}
+.bd.cur circle{fill:var(--acc);stroke:var(--acc)}
+.bd.hi circle{fill:var(--acc2);stroke:var(--acc2)}.bd.hi text{fill:var(--bg)}
+.lbl{fill:var(--ink);font:700 calc(12px * var(--z,1)) var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.lbl tspan{fill:var(--gray);font-weight:600}
+/* Lista */
+.tot{display:flex;align-items:baseline;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.tot b{font-family:var(--disp);font-weight:400;font-size:clamp(56px,5.6vw,92px);line-height:.85;color:var(--acc2)}
+.tot span{font-size:14px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gray);line-height:1.3}
+.tot span em{font-style:normal;color:var(--ink)}
+ol{list-style:none}
+.it{display:grid;grid-template-columns:30px 40px 1fr auto;gap:14px;align-items:center;padding:13px 10px 13px 0;border-bottom:1px solid var(--line);
+  opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .7s var(--ease),background .2s;transition-delay:calc(.4s + var(--i) * 300ms),calc(.4s + var(--i) * 300ms),0s}
+.on .it{opacity:1;transform:none}
+.it .no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid #f5f0e859;font-size:13px;font-weight:700}
+.it img{width:36px;height:36px;object-fit:contain}
+.it b{display:block;font-size:17px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
+.it small{display:block;margin-top:3px;font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--gray)}
+.it .km{text-align:right;font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--gray);white-space:nowrap}
+.it .km i{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2);margin-top:3px}
+.it.cur .no{background:var(--acc);border-color:var(--acc)}
+.it.cur b{color:var(--acc2)}
+.it.hi{background:linear-gradient(90deg,transparent,#c9a84c14)}
+@media (hover:hover) and (pointer:fine){.it{cursor:default}}
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr;gap:28px}
+  .it{grid-template-columns:28px 34px 1fr auto;gap:12px;padding:12px 0}
+  .it img{width:32px;height:32px}.it b{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.route,.stop,.it{transition:none}}
+</style></head><body>
+<section class="sec" id="clubes">
+  <div class="sh"><div class="k">Trayectoria · {{clubCount}} clubes</div><h2>Clubes</h2></div>
+  <div class="wrap" id="wrap">
+    <div class="map"><svg id="map" role="img"></svg></div>
+    <div><div class="tot"><b class="tab" id="km"></b><span>kilómetros<br>de <em id="from"></em> a <em id="to"></em></span></div><ol id="list"></ol></div>
+  </div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+// Paradas en orden: del debut al club actual
+const S=[...CLUBS].reverse().sort((a,b)=>(!!a.cur-!!b.cur)||(a.y0-b.y0)).filter(c=>c.geo)
+// Proyección simple (equirectangular corregida por la latitud media) sobre el recuadro de las paradas
+const lats=S.map(c=>c.geo[0]),lons=S.map(c=>c.geo[1])
+const B={n:Math.max(...lats)+1.6,s:Math.min(...lats)-1.8,w:Math.min(...lons)-2.4,e:Math.max(...lons)+(innerWidth<700?11.5:7.6)}
+const K=Math.cos((B.n+B.s)/2*Math.PI/180),U=36,W=(B.e-B.w)*K*U,H=(B.n-B.s)*U
+const PJ=([la,lo])=>[(lo-B.w)*K*U,(B.n-la)*U]
+const map=document.getElementById('map');map.setAttribute('viewBox',`0 0 ${W.toFixed(1)} ${H.toFixed(1)}`)
+// Distancia real entre ciudades (haversine)
+const rad=d=>d*Math.PI/180,hav=(a,b)=>{const dLa=rad(b[0]-a[0]),dLo=rad(b[1]-a[1]),h=Math.sin(dLa/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLo/2)**2;return 2*6371*Math.asin(Math.sqrt(h))}
+const legs=S.map((c,i)=>i?hav(S[i-1].geo,c.geo):0),total=legs.reduce((a,b)=>a+b,0)
+const fmt=n=>Math.round(n).toLocaleString('es-AR')
+let g=''
+// Cuadrícula cada 2°
+for(let la=Math.ceil(B.s/2)*2;la<=B.n;la+=2){const y=PJ([la,0])[1];g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}"/><text x="8" y="${y-5}">${-la}°S</text>`}
+for(let lo=Math.ceil(B.w/2)*2;lo<=B.e;lo+=2){const x=PJ([0,lo])[0];g+=`<line y1="0" y2="${H}" x1="${x}" x2="${x}"/><text x="${x+5}" y="${H-8}">${-lo}°O</text>`}
+let s=`<g class="gr">${g}</g>`
+// Cordillera (trazo aproximado del límite con Chile) y rótulos
+const AN=[[-17,-69.5],[-19,-68.9],[-21,-68.2],[-22.8,-67.2],[-24,-68.4],[-25.5,-68.5],[-27,-68.6],[-28.5,-69.3],[-30,-70],[-31.5,-70.2],[-33,-70],[-34.5,-70.3],[-36.5,-70.9],[-38,-71]]
+s+=`<path class="andes" id="andes" d="M${AN.map(p=>PJ(p).map(v=>v.toFixed(1)).join(' ')).join(' L')}"/>`
+const[ax,ay]=PJ([-26.2,-68.9]);s+=`<text class="andes-t" transform="translate(${ax} ${ay}) rotate(82)">Cordillera de los Andes</text>`
+const[cx,cy]=PJ([-27.5,-71.4]);s+=`<text class="cty" font-size="34" transform="translate(${cx} ${cy}) rotate(-90)" text-anchor="middle">CHILE</text>`
+const[gx,gy]=PJ([-27.6,-63.4]);s+=`<text class="cty" font-size="52" x="${gx}" y="${gy}" text-anchor="middle">ARGENTINA</text>`
+const[ox,oy]=PJ([-29.5,B.e-.4]);s+=`<text class="sea" x="${ox}" y="${oy}" text-anchor="end">Océano Atlántico</text>`
+// Ruta: curvas suaves entre paradas
+const pts=S.map(c=>PJ(c.geo));let d=`M${pts[0].join(' ')}`
+pts.slice(1).forEach(([x,y],i)=>{const[px,py]=pts[i],mx=(px+x)/2,my=(py+y)/2,L=Math.hypot(x-px,y-py),k=L<40?0:.13
+ d+=` Q${(mx-(y-py)*k).toFixed(1)} ${(my+(x-px)*k).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`})
+s+=`<path class="route" id="route" d="${d}"/>`
+// Paradas: una por ciudad (Instituto aparece dos veces en Córdoba). Si hay ciudades pegadas, los números se abren hacia el mar.
+const places=[];S.forEach((c,i)=>{let p=places.find(q=>hav(q.geo,c.geo)<5);if(!p)places.push(p={geo:c.geo,city:c.city,idx:[]});p.idx.push(i)})
+const groups=[];places.forEach(p=>{let g=groups.find(G=>G.some(q=>hav(q.geo,p.geo)<80));g?g.push(p):groups.push([p])})
+// En pantallas chicas el mapa se achica: los números y nombres se agrandan para que se lean igual
+const z=Math.max(1,Math.min(1.9,W/(map.getBoundingClientRect().width||W)*.85))
+map.style.setProperty('--z',z)
+let st=''
+groups.forEach(G=>G.forEach((p,j)=>{const[x,y]=PJ(p.geo),n=G.length,first=p.idx[0]
+ let bx=x+22*z,by=y-22*z
+ if(n>1){const a=(-78+j*(84/(n-1)))*Math.PI/180;bx=x+64*z*Math.cos(a)+10*z;by=y+64*z*Math.sin(a)}
+ const cur=p.idx.some(i=>S[i].cur),r=(p.idx.length>1?19:14)*z,lab=p.idx.map(i=>i+1).join('·')
+ st+=`<g class="stop" style="--i:${first}" data-idx="${p.idx.join(',')}"><line class="lead" x1="${x}" y1="${y}" x2="${bx}" y2="${by}"/><circle class="dot" cx="${x}" cy="${y}" r="${4.5*z}"/>
+  <g class="bd${cur?' cur':''}"><circle cx="${bx}" cy="${by}" r="${r}"/><text x="${bx}" y="${by+4.5*z}" text-anchor="middle">${lab}</text></g>
+  <text class="lbl" x="${bx+r+7*z}" y="${by+4*z}">${p.city}</text></g>`}))
+map.innerHTML=s+st
+const route=document.getElementById('route');route.style.setProperty('--len',route.getTotalLength().toFixed(0))
+map.setAttribute('aria-label',`Mapa del recorrido: ${S.map(c=>c.n+' en '+c.city).join(', ')}. ${fmt(total)} kilómetros en total.`)
+km.textContent=fmt(total);from.textContent=S[0].city;to.textContent=S.at(-1).city
+list.innerHTML=S.map((c,i)=>`<li class="it${c.cur?' cur':''}" style="--i:${i}" data-i="${i}" tabindex="0"><span class="no">${i+1}</span><img src="${c.l}" alt=""><span><b>${c.n}</b><small>${c.city} · ${c.y}</small></span>
+ <span class="km">${i?'+'+fmt(legs[i])+' km':'Inicio'}${c.cur?'<i>Actual</i>':c.i?`<i>${c.i}</i>`:''}</span></li>`).join('')
+// Pasar por un club ilumina su parada
+const stops=[...map.querySelectorAll('.stop')]
+const hi=i=>{stops.forEach(g=>g.querySelector('.bd').classList.toggle('hi',i!=null&&g.dataset.idx.split(',').includes(String(i))));[...list.children].forEach(li=>li.classList.toggle('hi',li.dataset.i==i))}
+list.addEventListener('pointerover',e=>{const li=e.target.closest('.it');if(li)hi(li.dataset.i)});list.addEventListener('pointerleave',()=>hi(null))
+list.addEventListener('focusin',e=>hi(e.target.dataset.i));list.addEventListener('focusout',()=>hi(null))
+const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){wrap.classList.add('on');io.disconnect()}},{threshold:.2});io.observe(wrap)
+</script>
+</body></html>
