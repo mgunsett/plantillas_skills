@@ -20,7 +20,7 @@ window.P = {
   loanFrom: '',
 
   // Textos
-  statsHook: 'La cifra que lo define: asistencias con la camiseta de Platense.',
+  statsHook: 'Goles en la temporada con la camiseta de Platense, en 40 partidos y jugando por la derecha.',
   zoneText: 'Juega de <b>extremo por la derecha</b>: encara, mete el centro y aparece en los goles importantes.',
   dossierLead: 'hoy es el 7 de',
   bio: 'Extremo cordobés surgido en Instituto. Pasó por Vélez, Defensa y Justicia, Iquique y Sarmiento. Hoy es el 7 de Platense, campeón del Apertura 2025.',
@@ -52,17 +52,23 @@ window.P = {
 
   // Temporada
   season: [
-    { k: 'pj', l: 'Partidos', v: '77' },
-    { k: 'asis', l: 'Asistencias', v: '14', hl: true },
-    { k: 'goles', l: 'Goles', v: '9' },
-    { k: 'min', l: 'Minutos', v: "5,832'" },
-    { k: 'pases', l: 'Pases', v: '1225' },
-    { k: 'val', l: 'Valoración', v: '8.9' },
+    { k: 'pj', l: 'Partidos', v: '40' },
+    { k: 'goles', l: 'Goles', v: '5', hl: true },
+    { k: 'asis', l: 'Asistencias', v: '4' },
+    { k: 'pclave', l: 'Pases clave', v: '42' },
+    { k: 'min', l: 'Minutos', v: "2661'" },
+    { k: 'val', l: 'Valoración', v: '6.7' },
   ],
   attrs: [['Pase', 88], ['Visión', 91], ['Regate', 85], ['Tiro', 90], ['Resistencia', 89], ['Velocidad', 87]],
 
   clubs: [
     { n: 'Platense', c: 'Argentina', y: '2024 — Act.', l: 'img/escudo-actual.webp', t: ['Liga Apertura 2025'], i: '', cur: true, y0: 2024 },
+    { n: 'Instituto', c: 'Argentina', y: '2024', l: 'img/esc_instituto.webp', t: [], i: '', y0: 2024 },
+    { n: 'Sarmiento', c: 'Argentina', y: '2021 — 2023', l: 'img/esc_sarmiento.webp', t: [], i: '', y0: 2021 },
+    { n: 'Dep. Iquique', c: 'Chile', y: '2021', l: 'img/esc_iquique.webp', t: [], i: 'Préstamo', y0: 2021 },
+    { n: 'Defensa y Justicia', c: 'Argentina', y: '2020', l: 'img/esc_defensa.webp', t: [], i: 'Préstamo', y0: 2020 },
+    { n: 'Vélez Sarsfield', c: 'Argentina', y: '2018 — 2020', l: 'img/esc_velez.webp', t: [], i: '', y0: 2018 },
+    { n: 'Instituto', c: 'Argentina', y: '2014 — 2017', l: 'img/esc_instituto.webp', t: [], i: 'Debut', y0: 2014 },
   ],
   videos: [], gallery: [], galleryCats: [['all', 'Todas']], press: [],
 
