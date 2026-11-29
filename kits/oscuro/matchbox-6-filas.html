@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MatchBox 6 · Tarjeta en filas</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* MatchBox 6 · Tarjeta en filas. La misma tarjeta de vidrio, pero vertical y en el lugar de la MatchBox actual
+   (derecha, a media altura): una fila por partido, separadas por una línea. A la izquierda el rótulo y la fecha;
+   a la derecha los escudos con el marcador o el VS y las siglas debajo. El próximo lleva un filete dorado.
+   Mobile: abajo a todo el ancho, con las dos filas. */
+.fl{position:fixed;right:80px;top:60%;z-index:5;width:340px;transform:translateY(-50%);border-radius:14px;border:1px solid var(--line);overflow:hidden;
+  background:#0d131ccc;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 20px 50px #0008;
+  opacity:0;animation:in .7s var(--ease) .35s forwards}
+@keyframes in{from{opacity:0;transform:translate(14px,-50%)}to{opacity:1;transform:translateY(-50%)}}
+.row{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding:18px 22px}
+.row+.row{border-top:1px solid var(--line)}
+.row.nx:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--acc2)}
+.k{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}
+.nx .k{color:var(--acc2)}
+.f{margin-top:6px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);line-height:1.35}
+.f b{display:block;color:var(--ink);font-weight:600}
+.m{display:grid;grid-template-columns:44px auto 44px;align-items:center;justify-items:center;column-gap:10px;row-gap:5px}
+.m .cr{width:36px;height:36px}.m .sig{font-size:11px}
+.m small{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--gray)}
+.sc{grid-row:1/3;grid-column:2;font-family:var(--disp);font-size:40px;line-height:1;color:var(--ink);white-space:nowrap;padding-top:3px}
+.sc em{font-style:normal;color:var(--acc2)}
+.sc.vs{font-size:32px}
+@media (max-width:1100px){.fl{right:24px}}
+@media (max-width:700px){
+  .fl{left:10px;right:10px;top:auto;bottom:12px;width:auto;transform:none;animation-name:inm}
+  @keyframes inm{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .row{padding:12px 16px;gap:10px}.row.nx:before{top:12px;bottom:12px}
+  .k{font-size:11px}.f{font-size:11px;margin-top:4px}.f .v{display:none}
+  .m{grid-template-columns:34px auto 34px;column-gap:8px;row-gap:3px}.m .cr{width:28px;height:28px}.m small{font-size:10px}
+  .sc{font-size:32px}.sc.vs{font-size:26px}
+}
+</style></head><body>
+<div class="bgh" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/fondo-hero-m.webp"><img src="img/fondo-hero-d.webp" alt=""></picture></div>
+<section class="fl" aria-label="Partidos"><div class="row" id="last"></div><div class="row nx" id="next"></div></section>
+<script src="player.js"></script><script src="kit.js"></script><script src="mb.js"></script>
+<script>
+const L=P.lastMatch,N=P.nextMatch,hw=+L.hs>+L.as,aw=+L.as>+L.hs
+const m=(a,ac,b,bc,mid)=>`<div class="m">${MB.crest(ac,a)}${mid}${MB.crest(bc,b)}<small>${a}</small><small>${b}</small></div>`
+last.innerHTML=`<div><div class="k">Último</div><div class="f"><b>${L.note} · ${L.date}</b><span class="v">${L.comp}</span></div></div>`+m(L.home,L.hc,L.away,L.ac,`<span class="sc">${hw?'<em>'+L.hs+'</em>':L.hs}–${aw?'<em>'+L.as+'</em>':L.as}</span>`)
+next.innerHTML=`<div><div class="k">Próximo</div><div class="f"><b>${N.date} · ${N.time}</b><span class="v">${N.venue}</span></div></div>`+m(N.home,N.hc,N.away,N.ac,'<span class="sc vs">vs</span>')
+</script>
+<script src="bind.js"></script>
+</body></html>
