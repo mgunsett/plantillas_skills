@@ -82,3 +82,19 @@ Opciones en paleta clara (blanco azulado, azul del club y rojo) con tipografía 
 - **C5. Mazo de reels:** Los reels apilados como cartas verticales 9:16. Se arrastran con el mouse o se deslizan con el dedo para pasar al siguiente; al costado, el año gigante en contorno y el título cambian con la carta.
 
 En React, cada video necesita `year`, `club` y `clubLogo` en `playerData.videos`.
+
+## Kit oscuro (diseñado para Guido Mainero)
+
+Todas tienen un highlight principal de YouTube que se reproduce en el lugar y 3 reels de Instagram debajo. Fuentes en `kits/oscuro/videos-*.html`, datos en `player.js` (`highlight` y `reels`) y el reproductor en `kits/oscuro/vd.js`.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| O1 | Pantalla de estadio | Alternativa | [html](previews/oscuro-1-pantalla.html) · ![](previews/oscuro-1-pantalla.jpg) |
+| O2 | Video con ficha | Alternativa | [html](previews/oscuro-2-ficha.html) · ![](previews/oscuro-2-ficha.jpg) |
+| O3 | Escenario | Alternativa | [html](previews/oscuro-3-escenario.html) · ![](previews/oscuro-3-escenario.jpg) |
+| O4 | **Transmisión** | ✅ Aplicado en Guido Mainero | [html](previews/oscuro-4-transmision.html) · ![](previews/oscuro-4-transmision.jpg) |
+
+- **O1 Pantalla de estadio:** highlight con esquinas doradas, HIGHLIGHTS en contorno detrás y play dorado; reels verticales 9:16 con el usuario arriba.
+- **O2 Video con ficha:** ficha apoyada sobre la esquina del video (título, duración, origen, Reproducir y YouTube); reels como fichas numeradas 01 a 03.
+- **O3 Escenario:** highlight de borde a borde con el título enorme; los 3 reels montados sobre el borde como celulares, el del medio más alto.
+- **O4 Transmisión:** repetición de TV con rótulo REPLAY y zócalo (escudo, título y duración) que barre al aparecer; reels como posteos de Instagram. React: [`react/VideosTransmision.jsx`](react/VideosTransmision.jsx).
