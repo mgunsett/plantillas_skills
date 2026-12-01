@@ -18,13 +18,23 @@ window.FIN = (function () {
   }
   // Cuenta regresiva con estado: upcoming, live (3,5 h desde el inicio) y past. Igual que useCountdown del starter.
   const LIVE = 3.5 * 3600e3
+  // Para las previews del estado "En juego": simulate(34) hace de cuenta que van 34 minutos de partido
+  let shift = 0
+  const simulate = min => { shift = new Date(F.iso).getTime() + min * 60e3 - Date.now() }
+  // Etapa APROXIMADA desde el inicio (45' + 15' de entretiempo). No conoce descuento, alargue ni penales.
+  function phase(e) {
+    if (e < 47) return { label: '1er tiempo', minute: e > 45 ? "45+'" : `${Math.floor(e) + 1}'`, pct: Math.min(e, 45) / 90 }
+    if (e < 62) return { label: 'Entretiempo', minute: 'ET', pct: .5 }
+    if (e < 109) { const m = Math.floor(e - 62) + 46; return { label: '2do tiempo', minute: m > 90 ? "90+'" : `${m}'`, pct: Math.min(m, 90) / 90 } }
+    return { label: 'Se define la final', minute: '', pct: 1, exact: true }
+  }
   function countdown(cb) {
     const T = new Date(F.iso).getTime()
     const tick = () => {
-      const now = Date.now(), ms = T - now
+      const now = Date.now() + shift, ms = T - now
       const status = ms > 0 ? 'upcoming' : (now - T < LIVE ? 'live' : 'past')
       const s = Math.max(0, Math.floor(ms / 1000))
-      cb({ status, d: Math.floor(s / 86400), h: pad(Math.floor(s / 3600) % 24), m: pad(Math.floor(s / 60) % 60), s: pad(s % 60) })
+      cb({ status, elapsed: Math.max(0, (now - T) / 6e4), d: Math.floor(s / 86400), h: pad(Math.floor(s / 3600) % 24), m: pad(Math.floor(s / 60) % 60), s: pad(s % 60) })
     }
     tick(); return setInterval(tick, 1000)
   }
@@ -41,5 +51,5 @@ window.FIN = (function () {
     .sig{display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--gray);font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--ink);background:#080c12}`
     document.head.appendChild(s)
   })()
-  return { F, crest, own, score, res, stats, countdown, reveal, pad }
+  return { F, crest, own, score, res, stats, countdown, reveal, pad, simulate, phase }
 })();

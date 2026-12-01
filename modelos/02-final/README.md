@@ -50,6 +50,13 @@ Están en `kits/oscuro/final-<n>-<nombre>.html` y toman todo de `P.final` en `ki
 | O3 | Cuadro | Dos caminos que se juntan en la final: el propio en dorado y el del rival en gris, con paradas que crecen hacia el centro y la tarjeta de la final con la cuenta. Mobile: camino en columna y el del rival resumido. | [oscuro-3-cuadro](previews/oscuro-3-cuadro.html) |
 | O4 | Ronda por ronda | Sección fija mientras se scrollea: cada tramo es una ronda (ronda en contorno, rival, resultado, foto) con un riel de avance; el último es la final. Con movimiento reducido se ve como lista. | [oscuro-4-ronda](previews/oscuro-4-ronda.html) |
 
+**Estados En juego para Entradas** (cuando la cuenta llega a cero; previews simuladas a los 35 minutos con `FIN.simulate`):
+
+| # | Nombre | Qué tiene | Preview |
+|---|---|---|---|
+| O5 | Reloj en cero | La cuenta queda en cero y apagada, con un sello rojo EN JUEGO y la etapa aproximada debajo. La entrada de la final dice "En juego ahora". | [oscuro-5-reloj-cero](previews/oscuro-5-reloj-cero.html) |
+| O6 | En vivo | La tarjeta se vuelve un marcador de TV: píldora EN VIVO, escudos y siglas, el minuto grande y una barra del partido de 0' a 90'. Las entradas usadas se apagan. | [oscuro-6-en-vivo](previews/oscuro-6-en-vivo.html) |
+
 **React de O2 (Entradas):** [`react/FinalEntradas/`](react/FinalEntradas/) (`FinalSection`, `FinalCountdown`, `Ticket` y `Crest`, todo con componentes y props de Chakra). Usa `src/data/finalData.js` (`club`, `competition`, `kicker`, `title`, `claim`, `final` con `kickoff`, `date`, `dateShort`, `time`, `venue`, `city` y `rival`, `photo` con `src`, `alt`, `pos` y `posMobile`, y `path` con `round`, `roundLong`, `date`, `rival`, `code`, `crest`, `gf`, `ga`, `pen`, `venue`, `note` y `player`), `playerData.logoCurrentClub` y `hooks/useCountdown.js` del starter. Colores: `brand.brown` como acento y `brand.amber` como dorado. En Guido va justo debajo del hero, como la sección que tapa al hero fijo (`mt -100vh`, `zIndex 21`), con Stats a continuación, y el link Final en el navbar.
 
 **Para adaptar:** cargar `final` en `player.js`. `player` en cada ronda es lo que hizo el jugador; si está vacío se muestra `note`. No inventar aportes que no estén verificados. Los rivales sin escudo (`l` vacío) muestran la sigla en un círculo.
