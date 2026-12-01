@@ -140,11 +140,12 @@ window.P = {
     { s: 'img/g16.webp', c: 'lp', a: 'Trabajo con pelota en la entrada en calor' },
   ],
 
-  // Prensa: medio, titular (t), fecha (d), bajada (x) y link (u). Sin logo se muestra el nombre del medio.
+  // Prensa: medio, titular o cita (t), fecha (d), bajada (x) y link (u). Sin logo van las iniciales del medio.
+  // Prensa 5 (Zócalo) usa además: h titular corto, ph foto de fondo y pos su encuadre, n y nl el dato del recuadro, featured la que arranca.
   press: [
-    { logo: '', medio: 'Olé', t: '"Estuve tocado por la varita. No lo podía creer. Fue soñado. Es el premio para un grupo humilde que soñó en grande"', d: '01 Jun 2025', x: '', u: 'https://www.ole.com.ar/platense/mainero-futbol-heroe-leyenda-ascenso-resiliencia-guido-mainero_0_1VMkwKwLAn.html' },
-    { logo: '', medio: 'TyC Sports', t: 'El héroe del Platense campeón que sueña con jugar en Racing: "No tengo preferencia por Boca o River"', d: '11 Feb 2026', x: '', u: 'https://www.tycsports.com/racing-club/guido-mainero-platense-campeon-suena-jugar-racing--id712480.html' },
-    { logo: '', medio: 'CONMEBOL Libertadores', t: '"Nos propusimos venir a hacer historia. Sabíamos los años que este club llevaba sin perder acá. Pusimos la cara y estuvimos a la altura"', d: '21 Abr 2026', x: 'Guido Mainero, el hombre de los goles importantes.', u: 'https://gol.conmebol.com/libertadores/es/news/guido-mainero-el-hombre-de-los-goles-importantes' },
+    { logo: '', medio: 'Olé', t: '"Estuve tocado por la varita. No lo podía creer. Fue soñado. Es el premio para un grupo humilde que soñó en grande"', d: '01 Jun 2025', h: 'Estuve tocado por la varita', ph: 'img/g4.webp', pos: '50% 30%', n: '2025', nl: 'campeón del Apertura', x: '', u: 'https://www.ole.com.ar/platense/mainero-futbol-heroe-leyenda-ascenso-resiliencia-guido-mainero_0_1VMkwKwLAn.html' },
+    { logo: '', medio: 'TyC Sports', t: 'El héroe del Platense campeón que sueña con jugar en Racing: "No tengo preferencia por Boca o River"', d: '11 Feb 2026', h: 'El héroe del Platense campeón que sueña con jugar en Racing', ph: 'img/g1.webp', pos: '50% 25%', n: '40', nl: 'partidos en la temporada', x: '', u: 'https://www.tycsports.com/racing-club/guido-mainero-platense-campeon-suena-jugar-racing--id712480.html' },
+    { logo: '', medio: 'CONMEBOL Libertadores', t: '"Nos propusimos venir a hacer historia. Sabíamos los años que este club llevaba sin perder acá. Pusimos la cara y estuvimos a la altura"', d: '21 Abr 2026', h: 'El hombre de los goles importantes', ph: 'img/g2.webp', pos: '50% 35%', n: '5', nl: 'goles en la temporada', featured: true, x: 'Guido Mainero, el hombre de los goles importantes.', u: 'https://gol.conmebol.com/libertadores/es/news/guido-mainero-el-hombre-de-los-goles-importantes' },
   ],
 
   social: [

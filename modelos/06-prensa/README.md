@@ -62,3 +62,6 @@ Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes e
 | O2 | Recortes | Alternativa | [html](previews/oscuro-2-recortes.html) · ![](previews/oscuro-2-recortes.jpg) |
 | O3 | Nota destacada | Alternativa | [html](previews/oscuro-3-destacada.html) · ![](previews/oscuro-3-destacada.jpg) |
 | O4 | Lo publicaron | Alternativa | [html](previews/oscuro-4-publicaron.html) · ![](previews/oscuro-4-publicaron.jpg) |
+| O5 | **Zócalo** | ✅ Aplicado en Guido Mainero (React en [`react/PressZocaloOscuro.jsx`](react/PressZocaloOscuro.jsx)) | [html](previews/oscuro-5-zocalo.html) · ![](previews/oscuro-5-zocalo.jpg) |
+
+- **O5 Zócalo:** el modelo 4 (Ivan Colman) pasado al kit oscuro. Cada nota necesita además `headline` (titular corto), `photo` y `photoPos`, y `stat` + `statLabel` para el recuadro dorado (opcional); `featured` marca la que arranca. Sin logo, el medio va con sus iniciales.

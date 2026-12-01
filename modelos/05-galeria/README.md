@@ -77,7 +77,7 @@ Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes e
 
 | # | Modelo | Estado | Preview |
 |---|---|---|---|
-| O1 | Mosaico con pestañas | Alternativa | [html](previews/oscuro-1-mosaico.html) · ![](previews/oscuro-1-mosaico.jpg) |
+| O1 | **Mosaico con pestañas** | ✅ Aplicado en Guido Mainero (React en [`react/GalleryMosaicoOscuro.jsx`](react/GalleryMosaicoOscuro.jsx), una pestaña por torneo con `useTournamentGallery`) | [html](previews/oscuro-1-mosaico.html) · ![](previews/oscuro-1-mosaico.jpg) |
 | O2 | Carriles | Alternativa | [html](previews/oscuro-2-carriles.html) · ![](previews/oscuro-2-carriles.jpg) |
 | O3 | Álbum editorial | Alternativa | [html](previews/oscuro-3-album.html) · ![](previews/oscuro-3-album.jpg) |
 | O4 | Hoja de contactos | Alternativa | [html](previews/oscuro-4-hoja.html) · ![](previews/oscuro-4-hoja.jpg) |

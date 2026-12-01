@@ -65,4 +65,4 @@ Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes e
 | O1 | Directorio | Alternativa | [html](previews/oscuro-1-directorio.html) · ![](previews/oscuro-1-directorio.jpg) |
 | O2 | Cierre con foto | Alternativa | [html](previews/oscuro-2-cierre.html) · ![](previews/oscuro-2-cierre.jpg) |
 | O3 | ¿Para qué escribís? | Alternativa | [html](previews/oscuro-3-motivo.html) · ![](previews/oscuro-3-motivo.jpg) |
-| O4 | Tarjetas grandes | Alternativa | [html](previews/oscuro-4-tarjetas.html) · ![](previews/oscuro-4-tarjetas.jpg) |
+| O4 | **Tarjetas grandes** | ✅ Aplicado en Guido Mainero (React en [`react/ContactTarjetasOscuro.jsx`](react/ContactTarjetasOscuro.jsx)) | [html](previews/oscuro-4-tarjetas.html) · ![](previews/oscuro-4-tarjetas.jpg) |

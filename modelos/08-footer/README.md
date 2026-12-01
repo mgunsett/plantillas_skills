@@ -67,7 +67,7 @@ Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes e
 
 | # | Modelo | Estado | Preview |
 |---|---|---|---|
-| O1 | Pulido | Alternativa | [html](previews/oscuro-1-pulido.html) · ![](previews/oscuro-1-pulido.jpg) |
+| O1 | **Pulido** | ✅ Aplicado en Guido Mainero con un botón Volver arriba antes del crédito (React en [`react/FooterPulidoOscuro.jsx`](react/FooterPulidoOscuro.jsx)) | [html](previews/oscuro-1-pulido.html) · ![](previews/oscuro-1-pulido.jpg) |
 | O2 | Con navegación | Alternativa | [html](previews/oscuro-2-navegacion.html) · ![](previews/oscuro-2-navegacion.jpg) |
 | O3 | Firma | Alternativa | [html](previews/oscuro-3-firma.html) · ![](previews/oscuro-3-firma.jpg) |
 | O4 | Escudos | Alternativa | [html](previews/oscuro-4-escudos.html) · ![](previews/oscuro-4-escudos.jpg) |
