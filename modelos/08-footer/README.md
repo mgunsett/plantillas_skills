@@ -60,3 +60,14 @@ Opciones en paleta clara (blanco azulado, azul del club y rojo) con tipografía 
 - **C4. Escudos:** Franja con los escudos de sus 8 clubes en gris (Alianza a color) y debajo logo, derechos, crédito y Volver arriba.
 
 La firma cambia la primera "O" del apellido por el dorsal en rojo (RAM9S). Si el apellido no tiene O, el dorsal va al final. El tamaño se ajusta midiendo el texto real.
+
+## Kit oscuro (diseñado para Guido Mainero)
+
+Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes en `kits/oscuro/footer-*.html`.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| O1 | Pulido | Alternativa | [html](previews/oscuro-1-pulido.html) · ![](previews/oscuro-1-pulido.jpg) |
+| O2 | Con navegación | Alternativa | [html](previews/oscuro-2-navegacion.html) · ![](previews/oscuro-2-navegacion.jpg) |
+| O3 | Firma | Alternativa | [html](previews/oscuro-3-firma.html) · ![](previews/oscuro-3-firma.jpg) |
+| O4 | Escudos | Alternativa | [html](previews/oscuro-4-escudos.html) · ![](previews/oscuro-4-escudos.jpg) |

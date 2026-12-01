@@ -55,3 +55,14 @@ Opciones en paleta clara (blanco azulado, azul del club y rojo) con tipografía 
 - **C3. ¿Para qué escribís?:** El visitante elige si es de un club, una marca o prensa/fan, y la tarjeta le muestra a quién escribirle.
 - **C4. Tarjetas grandes (aplicado en Luis Ramos):** Cuatro tarjetas 2x2 (Instagram, Transfermarkt, representante en azul y marketing) con el logo en gris de fondo.
   - **React:** [`react/ContactTarjetasClaro.jsx`](react/ContactTarjetasClaro.jsx).
+
+## Kit oscuro (diseñado para Guido Mainero)
+
+Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes en `kits/oscuro/contacto-*.html`.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| O1 | Directorio | Alternativa | [html](previews/oscuro-1-directorio.html) · ![](previews/oscuro-1-directorio.jpg) |
+| O2 | Cierre con foto | Alternativa | [html](previews/oscuro-2-cierre.html) · ![](previews/oscuro-2-cierre.jpg) |
+| O3 | ¿Para qué escribís? | Alternativa | [html](previews/oscuro-3-motivo.html) · ![](previews/oscuro-3-motivo.jpg) |
+| O4 | Tarjetas grandes | Alternativa | [html](previews/oscuro-4-tarjetas.html) · ![](previews/oscuro-4-tarjetas.jpg) |

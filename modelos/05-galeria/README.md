@@ -70,3 +70,14 @@ Opciones en paleta clara (blanco azulado, azul del club y rojo) con tipografía 
 - **C4. Hoja de contactos:** Visor grande con la foto completa y una tira numerada en blanco y negro para elegir.
 
 En React, cada foto lleva `group` ('u' club actual, 's' selección, 'c' clubes anteriores) para el contador del pie.
+
+## Kit oscuro (diseñado para Guido Mainero)
+
+Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes en `kits/oscuro/galeria-*.html`.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| O1 | Mosaico con pestañas | Alternativa | [html](previews/oscuro-1-mosaico.html) · ![](previews/oscuro-1-mosaico.jpg) |
+| O2 | Carriles | Alternativa | [html](previews/oscuro-2-carriles.html) · ![](previews/oscuro-2-carriles.jpg) |
+| O3 | Álbum editorial | Alternativa | [html](previews/oscuro-3-album.html) · ![](previews/oscuro-3-album.jpg) |
+| O4 | Hoja de contactos | Alternativa | [html](previews/oscuro-4-hoja.html) · ![](previews/oscuro-4-hoja.jpg) |

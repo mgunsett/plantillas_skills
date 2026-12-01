@@ -36,6 +36,8 @@ window.P = {
     heroBack: 'img/recorte-espalda.webp',  // recorte de espaldas con el dorsal (Hero 7)
     heroWide: 'img/hero-ancho.webp',       // foto de cancha en alta (Hero 3 y navbars)
     portrait: 'img/retrato.webp',          // retrato vertical (Hero 5 y menú del Navbar 5)
+    contact: 'img/g4.webp',                // Contacto 2: foto de cierre
+    press: 'img/g9.webp',                  // Prensa 3: fondo de la nota destacada
   },
   alts: {
     heroFront: 'Guido Mainero con la camiseta de Platense',
@@ -44,6 +46,7 @@ window.P = {
     heroCelebrate: 'Guido Mainero con la camiseta blanca de Platense',
     heroBack: 'Guido Mainero de espaldas con el 7 de Platense',
     portrait: 'Retrato de Guido Mainero con la camiseta blanca de Platense',
+    contact: 'Guido Mainero festeja con la tribuna de Platense',
   },
 
   // Partidos (los cargados hoy en el panel /admin; la fecha del último es de ejemplo). En React salen de useMatches.
@@ -115,7 +118,34 @@ window.P = {
     { t: 'Conducción a toda velocidad', tag: 'Copa Libertadores', img: 'img/v-reel2.webp', pos: '45% 40%', u: 'https://www.instagram.com/guidomainero/' },
     { t: 'Remate de chilena', tag: 'Liga Profesional', img: 'img/v-reel3.webp', pos: '50% 30%', u: 'https://www.instagram.com/guidomainero/' },
   ],
-  videos: [], gallery: [], galleryCats: [['all', 'Todas']], press: [],
+  videos: [],
+  // Galería: s foto, c torneo (las claves de galleryCats), a texto alternativo
+  galleryCats: [['all', 'Todas'], ['lp', 'Liga Profesional'], ['lib', 'Copa Libertadores'], ['ca', 'Copa Argentina']],
+  gallery: [
+    { s: 'img/g1.webp', c: 'lp', a: 'Remate de chilena con la camiseta de Platense' },
+    { s: 'img/g2.webp', c: 'lib', a: 'Conducción a toda velocidad en la Copa Libertadores' },
+    { s: 'img/g3.webp', c: 'ca', a: 'El 7 en la espalda antes del partido de Copa Argentina' },
+    { s: 'img/g4.webp', c: 'lp', a: 'Festejo con la tribuna de Platense' },
+    { s: 'img/g5.webp', c: 'lib', a: 'Ejecución de un tiro libre en la Copa Libertadores' },
+    { s: 'img/g6.webp', c: 'lp', a: 'Duelo por la banda derecha' },
+    { s: 'img/g7.webp', c: 'ca', a: 'Llegada al estadio para el partido de Copa Argentina' },
+    { s: 'img/g8.webp', c: 'lib', a: 'Formación inicial de Platense en la Copa Libertadores' },
+    { s: 'img/g9.webp', c: 'lp', a: 'Noche de estadio en la Liga Profesional' },
+    { s: 'img/g10.webp', c: 'lp', a: 'Rumbo al círculo central' },
+    { s: 'img/g11.webp', c: 'lib', a: 'Saludo con los chicos en la Copa Libertadores' },
+    { s: 'img/g12.webp', c: 'ca', a: 'La camiseta del 7 colgada en el vestuario' },
+    { s: 'img/g13.webp', c: 'lp', a: 'Preparando el córner' },
+    { s: 'img/g14.webp', c: 'lib', a: 'Capitanes y terna arbitral antes del partido' },
+    { s: 'img/g15.webp', c: 'ca', a: 'Platense ante Estudiantes por la Copa Argentina' },
+    { s: 'img/g16.webp', c: 'lp', a: 'Trabajo con pelota en la entrada en calor' },
+  ],
+
+  // Prensa: medio, titular (t), fecha (d), bajada (x) y link (u). Sin logo se muestra el nombre del medio.
+  press: [
+    { logo: '', medio: 'Olé', t: '"Estuve tocado por la varita. No lo podía creer. Fue soñado. Es el premio para un grupo humilde que soñó en grande"', d: '01 Jun 2025', x: '', u: 'https://www.ole.com.ar/platense/mainero-futbol-heroe-leyenda-ascenso-resiliencia-guido-mainero_0_1VMkwKwLAn.html' },
+    { logo: '', medio: 'TyC Sports', t: 'El héroe del Platense campeón que sueña con jugar en Racing: "No tengo preferencia por Boca o River"', d: '11 Feb 2026', x: '', u: 'https://www.tycsports.com/racing-club/guido-mainero-platense-campeon-suena-jugar-racing--id712480.html' },
+    { logo: '', medio: 'CONMEBOL Libertadores', t: '"Nos propusimos venir a hacer historia. Sabíamos los años que este club llevaba sin perder acá. Pusimos la cara y estuvimos a la altura"', d: '21 Abr 2026', x: 'Guido Mainero, el hombre de los goles importantes.', u: 'https://gol.conmebol.com/libertadores/es/news/guido-mainero-el-hombre-de-los-goles-importantes' },
+  ],
 
   social: [
     { l: 'Instagram', h: '@guidomainero', u: 'https://www.instagram.com/guidomainero/' },
