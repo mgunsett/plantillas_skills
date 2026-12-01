@@ -60,13 +60,13 @@ window.P = {
     claim: 'Primera final de Copa Argentina en la historia del Calamar.',
     date: 'Miércoles 2 de diciembre', dateShort: '2 DIC', time: '20:00', iso: '2026-12-02T20:00:00-03:00',
     venue: 'Estadio Único Madre de Ciudades', city: 'Santiago del Estero',
-    rival: { n: 'Boca Juniors', short: 'Boca', c: 'BOC', l: '' },
+    rival: { n: 'Boca Juniors', short: 'Boca', c: 'BOC', l: 'img/esc_boca.webp' },
     path: [
-      { r: '32avos', rl: '32avos de final', d: '4 FEB', n: 'Argentino de Monte Maíz', c: 'AMM', img: 'img/fin-llegada.webp', l: '', gf: 1, ga: 0, pen: '', venue: 'Estadio Ciudad de Caseros', note: 'Cabezazo de Víctor Cuesta en el minuto 90.', player: '' },
-      { r: '16avos', rl: '16avos de final', d: '13 MAY', n: 'San Martín de San Juan', c: 'SMS', img: 'img/fin-camiseta.webp', l: '', gf: 0, ga: 0, pen: '4-3', venue: 'Estadio Alfredo Beranger', note: 'Cero a cero y pase por penales.', player: '' },
+      { r: '32avos', rl: '32avos de final', d: '4 FEB', n: 'Argentino de Monte Maíz', c: 'AMM', img: 'img/fin-llegada.webp', l: 'img/esc_argentino_mm.webp', gf: 1, ga: 0, pen: '', venue: 'Estadio Ciudad de Caseros', note: 'Cabezazo de Víctor Cuesta en el minuto 90.', player: '' },
+      { r: '16avos', rl: '16avos de final', d: '13 MAY', n: 'San Martín de San Juan', c: 'SMS', img: 'img/fin-camiseta.webp', l: 'img/esc_sanmartin_sj.webp', gf: 0, ga: 0, pen: '4-3', venue: 'Estadio Alfredo Beranger', note: 'Cero a cero y pase por penales.', player: '' },
       { r: 'Octavos', rl: 'Octavos de final', d: '27 AGO', n: 'Instituto', c: 'INS', img: 'img/fin-espalda.webp', l: 'img/esc_instituto.webp', gf: 1, ga: 1, pen: '3-1', venue: 'Coloso Marcelo Bielsa', note: 'Contra el club de su debut, otra vez por penales.', player: '' },
-      { r: 'Cuartos', rl: 'Cuartos de final', d: '1 OCT', n: 'Estudiantes de La Plata', c: 'EST', img: 'img/fin-grito.webp', l: '', gf: 1, ga: 0, pen: '', venue: 'Estadio Norberto Tomaghello', note: 'Gol de cabeza de Gonzalo Lencina en el segundo tiempo.', player: '' },
-      { r: 'Semifinal', rl: 'Semifinal', d: '28 OCT', n: 'Atlético Tucumán', c: 'ATU', img: 'img/fin-conduccion.webp', l: '', gf: 1, ga: 1, pen: '5-4', venue: 'Estadio Padre Martearena', note: 'Tercera definición por penales de la copa.', player: '' },
+      { r: 'Cuartos', rl: 'Cuartos de final', d: '1 OCT', n: 'Estudiantes de La Plata', c: 'EST', img: 'img/fin-grito.webp', l: 'img/esc_estudiantes.webp', gf: 1, ga: 0, pen: '', venue: 'Estadio Norberto Tomaghello', note: 'Gol de cabeza de Gonzalo Lencina en el segundo tiempo.', player: '' },
+      { r: 'Semifinal', rl: 'Semifinal', d: '28 OCT', n: 'Atlético Tucumán', c: 'ATU', img: 'img/fin-conduccion.webp', l: 'img/esc_atletico_tucuman.webp', gf: 1, ga: 1, pen: '5-4', venue: 'Estadio Padre Martearena', note: 'Tercera definición por penales de la copa.', player: '' },
     ],
     rivalPath: [
       { r: '32avos', n: 'Gimnasia de Chivilcoy', c: 'GCH', l: '', gf: 2, ga: 0, pen: '' },
