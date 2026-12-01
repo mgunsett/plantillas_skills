@@ -50,6 +50,43 @@ window.P = {
   lastMatch: { home: 'SLO', away: 'PLA', homeName: 'San Lorenzo', awayName: 'Platense', hs: '0', as: '2', date: '23 NOV', note: 'Final', comp: 'Liga Profesional', venue: 'Estadio Pedro Bidegain', hc: 'img/esc_sanlorenzo.webp', ac: 'img/escudo-actual.webp' },
   nextMatch: { home: 'BOC', away: 'PLA', homeName: 'Boca Juniors', awayName: 'Platense', date: '2 DIC', time: '20:00', iso: '2026-12-02T20:00:00-03:00', venue: 'Estadio Único Madre de Ciudades', comp: 'Copa Argentina', hc: '', ac: 'img/escudo-actual.webp' },
 
+  // Final / copa (sección "Camino a la final", diseños final-*). Si el jugador no está en una final, se saca la sección.
+  // path: cada ronda con rival, sigla (c), escudo (l, vacío = sigla en un círculo), goles (gf/ga), penales ('4-3') y una línea (note).
+  // img: foto de esa ronda (diseño Ronda por ronda; si falta, usa las de photos).
+    // player: lo que hizo el jugador en esa ronda (se muestra solo si está cargado; no inventar).
+  // rivalPath: el camino del rival, para el diseño de cuadro. Datos de Copa Argentina 2026 verificados en Canal 26, ESPN y Diario UNO.
+  final: {
+    comp: 'Copa Argentina', edition: '2026', kicker: 'Copa Argentina 2026', title: 'Camino a la final', headline: 'Una final histórica',
+    claim: 'Primera final de Copa Argentina en la historia del Calamar.',
+    date: 'Miércoles 2 de diciembre', dateShort: '2 DIC', time: '20:00', iso: '2026-12-02T20:00:00-03:00',
+    venue: 'Estadio Único Madre de Ciudades', city: 'Santiago del Estero',
+    rival: { n: 'Boca Juniors', short: 'Boca', c: 'BOC', l: '' },
+    path: [
+      { r: '32avos', rl: '32avos de final', d: '4 FEB', n: 'Argentino de Monte Maíz', c: 'AMM', img: 'img/fin-llegada.webp', l: '', gf: 1, ga: 0, pen: '', venue: 'Estadio Ciudad de Caseros', note: 'Cabezazo de Víctor Cuesta en el minuto 90.', player: '' },
+      { r: '16avos', rl: '16avos de final', d: '13 MAY', n: 'San Martín de San Juan', c: 'SMS', img: 'img/fin-camiseta.webp', l: '', gf: 0, ga: 0, pen: '4-3', venue: 'Estadio Alfredo Beranger', note: 'Cero a cero y pase por penales.', player: '' },
+      { r: 'Octavos', rl: 'Octavos de final', d: '27 AGO', n: 'Instituto', c: 'INS', img: 'img/fin-espalda.webp', l: 'img/esc_instituto.webp', gf: 1, ga: 1, pen: '3-1', venue: 'Coloso Marcelo Bielsa', note: 'Contra el club de su debut, otra vez por penales.', player: '' },
+      { r: 'Cuartos', rl: 'Cuartos de final', d: '1 OCT', n: 'Estudiantes de La Plata', c: 'EST', img: 'img/fin-grito.webp', l: '', gf: 1, ga: 0, pen: '', venue: 'Estadio Norberto Tomaghello', note: 'Gol de cabeza de Gonzalo Lencina en el segundo tiempo.', player: '' },
+      { r: 'Semifinal', rl: 'Semifinal', d: '28 OCT', n: 'Atlético Tucumán', c: 'ATU', img: 'img/fin-conduccion.webp', l: '', gf: 1, ga: 1, pen: '5-4', venue: 'Estadio Padre Martearena', note: 'Tercera definición por penales de la copa.', player: '' },
+    ],
+    rivalPath: [
+      { r: '32avos', n: 'Gimnasia de Chivilcoy', c: 'GCH', l: '', gf: 2, ga: 0, pen: '' },
+      { r: '16avos', n: 'Sarmiento', c: 'SAR', l: 'img/esc_sarmiento.webp', gf: 2, ga: 0, pen: '' },
+      { r: 'Octavos', n: 'Vélez Sarsfield', c: 'VEL', l: 'img/esc_velez.webp', gf: 0, ga: 0, pen: '4-3' },
+      { r: 'Cuartos', n: 'Racing Club', c: 'RAC', l: '', gf: 3, ga: 2, pen: '' },
+      { r: 'Semifinal', n: 'Banfield', c: 'BAN', l: '', gf: 3, ga: 0, pen: '' },
+    ],
+    photos: [
+      { s: 'img/fin-festejo.webp', a: 'Guido Mainero festeja con los puños en alto tras el triunfo ante Estudiantes', pos: '30% 40%' },
+      { s: 'img/fin-grito.webp', a: 'Guido Mainero grita un gol con la camiseta negra de Platense', pos: '45% 30%' },
+      { s: 'img/fin-remate.webp', a: 'Guido Mainero patea un tiro libre en los cuartos de final', pos: '50% 40%' },
+      { s: 'img/fin-conduccion.webp', a: 'Guido Mainero conduce la pelota por la derecha', pos: '50% 30%' },
+      { s: 'img/fin-formacion.webp', a: 'La formación de Platense antes de los cuartos de final de la Copa Argentina', pos: '50% 50%' },
+      { s: 'img/fin-espalda.webp', a: 'El 7 de Mainero en la espalda de la camiseta de Platense', pos: '50% 40%' },
+      { s: 'img/fin-camiseta.webp', a: 'La camiseta 7 de Mainero colgada en el vestuario', pos: '50% 30%' },
+      { s: 'img/fin-llegada.webp', a: 'Guido Mainero llega al estadio', pos: '50% 25%' },
+    ],
+  },
+
   // Temporada
   season: [
     { k: 'pj', l: 'Partidos', v: '40' },

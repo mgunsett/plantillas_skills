@@ -1,0 +1,107 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Final 4 · Ronda por ronda</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Final 4 · Ronda por ronda. La sección se queda fija mientras scrolleás y cada tramo es una ronda: la ronda en
+   grande, el rival, el resultado y la foto de esa noche, con un riel abajo que marca el avance. El último tramo es
+   la final, con los dos escudos y la cuenta regresiva. Sin animación (prefers-reduced-motion) se muestran todas
+   las rondas una debajo de la otra. Mobile: la foto arriba y el texto abajo. */
+html,body{overflow-x:clip}/* sticky: overflow hidden en body lo rompe */
+.fin{padding:0;overflow:clip}
+.track{position:relative;height:calc(var(--n) * 100 * var(--sv))}
+.pin{position:sticky;top:0;height:calc(100 * var(--sv));min-height:600px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ph{position:relative;order:2;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s var(--ease),transform 1.6s var(--ease)}
+.ph img.on{opacity:1;transform:none}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 30%),linear-gradient(0deg,#080c12b3,transparent 35%)}
+.tx{position:relative;display:flex;flex-direction:column;justify-content:center;padding:90px 40px 120px 60px}
+.k{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--acc2)}
+.k span{color:var(--gray)}
+.steps{position:relative;margin-top:18px;min-height:420px}
+.stp{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
+.stp.on{opacity:1;transform:none;pointer-events:auto}
+.stp.up{transform:translateY(-30px)}
+.stp .rd{font-family:var(--disp);font-size:clamp(90px,10vw,168px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--acc2)}
+.stp .rv{display:flex;align-items:center;gap:16px;margin-top:22px}
+.stp .rv .cr{width:56px;height:56px}.stp .rv .sig{font-size:13px;border-width:2px}
+.stp .rv i{font-style:normal;font-size:13px;font-weight:600;letter-spacing:.2em;color:var(--gray)}
+.stp .nm{font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:18px}
+.stp .sc{display:flex;align-items:baseline;gap:16px;margin-top:6px}
+.stp .sc b{font-family:var(--disp);font-weight:400;font-size:110px;line-height:.9;color:var(--ink);font-variant-numeric:tabular-nums}
+.stp .sc em{font-style:normal;font-size:20px;font-weight:700;letter-spacing:.1em;color:var(--acc2);text-transform:uppercase}
+.stp p{font-family:Barlow,sans-serif;font-size:17px;line-height:1.5;color:var(--gray);max-width:40ch;margin-top:8px}
+.stp p small{display:block;font-family:var(--cond);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:10px}
+.stp.fn .rd{color:var(--acc2);-webkit-text-stroke:0}
+.clock{display:flex;margin-top:24px}
+.clock div{padding:0 24px;border-left:1px solid var(--line)}.clock div:first-child{padding-left:0;border:0}
+.clock b{font-family:var(--disp);font-weight:400;font-size:64px;line-height:.9;font-variant-numeric:tabular-nums}
+.clock small{display:block;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);margin-top:4px}
+.is-live .clock b{opacity:.35}.live{display:none;color:#ff5a4f;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-top:10px}.is-live .live{display:block}
+/* Riel de avance */
+.rail{position:absolute;left:60px;right:40px;bottom:44px;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;list-style:none;z-index:2}
+.rail li{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);padding-top:12px;border-top:2px solid var(--line);transition:color .4s,border-color .4s}
+.rail li.done{border-color:var(--acc);color:var(--ink)}
+.rail li.on{border-color:var(--acc2);color:var(--acc2)}
+.rail button{all:unset;cursor:pointer;display:block}
+.rail button:focus-visible{outline:2px solid var(--acc2);outline-offset:4px}
+/* Sin animación: lista simple */
+.static .track{height:auto}.static .pin{position:relative;height:auto;display:block}.static .ph,.static .rail{display:none}
+.static .steps{min-height:0;display:grid;gap:48px}.static .stp{position:relative;opacity:1;transform:none}
+@media (max-width:820px){
+  .pin{grid-template-columns:1fr;grid-template-rows:42% 1fr;min-height:0}
+  .ph{order:0}.ph:after{background:linear-gradient(0deg,var(--bg),transparent 45%)}
+  .tx{padding:0 20px 92px;justify-content:flex-start}
+  .steps{min-height:0;flex:1;margin-top:12px}
+  .stp .rd{font-size:76px}
+  .stp .rv{margin-top:10px}.stp .rv .cr{width:42px;height:42px}
+  .stp .nm{font-size:17px;margin-top:10px}
+  .stp .sc b{font-size:72px}.stp .sc em{font-size:15px}
+  .stp p{font-size:15px}
+  .clock{margin-top:14px}.clock div{padding:0 14px}.clock b{font-size:44px}
+  .rail{left:20px;right:20px;bottom:24px;gap:4px}
+  .rail li{font-size:0;padding-top:0;height:4px;border-top-width:3px}
+}
+</style></head><body>
+<section class="sec fin" id="final" aria-labelledby="fin-t">
+  <div class="track" id="track">
+    <div class="pin">
+      <div class="ph" id="ph" aria-hidden="true"></div>
+      <div class="tx">
+        <h2 class="k" id="fin-t">{{final.title}} <span>· {{final.kicker}}</span></h2>
+        <div class="steps" id="steps"></div>
+      </div>
+      <ol class="rail" id="rail" aria-label="Rondas"></ol>
+    </div>
+  </div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="fin.js"></script>
+<script>
+const {F,crest,own}=FIN, N=F.path.length+1, root=document.getElementById('final')
+track.style.setProperty('--n',N);rail.style.setProperty('--n',N)
+const img=(m,i)=>m.img||F.photos[i%F.photos.length].s
+ph.innerHTML=F.path.map((m,i)=>`<img src="${img(m,i)}" alt="" style="object-position:${(F.photos.find(p=>p.s===img(m,i))||{}).pos||'50% 30%'}">`).join('')+`<img src="${F.photos[0].s}" alt="" style="object-position:${F.photos[0].pos}">`
+steps.innerHTML=F.path.map(m=>`<article class="stp" aria-label="${m.rl}"><div class="rd">${m.r}</div>
+  <div class="rv">${own()}<i>VS</i>${crest(m.l,m.c)}</div><div class="nm">${m.n}</div>
+  <div class="sc"><b>${m.gf}-${m.ga}</b>${m.pen?`<em>pen. ${m.pen}</em>`:''}</div>
+  <p>${m.player||m.note}<small>${m.d} · ${m.venue}</small></p></article>`).join('')
+ +`<article class="stp fn" id="cd" aria-label="La final"><div class="rd">Final</div>
+  <div class="rv">${own()}<i>VS</i>${crest(F.rival.l,F.rival.c)}</div><div class="nm">${F.rival.n}</div>
+  <div class="clock" role="timer" aria-live="off"><div><b id="d">0</b><small>Días</small></div><div><b id="h">00</b><small>Horas</small></div><div><b id="m">00</b><small>Min</small></div><div><b id="s">00</b><small>Seg</small></div></div><div class="live">● La final se está jugando</div>
+  <p>${F.claim}<small>${F.date} · ${F.time} h · ${F.venue}, ${F.city}</small></p></article>`
+rail.innerHTML=[...F.path.map(m=>m.r),'Final'].map((r,i)=>`<li><button type="button" data-i="${i}" aria-label="Ir a ${r}">${r}</button></li>`).join('')
+const st=[...steps.children],im=[...ph.children],rl=[...rail.children]
+let cur=-1
+function show(i){if(i===cur)return;cur=i
+  st.forEach((e,j)=>{e.classList.toggle('on',j===i);e.classList.toggle('up',j<i);e.setAttribute('aria-hidden',j!==i)})
+  im.forEach((e,j)=>e.classList.toggle('on',j===i));rl.forEach((e,j)=>{e.classList.toggle('on',j===i);e.classList.toggle('done',j<i)})}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){root.classList.add('static');st.forEach(e=>e.classList.add('on'))}
+else{
+  // Un solo cálculo por frame: el tramo de scroll dentro de la sección elige la ronda
+  let raf=0;const upd=()=>{raf=0;const r=track.getBoundingClientRect(),h=innerHeight,p=Math.min(.999,Math.max(0,-r.top/(r.height-h||1)));show(Math.floor(p*N))}
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()
+  // El riel lleva a cada ronda (mueve la página, no la sección)
+  rail.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const top=track.getBoundingClientRect().top+scrollY,h=innerHeight;scrollTo({top:top+(+b.dataset.i+.5)/N*(track.offsetHeight-h),behavior:'smooth'})})
+}
+FIN.countdown(c=>{d.textContent=c.d;h.textContent=c.h;m.textContent=c.m;s.textContent=c.s;cd.classList.toggle('is-live',c.status==='live')})
+</script>
+<script src="bind.js"></script>
+</body></html>
