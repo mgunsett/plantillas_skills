@@ -3,13 +3,12 @@ import { Box, Flex, Grid, Heading, Image, Text } from '@chakra-ui/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-import { finalData, finalSummary } from '../../data/finalData'
+import { finalData } from '../../data/finalData'
 import { playerData } from '../../data/playerData'
 import FinalCountdown from './FinalCountdown'
 import { RoundTicket, FinalTicket } from './Ticket'
 
 gsap.registerPlugin(ScrollTrigger)
-
 
 const eyebrow = {
   fontFamily: 'condensed',
@@ -123,16 +122,6 @@ export default function FinalSection() {
         </Box>
       </Flex>
 
-<<<<<<< HEAD
-      <div className="road">
-        <div className="hd2">
-          <div>
-            <div className="k">{finalData.kicker}</div>
-            <h3>{finalData.title}</h3>
-          </div>
-          
-        </div>
-=======
       {/* Camino: una entrada por ronda y la de la final */}
       <Box px={gutter} pt={{ base: 5, md: 8 }} pb={{ base: 16, md: 24 }}>
         <Flex direction={{ base: 'column', md: 'row' }} justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} gap={5} mb={{ base: 6, md: 8 }}>
@@ -142,12 +131,7 @@ export default function FinalSection() {
               {finalData.title}
             </Heading>
           </Box>
-          <Text fontFamily="body" fontSize="15px" lineHeight={1.5} color="brand.gray" maxW="40ch" textAlign={{ base: 'left', md: 'right' }}>
-            <Box as="b" color="brand.bone" fontWeight={500}>{finalData.claim}</Box>{' '}
-            {finalSummary.played} series sin perder, {finalSummary.pens} por penales.
-          </Text>
         </Flex>
->>>>>>> 72c3b51 (Final: Camino a la final pasado a componentes y props de Chakra UI)
 
         <Grid
           ref={rowRef}
