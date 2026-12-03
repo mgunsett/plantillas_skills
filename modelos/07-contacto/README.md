@@ -45,16 +45,21 @@ Opciones en paleta clara (blanco azulado, azul del club y rojo) con tipografía 
 
 | # | Modelo | Estado | Preview |
 |---|---|---|---|
-| C1 | Directorio | Alternativa | [html](previews/claro-1-directorio.html) · ![](previews/claro-1-directorio.jpg) |
+| C1 | **Directorio** | ✅ Aplicado en JP Ruiz Gomez | [html](previews/claro-1-directorio.html) · ![](previews/claro-1-directorio.jpg) |
 | C2 | Cierre con foto | Alternativa | [html](previews/claro-2-cierre.html) · ![](previews/claro-2-cierre.jpg) |
 | C3 | ¿Para qué escribís? | Alternativa | [html](previews/claro-3-motivo.html) · ![](previews/claro-3-motivo.jpg) |
 | C4 | **Tarjetas grandes** | ✅ Aplicado en Luis Ramos | [html](previews/claro-4-tarjetas.html) · ![](previews/claro-4-tarjetas.jpg) |
+| C5 | Credencial | Alternativa | [html](previews/claro-5-credencial.html) · ![](previews/claro-5-credencial.jpg) |
+| C6 | Marquesina | Alternativa | [html](previews/claro-6-marquesina.html) · ![](previews/claro-6-marquesina.jpg) |
 
-- **C1. Directorio:** Título a la izquierda y un renglón por contacto: Moon Sports, LED Sports e Instagram, con para qué escribirle a cada uno.
+- **C1. Directorio (aplicado en JP Ruiz Gomez):** Título a la izquierda y un renglón por contacto: Moon Sports, LED Sports e Instagram, con para qué escribirle a cada uno.
+  - **React:** [`react/ContactDirectorioClaro.jsx`](react/ContactDirectorioClaro.jsx). Es el A1 con los colores del tema (`brand.dorado`, `brand.amber`, `brand.bone`, `brand.brown`, `brand.amberLight`), así que sirve en paleta clara u oscura, y en Nippo. Lee `contact` (`title`, `label`, `handle`, `url`, `for`, `image`), `socialMedia` y `shortName`.
 - **C2. Cierre con foto:** Media pantalla con la foto del título y del otro lado "¿Jugamos juntos?" con las agencias y un botón grande a Instagram.
 - **C3. ¿Para qué escribís?:** El visitante elige si es de un club, una marca o prensa/fan, y la tarjeta le muestra a quién escribirle.
 - **C4. Tarjetas grandes (aplicado en Luis Ramos):** Cuatro tarjetas 2x2 (Instagram, Transfermarkt, representante en azul y marketing) con el logo en gris de fondo.
   - **React:** [`react/ContactTarjetasClaro.jsx`](react/ContactTarjetasClaro.jsx).
+- **C5. Credencial:** una credencial colgante con foto, dorsal, nombre, escudo y datos rápidos (edad, altura, pie, nacionalidad) que entra balanceándose; al lado "Hablemos de fútbol" y un renglón por canal (clubes, marcas, fans y prensa) con su botón. Sirve cuando los que escriben son sobre todo clubes: la ficha básica queda a la vista.
+- **C6. Marquesina:** "¿Jugamos juntos?" y una marquesina gigante con HABLEMOS, el apellido calado y dos fotos en píldora; debajo, tres botones grandes (representante resaltado, marketing e Instagram). La marquesina se frena con el mouse y queda quieta con movimiento reducido.
 
 ## Kit azul (diseñado para Ronaldo Martínez)
 
@@ -66,6 +71,13 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
 
 - **A1. Directorio (aplicado en Ronaldo Martínez):** a la izquierda el título, una línea de texto y el botón de Transfermarkt; a la derecha una fila por contacto (representante, marketing e Instagram personal) con logo, rol en dorado, nombre grande, handle y para qué escribir. Con mouse, la fila se corre a la derecha y la flecha se llena.
   - **React:** [`react/ContactDirectorioAzul.jsx`](react/ContactDirectorioAzul.jsx). Lee `contact` (`title`, `label`, `handle`, `url`, `for`, `image`) y `socialMedia` (Instagram y Transfermarkt).
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| A5 | Credencial | Alternativa | [html](previews/azul-5-credencial.html) · ![](previews/azul-5-credencial.jpg) |
+| A6 | Marquesina | Alternativa | [html](previews/azul-6-marquesina.html) · ![](previews/azul-6-marquesina.jpg) |
+
+- **A5 / A6:** las mismas Credencial y Marquesina del kit claro (C5 / C6) en la paleta azul oscura.
 
 ## Kit oscuro (diseñado para Guido Mainero)
 

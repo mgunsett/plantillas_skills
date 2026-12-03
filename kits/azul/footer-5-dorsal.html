@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footer 5 · Dorsal</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--A:var(--lime);--A2:var(--mag);--INK:var(--bone);--CARD:var(--bg2);--LN:var(--line);--ON:#050C1A;--SOFT:#ffffff1f;--FB:#03070d}
+footer{position:relative;background:var(--FB);border-top:1px solid var(--LN);padding:64px 60px 28px;overflow:hidden}
+.g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;position:relative;z-index:1}
+.nb{position:absolute;right:-20px;bottom:-90px;font-size:460px;opacity:.7;font-weight:700;line-height:.8;color:transparent;-webkit-text-stroke:2px var(--LN);pointer-events:none}
+.id .t{display:flex;align-items:center;gap:14px}
+.id img{width:52px;height:52px;object-fit:contain}
+.id b{display:block;font-size:30px;line-height:.9;text-transform:uppercase;color:var(--A)}
+.id small{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gray);margin-top:6px}
+.id p{margin-top:18px;font-size:14px;line-height:1.55;color:var(--gray);max-width:34ch}
+h4{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--A2);margin-bottom:14px}
+ul{list-style:none}li+li{margin-top:9px}
+li a{color:var(--INK);text-decoration:none;font-size:15px}
+li a small{display:block;font-size:11px;color:var(--gray)}
+.bt{position:relative;z-index:1;margin-top:56px;padding-top:22px;border-top:1px solid var(--LN);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cp{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+.up{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--INK);text-decoration:none}
+.up i{width:40px;height:40px;border-radius:50%;background:var(--A);color:var(--ON);display:grid;place-items:center;font-style:normal}
+a:focus-visible{outline:2px solid var(--A2);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){li a{transition:color .3s}li a:hover{color:var(--A)}.up i{transition:transform .35s var(--ease)}.up:hover i{transform:translateY(-4px)}}
+@media (max-width:900px){footer{padding:48px 20px 24px}.g{grid-template-columns:1fr 1fr;gap:32px 20px}.id{grid-column:1/-1}.nb{font-size:240px;right:-16px;bottom:-50px}.bt{flex-direction:column;align-items:flex-start}}
+</style></head><body>
+<div class="pre">· fin de contacto ·</div>
+<footer>
+  <span class="nb" aria-hidden="true">{{number}}</span>
+  <div class="g">
+    <div class="id"><div class="t"><img src="{{crest}}" alt="{{club}}"><div><b>{{last}}</b><small>#{{number}} · {{position}}</small></div></div><p>{{bio}}</p></div>
+    <nav aria-label="Secciones"><h4>Secciones</h4><ul id="nv"></ul></nav>
+    <div><h4>Contacto</h4><ul id="rp"></ul></div>
+    <div><h4>Redes</h4><ul id="so"></ul></div>
+  </div>
+  <div class="bt"><span class="cp">© {{year}} {{full}}</span><span id="dev"></span><a class="up" href="#hero">Volver arriba <i aria-hidden="true">↑</i></a></div>
+</footer>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+nv.innerHTML=NAVL.map(([l,h])=>`<li><a href="${h}">${l}</a></li>`).join('')
+rp.innerHTML=CONTACT.reps.map(r=>`<li><a href="${r.u}" target="_blank" rel="noopener">${r.n}<small>${r.role}</small></a></li>`).join('')
+so.innerHTML=CONTACT.social.map(s=>`<li><a href="${s.u}" target="_blank" rel="noopener">${s.l}<small>${s.h}</small></a></li>`).join('')
+dev.outerHTML=DEV
+</script>
+</body></html>

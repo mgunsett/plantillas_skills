@@ -1,0 +1,73 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Navbar 7 · Botón flotante</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.lg{position:fixed;top:22px;left:40px;z-index:96;color:#fff;mix-blend-mode:difference;text-decoration:none;font-weight:700;font-size:22px;letter-spacing:.06em}
+.lg small{display:block;font-size:10px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;opacity:.8}
+.fb{position:fixed;top:20px;right:32px;z-index:96;display:flex;align-items:center;gap:12px;height:56px;padding:0 8px 0 20px;border-radius:999px;background:var(--acc);color:#fff;box-shadow:0 10px 30px #0A122640;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;transition:background .4s var(--ease),color .4s var(--ease)}
+.fb .n{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;position:relative;transition:transform .5s var(--ease)}
+.fb .n i{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .5s var(--ease)}
+.fb .n i:nth-child(1){transform:translateY(-4px)}.fb .n i:nth-child(2){transform:translateY(4px)}
+.open .fb{background:#fff;color:var(--deep)}
+.open .fb .n{background:var(--acc);color:#fff;transform:rotate(180deg)}
+.open .fb .n i:nth-child(1){transform:rotate(45deg)}.open .fb .n i:nth-child(2){transform:rotate(-45deg)}
+.cir{position:fixed;z-index:90;width:100px;height:100px;border-radius:50%;background:var(--deep);top:26px;right:40px;transform:scale(0);transition:transform .8s var(--ease);pointer-events:none}
+.open .cir{transform:scale(var(--k,30))}
+.mn{position:fixed;inset:0;z-index:92;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:40px;padding:110px 72px 56px;color:#fff;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .4s}
+.open .mn{visibility:visible;opacity:1;transition:opacity .3s .25s}
+.ph{position:relative;height:min(64vh,600px);border-radius:24px;overflow:hidden;transform:translateY(30px) scale(.96);opacity:0;transition:transform .9s var(--ease) .3s,opacity .6s .3s}
+.open .ph{transform:none;opacity:1}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:0;transition:opacity .5s var(--ease)}
+.ph img.on{opacity:1}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0A1226cc,transparent 50%)}
+.ph .nb{position:absolute;left:22px;bottom:4px;z-index:2;font-size:180px;font-weight:700;line-height:.8;color:transparent;-webkit-text-stroke:2px #ffffffcc}
+.ph .tg{position:absolute;right:22px;bottom:22px;z-index:2;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.ph .tg img{width:34px;height:34px;object-fit:contain}
+.ls a{display:flex;align-items:baseline;gap:18px;text-decoration:none;overflow:hidden;font-size:clamp(44px,5.4vw,88px);font-weight:700;text-transform:uppercase;line-height:1.05}
+.ls a span{display:inline-block;transform:translateY(110%);transition:transform .8s var(--ease)}
+.open .ls a span{transform:none}
+.ls a small{font-size:12px;font-weight:500;letter-spacing:.2em;color:var(--acc2);width:30px;flex-shrink:0}
+.ls a[aria-current] span{color:var(--acc2)}
+@media (hover:hover) and (pointer:fine){.ls:hover a span{opacity:.35}.ls a span{transition:transform .8s var(--ease),opacity .3s}.ls a:hover span{opacity:1}}
+.ft{display:flex;gap:28px;margin-top:34px;font-size:12px;letter-spacing:.08em;color:#ffffffa6;opacity:0;transition:opacity .5s .5s}
+.open .ft{opacity:1}
+.ft small{display:block;font-size:9px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:4px}
+.ft a{color:#fff;font-weight:700;text-decoration:none}
+@media (max-width:900px){
+  .lg{top:16px;left:18px;font-size:20px}
+  .fb{top:auto;bottom:18px;right:50%;transform:translateX(50%);height:58px}
+  .cir{top:auto;bottom:22px;right:calc(50% - 50px)}
+  .mn{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;padding:68px 22px 100px;align-items:start}
+  .ph{height:26vh;min-height:170px;border-radius:18px;margin-bottom:22px}
+  .ph .nb{font-size:110px}
+  .ls a{font-size:11vw;gap:12px}
+  .ft{flex-wrap:wrap;gap:12px 22px;margin-top:22px}
+}
+</style></head><body>
+<a class="lg" href="#hero" aria-label="Inicio · {{full}}">{{initials}}·{{number}}<small>{{last}}</small></a>
+<button class="fb" id="fb" aria-expanded="false" aria-controls="mn"><em id="fbl" style="font-style:normal">Menú</em><span class="n" aria-hidden="true"><i></i><i></i></span></button>
+<div class="cir" id="cir" aria-hidden="true"></div>
+<div class="mn" id="mn" role="dialog" aria-label="Menú">
+  <div class="ph" id="ph"><span class="nb" aria-hidden="true">{{number}}</span><span class="tg"><img src="{{crest}}" alt="">{{club}}</span></div>
+  <nav aria-label="Principal"><div class="ls" id="ls"></div><div class="ft" id="ft"></div></nav>
+</div>
+<main id="demo"></main>
+<script src="player.js"></script><script src="kit.js"></script><script src="demo.js"></script><script src="navkit.js"></script>
+<script>
+const fb=document.getElementById('fb'),fbl=document.getElementById('fbl'),ph=document.getElementById('ph'),cir=document.getElementById('cir')
+const pics=[P.photos.portrait,...GAL.map(g=>g.s)]
+ph.insertAdjacentHTML('afterbegin',NAVL.map((_,i)=>`<img src="${pics[i%pics.length]}" alt="" loading="lazy" class="${i?'':'on'}">`).join(''))
+NK.links(document.getElementById('ls'),(l,h,i)=>`<a href="${h}" data-i="${i}"><small>0${i+1}</small><span style="transition-delay:${.3+i*.05}s">${l}</span></a>`)
+document.getElementById('ft').innerHTML=CONTACT.reps.map(r=>`<div><small>${r.role}</small><a href="${r.u}" target="_blank" rel="noopener">${r.n}</a></div>`).join('')+`<div><small>Instagram</small><a href="${P.instagram.u}" target="_blank" rel="noopener">${P.instagram.h}</a></div>`
+const show=i=>ph.querySelectorAll('img').forEach((im,j)=>im.classList.toggle('on',j==i))
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('.ls a').forEach(a=>{a.onmouseenter=a.onfocus=()=>show(a.dataset.i)})
+NK.spy(h=>document.querySelectorAll('.ls a').forEach(a=>{if(a.getAttribute('href')===h){a.setAttribute('aria-current','true');show(a.dataset.i)}else a.removeAttribute('aria-current')}))
+const fit=()=>{const r=cir.getBoundingClientRect(),cx=r.left+50,cy=r.top+50,d=Math.max(Math.hypot(cx,cy),Math.hypot(innerWidth-cx,cy),Math.hypot(cx,innerHeight-cy),Math.hypot(innerWidth-cx,innerHeight-cy));cir.style.setProperty('--k',(d/50+.2).toFixed(2))}
+addEventListener('resize',fit);fit()
+function tog(v){fit();document.body.classList.toggle('open',v);fb.setAttribute('aria-expanded',v);fbl.textContent=v?'Cerrar':'Menú';document.documentElement.style.overflow=v?'hidden':''}
+fb.onclick=()=>tog(!document.body.classList.contains('open'))
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){tog(false);NK.go(e)}})
+addEventListener('keydown',e=>e.key==='Escape'&&tog(false))
+NK.autoOpen(()=>tog(true))
+</script>
+<script src="bind.js"></script>
+</body></html>

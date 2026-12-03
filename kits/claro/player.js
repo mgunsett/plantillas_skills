@@ -48,8 +48,8 @@ window.P = {
   },
 
   // Partidos de EJEMPLO para la preview. En React salen de useMatches / el panel /admin.
-  lastMatch: { home: 'ALI', away: 'CRI', homeName: 'Alianza Lima', awayName: 'Sporting Cristal', hs: '2', as: '1', date: '16 NOV', note: 'Final' },
-  nextMatch: { home: 'MEL', away: 'ALI', homeName: 'Melgar', awayName: 'Alianza Lima', date: '30 NOV', venue: 'Monumental UNSA' },
+  lastMatch: { home: 'ALI', away: 'CRI', homeName: 'Alianza Lima', awayName: 'Sporting Cristal', hs: '2', as: '1', date: '16 NOV', note: 'Final', comp: 'Liga 1', homeCrest: 'img/escudo-actual.webp', awayCrest: 'img/esc_rival.svg' },
+  nextMatch: { home: 'MEL', away: 'ALI', homeName: 'Melgar', awayName: 'Alianza Lima', date: '30 NOV', venue: 'Monumental UNSA', time: '19:00', comp: 'Liga 1', homeCrest: 'img/esc_rival.svg', awayCrest: 'img/escudo-actual.webp' },
 
   // Temporada: k = clave, l = rótulo, v = valor. hl marca el número destacado.
   season: [

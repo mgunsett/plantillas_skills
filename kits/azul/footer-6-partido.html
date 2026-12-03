@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footer 6 · Fixture</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--A:var(--lime);--A2:var(--mag);--INK:var(--bone);--CARD:var(--bg2);--LN:var(--line);--ON:#050C1A;--SOFT:#ffffff1f;--FB:#03070d}
+footer{background:var(--FB);border-top:1px solid var(--LN);padding:40px 60px 26px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:var(--CARD);border:1px solid var(--LN)}
+.m.nx{background:var(--A);color:var(--ON);border-color:var(--A)}
+.m .lb{grid-column:1/-1;display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--A2)}
+.m.nx .lb{color:var(--ON);opacity:.75}
+.m img{width:40px;height:40px;object-fit:contain}
+.m .tm{font-size:15px;font-weight:700;text-transform:uppercase;color:var(--INK)}
+.m.nx .tm{color:var(--ON)}.m .tm.r{text-align:right}
+.m .sc{font-size:30px;font-weight:700;color:var(--A);font-variant-numeric:tabular-nums;white-space:nowrap}
+.m.nx .sc{color:var(--ON);font-size:24px}
+.rw{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.lg{font-weight:700;font-size:30px;letter-spacing:.06em;color:var(--A);text-decoration:none}.lg span{color:var(--A2)}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);text-decoration:none}
+.so{display:flex;gap:8px}
+.so a{width:40px;height:40px;border-radius:50%;border:1px solid var(--LN);display:grid;place-items:center;color:var(--A);font-size:17px}
+.so img{width:18px;height:18px}
+.bt{margin-top:24px;padding-top:18px;border-top:1px solid var(--LN);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cp{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
+a:focus-visible{outline:2px solid var(--A2);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){nav a{transition:color .3s}nav a:hover{color:var(--A)}.so a{transition:border-color .3s}.so a:hover{border-color:var(--A)}}
+@media (max-width:900px){footer{padding:32px 20px 22px}.mt{grid-template-columns:1fr}.m{padding:14px 16px;gap:10px}.m img{width:34px;height:34px}.m .tm{font-size:12px}.m .sc{font-size:24px}.m.nx .sc{font-size:19px}.rw{flex-direction:column;align-items:flex-start;gap:18px}nav{gap:14px 20px}.bt{flex-direction:column;align-items:flex-start}}
+</style></head><body>
+<div class="pre">· fin de contacto ·</div>
+<footer>
+  <div class="mt">
+    <div class="m"><div class="lb"><span>Último partido · {{lastMatch.comp}}</span><span>{{lastMatch.date}}</span></div><img src="{{lastMatch.homeCrest}}" alt=""><span class="tm">{{lastMatch.homeName}}</span><span class="sc">{{lastMatch.hs}} – {{lastMatch.as}}</span><span class="tm r">{{lastMatch.awayName}}</span><img src="{{lastMatch.awayCrest}}" alt=""></div>
+    <div class="m nx"><div class="lb"><span>Próximo · {{nextMatch.venue}}</span><span>{{nextMatch.date}}</span></div><img src="{{nextMatch.homeCrest}}" alt=""><span class="tm">{{nextMatch.homeName}}</span><span class="sc">{{nextMatch.time}}</span><span class="tm r">{{nextMatch.awayName}}</span><img src="{{nextMatch.awayCrest}}" alt=""></div>
+  </div>
+  <div class="rw"><a class="lg" href="#hero" aria-label="Volver al inicio">{{initials}}<span>_</span>{{number}}</a><nav id="nv" aria-label="Secciones"></nav><div class="so" id="so"></div></div>
+  <div class="bt"><span class="cp">© {{year}} {{full}} · Todos los derechos reservados</span><span id="dev"></span></div>
+</footer>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+nv.innerHTML=NAVL.map(([l,h])=>`<a href="${h}">${l}</a>`).join('')
+const [ig,tm]=CONTACT.social
+so.innerHTML=`<a href="${ig.u}" target="_blank" rel="noopener" aria-label="Instagram">${IG}</a><a href="${tm.u}" target="_blank" rel="noopener" aria-label="Transfermarkt"><img src="img/tm.svg" alt=""></a>`
+dev.outerHTML=DEV
+</script>
+</body></html>

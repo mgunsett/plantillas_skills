@@ -50,14 +50,20 @@ Opciones en paleta clara (blanco azulado, azul del club y rojo) con tipografía 
 |---|---|---|---|
 | C1 | Pulido | Alternativa | [html](previews/claro-1-pulido.html) · ![](previews/claro-1-pulido.jpg) |
 | C2 | Con navegación | Alternativa | [html](previews/claro-2-navegacion.html) · ![](previews/claro-2-navegacion.jpg) |
-| C3 | **Firma** | ✅ Aplicado en Luis Ramos | [html](previews/claro-3-firma.html) · ![](previews/claro-3-firma.jpg) |
+| C3 | **Firma** | ✅ Aplicado en Luis Ramos y JP Ruiz Gomez | [html](previews/claro-3-firma.html) · ![](previews/claro-3-firma.jpg) |
 | C4 | Escudos | Alternativa | [html](previews/claro-4-escudos.html) · ![](previews/claro-4-escudos.jpg) |
+| C5 | Dorsal | Alternativa | [html](previews/claro-5-dorsal.html) · ![](previews/claro-5-dorsal.jpg) |
+| C6 | Fixture | Alternativa | [html](previews/claro-6-partido.html) · ![](previews/claro-6-partido.jpg) |
 
 - **C1. Pulido:** Una sola línea: logo, redes, derechos y el crédito de desarrollo.
 - **C2. Con navegación:** Columnas con logo y bajada, secciones, contactos y redes.
 - **C3. Firma (aplicado en Luis Ramos):** Escudo, posición y club, links, Volver arriba y la firma RAM9S gigante a todo el ancho, con el dorsal en rojo en lugar de la O.
   - **React:** [`react/FooterFirmaClaro.jsx`](react/FooterFirmaClaro.jsx).
+  - **React con paleta del tema (JP Ruiz Gomez):** [`react/FooterFirmaPaleta.jsx`](react/FooterFirmaPaleta.jsx). Igual al anterior, pero el fondo es `brand.brownDark`, toma la firma de `fullName` + `fullName2` (apellido compuesto: RUIZ G19MEZ) y elige el logo de Sportfolio según `PALETTE`, que `theme.js` tiene que exportar (`export const PALETTE`). Necesita `assets/logo_sport.png` y `assets/logo_sport_dark.webp` del starter.
 - **C4. Escudos:** Franja con los escudos de sus 8 clubes en gris (Alianza a color) y debajo logo, derechos, crédito y Volver arriba.
+
+- **C5. Dorsal:** escudo, apellido y bio corta, columnas de secciones, contactos y redes, y el dorsal calado gigante de fondo. Abajo derechos, crédito y Volver arriba.
+- **C6. Fixture:** arriba el último resultado y el próximo partido con escudos (el próximo en el color del club), debajo logo, secciones y redes, y la línea de derechos con el crédito. En React conviene alimentarlo con `useMatches`, como el matchbox del hero.
 
 La firma cambia la primera "O" del apellido por el dorsal en rojo (RAM9S). Si el apellido no tiene O, el dorsal va al final. El tamaño se ajusta midiendo el texto real.
 
@@ -71,6 +77,13 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
 
 - **A3. Firma (aplicado en Ronaldo Martínez):** escudo con posición y club, botón "Volver arriba", links a redes y contactos, y la firma gigante a todo el ancho con los dos últimos caracteres en contorno (en Ronaldo, `ronaldo77`). Abajo, derechos y crédito de Sportfolio.
   - **React:** [`react/FooterFirmaAzul.jsx`](react/FooterFirmaAzul.jsx). La firma es la constante `SIGNATURE`; un `ResizeObserver` ajusta el tamaño de letra para que ocupe justo el ancho. La entrada usa `IntersectionObserver` y no ScrollTrigger, porque el footer es lo último y su posición cambia cuando cargan las secciones de arriba.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| A5 | Dorsal | Alternativa | [html](previews/azul-5-dorsal.html) · ![](previews/azul-5-dorsal.jpg) |
+| A6 | Fixture | Alternativa | [html](previews/azul-6-partido.html) · ![](previews/azul-6-partido.jpg) |
+
+- **A5 / A6:** los mismos Dorsal y Fixture del kit claro (C5 / C6) en la paleta azul oscura.
 
 ## Kit oscuro (diseñado para Guido Mainero)
 

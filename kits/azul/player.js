@@ -48,8 +48,8 @@ window.P = {
   },
 
   // Partidos de EJEMPLO. En React salen de useMatches / el panel /admin.
-  lastMatch: { home: 'VEL', away: 'BOC', homeName: 'Vélez', awayName: 'Boca Juniors', hs: '2', as: '1', date: '16 NOV', note: 'Final' },
-  nextMatch: { home: 'RIV', away: 'VEL', homeName: 'River Plate', awayName: 'Vélez', date: '30 NOV', venue: 'Monumental' },
+  lastMatch: { home: 'VEL', away: 'BOC', homeName: 'Vélez', awayName: 'Boca Juniors', hs: '2', as: '1', date: '16 NOV', note: 'Final', comp: 'Liga Profesional', homeCrest: 'img/escudo-actual.webp', awayCrest: 'img/esc_rival.svg' },
+  nextMatch: { home: 'RIV', away: 'VEL', homeName: 'River Plate', awayName: 'Vélez', date: '30 NOV', venue: 'Monumental', time: '19:00', comp: 'Liga Profesional', homeCrest: 'img/esc_rival.svg', awayCrest: 'img/escudo-actual.webp' },
 
   // Temporada (en React llega de API-Football). La primera es el número del Marcador.
   season: [

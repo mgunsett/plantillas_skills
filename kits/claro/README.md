@@ -3,7 +3,7 @@
 Previews de Navbar y Hero armadas para el rediseño de **Luis Ramos**, convertidas en plantillas: todo lo que es del jugador está en `player.js`.
 
 - **Estilo:** fondo blanco azulado (`#F4F6FB`), acento del club (`--acc`, azul marino `#17285A`), segundo acento (`--acc2`, rojo `#E23744`) y tipografía Nippo. Para otro club se cambian `--acc`, `--acc2` y, si hace falta, `--deep` en `base.css`.
-- **Secciones:** Navbar (5 opciones) y Hero (6 opciones). Las demás secciones se pueden sumar con la misma estructura.
+- **Secciones:** Navbar (7 opciones) y Hero (6 opciones). Las demás secciones se pueden sumar con la misma estructura.
 - **Comparador:** `index.html` muestra cada opción en desktop 1440 y mobile 390 y, en los navbar, también con el menú abierto.
 
 ## Archivos

@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contacto 6 · Marquesina</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--A:var(--lime);--A2:var(--mag);--INK:var(--bone);--CARD:var(--bg2);--LN:var(--line);--ON:#050C1A;--SOFT:#ffffff1f}
+.sec{padding-left:0;padding-right:0}
+.hd{padding:0 60px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hd .k{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--A2)}
+.hd h2{margin-top:8px;font-size:clamp(30px,3.4vw,52px);line-height:.95;text-transform:uppercase;color:var(--INK)}
+.hd p{font-size:14px;color:var(--gray);max-width:36ch;line-height:1.5}
+.mq{margin:28px 0 40px;overflow:hidden;border-top:1px solid var(--LN);border-bottom:1px solid var(--LN);padding:14px 0}
+.mq .tr{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq span{font-size:clamp(64px,9vw,150px);font-weight:700;text-transform:uppercase;line-height:1;white-space:nowrap;color:var(--A);padding-right:.35em}
+.mq span i{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--A)}
+.mq span img{display:inline-block;height:.62em;width:auto;vertical-align:.08em;margin:0 .25em;border-radius:999px;aspect-ratio:1.6;object-fit:cover}
+@keyframes mq{to{transform:translateX(-50%)}}
+.bt{padding:0 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bt a{display:flex;align-items:center;gap:16px;padding:16px 20px 16px 16px;border-radius:999px;background:var(--CARD);border:1px solid var(--LN);text-decoration:none;color:var(--INK)}
+.bt a.hl{background:var(--A);color:var(--ON);border-color:var(--A)}
+.bt .lg{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;flex-shrink:0;color:var(--A);font-size:26px;overflow:hidden}
+.bt .lg img{width:78%;height:78%;object-fit:contain}
+.bt b{display:block;font-size:20px;text-transform:uppercase;line-height:1}
+.bt small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:5px}
+.bt .ar{margin-left:auto;font-size:20px}
+@media (hover:hover) and (pointer:fine){.bt a{transition:transform .35s var(--ease)}.bt a:hover{transform:translateY(-4px)}.mq:hover .tr{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.mq .tr{animation:none}}
+@media (max-width:900px){.hd,.bt{padding:0 20px}.bt{grid-template-columns:1fr}.mq{margin:22px 0 28px}}
+</style></head><body>
+<section class="sec" id="contact">
+  <div class="hd"><div><div class="k">Contacto</div><h2>¿Jugamos juntos?</h2></div><p>Clubes, marcas, prensa o hinchas: cada uno tiene su canal directo.</p></div>
+  <div class="mq" aria-hidden="true"><div class="tr" id="tr"></div></div>
+    <div class="bt" id="bt"></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+const one=`<span>Hablemos<img src="${P.photos.contact}" alt=""><i>${P.last}</i><img src="${P.photos.portrait}" alt="">#${P.number}</span>`
+tr.innerHTML=one+one
+const [ig]=CONTACT.social
+const B=[{role:CONTACT.reps[0].for,n:CONTACT.reps[0].n,u:CONTACT.reps[0].u,lg:`<img src="${CONTACT.reps[0].img}" alt="">`,hl:1},{role:CONTACT.reps[1].for,n:CONTACT.reps[1].n,u:CONTACT.reps[1].u,lg:`<img src="${CONTACT.reps[1].img}" alt="">`},{role:'Fans y prensa',n:ig.h,u:ig.u,lg:IG}]
+bt.innerHTML=B.map((b,i)=>`<a class="rv ${b.hl?'hl':''}" style="animation-delay:${i*.08}s" href="${b.u}" target="_blank" rel="noopener"><span class="lg">${b.lg}</span><span><small>${b.role}</small><b>${b.n}</b></span><span class="ar" aria-hidden="true">↗</span></a>`).join('')
+</script>
+</body></html>

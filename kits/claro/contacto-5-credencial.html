@@ -1,0 +1,52 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contacto 5 · Credencial</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--A:var(--acc);--A2:var(--acc2);--INK:var(--ink);--CARD:var(--bg2);--LN:var(--line);--ON:#fff;--SOFT:#E3E8F2}
+.w{display:grid;grid-template-columns:400px 1fr;gap:72px;align-items:center}
+.cr{position:relative;background:var(--CARD);border:1px solid var(--LN);border-radius:22px;padding:14px;box-shadow:0 30px 60px #00000026;transform:rotate(-3deg);transform-origin:50% 0}
+.cr:before{content:"";position:absolute;left:50%;top:-70px;width:34px;height:84px;margin-left:-17px;border-radius:0 0 8px 8px;background:var(--A);z-index:-1}
+.cr .hole{width:54px;height:8px;border-radius:8px;background:var(--SOFT);margin:4px auto 12px}
+.cr .ph{position:relative;height:300px;border-radius:14px;overflow:hidden}
+.cr .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.cr .ph b{position:absolute;right:12px;top:6px;font-size:76px;line-height:1;color:#fff;font-weight:700;text-shadow:0 4px 20px #0006}
+.cr .nm{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:16px 6px 8px}
+.cr .nm h3{font-size:28px;line-height:.95;text-transform:uppercase;color:var(--A)}
+.cr .nm small{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gray);margin-bottom:6px}
+.cr .nm img{width:46px;height:46px;object-fit:contain}
+.cr dl{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px dashed var(--LN);margin:6px 6px 4px;padding-top:12px}
+.cr dt{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.cr dd{font-size:17px;font-weight:700;color:var(--INK);margin-top:2px}
+.tx h2{font-size:clamp(44px,5.4vw,84px);line-height:.9;text-transform:uppercase;color:var(--A)}
+.tx .k{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--A2);margin-bottom:10px}
+.tx p{margin-top:16px;color:var(--gray);font-size:15px;line-height:1.55;max-width:46ch}
+.ch{margin-top:34px;border-top:1px solid var(--LN)}
+.ch a{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--LN);text-decoration:none;color:var(--INK)}
+.ch .f{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--A2)}
+.ch .n{font-size:24px;font-weight:700;text-transform:uppercase;line-height:1}
+.ch .n small{display:block;font-size:13px;font-weight:400;text-transform:none;color:var(--gray);margin-top:4px}
+.ch .go{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;background:var(--A);color:var(--ON);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.rvc{opacity:0;transform:translateY(-30px) rotate(-8deg);animation:sw 1.4s var(--ease) .1s forwards}
+@keyframes sw{to{opacity:1;transform:rotate(-3deg)}}
+@media (hover:hover) and (pointer:fine){.ch .go{transition:transform .35s var(--ease)}.ch a:hover .go{transform:translateX(-6px)}}
+@media (max-width:900px){.w{grid-template-columns:1fr;gap:56px}.cr{max-width:340px;margin:60px auto 0}.cr .ph{height:240px}
+ .ch a{grid-template-columns:1fr auto;gap:6px 14px}.ch .f{grid-column:1/-1}.ch .n{font-size:20px}.ch .go{padding:10px 13px}.ch .go em{display:none}.cr dl{gap:6px}.cr dd{font-size:14px}}
+</style></head><body>
+<section class="sec" id="contact"><div class="w">
+  <div class="cr rvc" aria-label="Credencial de {{full}}">
+    <div class="hole"></div>
+    <div class="ph"><img src="{{photos.portrait}}" alt="{{alts.portrait}}" loading="lazy"><b>{{number}}</b></div>
+    <div class="nm"><div><small>{{position}}</small><h3>{{first}}<br>{{last}}</h3></div><img src="{{crest}}" alt="{{club}}"></div>
+    <dl><div><dt>Edad</dt><dd>{{age}}</dd></div><div><dt>Altura</dt><dd>{{height}}</dd></div><div><dt>Pie</dt><dd>{{foot}}</dd></div><div><dt>Nac.</dt><dd>{{natCode}}</dd></div></dl>
+  </div>
+  <div class="tx">
+    <div class="k">Contacto</div><h2>Hablemos<br>de fútbol</h2>
+    <p>Elegí el canal según lo que necesites: clubes y transferencias con su representante, marcas con marketing, y todo lo demás por Instagram.</p>
+    <div class="ch" id="ch"></div>
+  </div>
+</div></section>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+const [ig]=CONTACT.social
+const L=[...CONTACT.reps.map(r=>({f:r.for,n:r.n,h:r.role+' · '+r.h,u:r.u})),{f:'Fans y prensa',n:'Instagram',h:ig.h,u:ig.u}]
+ch.innerHTML=L.map((c,i)=>`<a class="rv" style="animation-delay:${.3+i*.08}s" href="${c.u}" target="_blank" rel="noopener"><span class="f">${c.f}</span><span class="n">${c.n}<small>${c.h}</small></span><span class="go"><em style="font-style:normal">Escribir</em> ↗</span></a>`).join('')
+</script>
+</body></html>

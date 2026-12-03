@@ -12,7 +12,7 @@ Hay dos estilos:
 
 | Sección | Clásico | Kit neón | Kit claro | Kit azul | Carpeta |
 |---|---|---|---|---|---|
-| **Navbar** | (dentro del starter) | — | C1 Cápsula con dorsal · C2 Escudo al centro · C3 Riel lateral · C4 Zócalo de partido · ⚛ C5 Índice a pantalla completa | ⚛ C5 Índice (en azul) | [00-navbar](modelos/00-navbar/) |
+| **Navbar** | (dentro del starter) | — | C1 Cápsula con dorsal · C2 Escudo al centro · C3 Riel lateral · C4 Zócalo de partido · ⚛ C5 Índice a pantalla completa · ⚛ C6 Cajón con partido (JP Ruiz Gomez) · C7 Botón flotante | ⚛ C5 Índice (en azul) | [00-navbar](modelos/00-navbar/) |
 | **Hero** | ✅ Recorte + apellido gigante + scroll animado + MatchBox | N1 Dorsal gigante · N2 Split editorial · N3 Marquesina · ⚛ N4 Transmisión TV | C1 Split editorial · C2 Marquesina · C3 Transmisión TV · C4 Franjas del club · C5 Portada de revista · ⚛ C6 Split con ficha | ⚛ A5 Split con ficha oscuro | [01-hero](modelos/01-hero/) |
 | **MatchBox** (dentro del hero) | ✅ Pestaña lateral "Partidos" · Kit oscuro: O1 Zócalo · O2 Cuenta regresiva · O3 Dos entradas · O4 Píldora · O5 Tarjeta doble · ⚛ O6 Tarjeta en filas (Guido Mainero) | ⚛ M1 Marcador de TV · ⚛ M2 Tarjeta con pestañas · ⚛ M3 Dos tickets (Polaco Fydriszewski) | — | — | [01-hero](modelos/01-hero/#matchbox-último-resultado-y-próximo-partido-diseñado-para-polaco-fydriszewski) |
 | **Final / torneo** | ✅ "La Quinta": número gigante, cuenta regresiva (con estado "En juego": reloj en cero), estrellas, camino a la final, galería · Kit oscuro: O1 Rumbo (base Keki) · ⚛ O2 Entradas (Guido Mainero) · O3 Cuadro · O4 Ronda por ronda | — | — | — | [02-final](modelos/02-final/) |
@@ -20,8 +20,8 @@ Hay dos estilos:
 | **Videos** | 1 Programa · 2 Stories · 3 Temporadas · 4a Cards en foco · 4b Cards + riel de Instagram · ✅⚛ 6 Compacto + riel · 7 Programa con ficha · 8 Pantalla de estadio · 9 Split | N1 Programa · N2 Stories · ⚛ N3 Temporadas · N4 Paneles | C1 Programa · C2 Stories · C3 Temporadas · C4 Paneles · C5 Mazo de reels · ⚛ C6 Compacto + Temporadas · C7 Diagonal con ficha · C8 Pantalla de estadio | ⚛ A5 Destacado + reels | [04-videos](modelos/04-videos/) |
 | **Galería** | ✅ 1 Pestañas y mosaico · 2 Álbumes · 3 Carriles | ⚛ N1 Mosaico con pestañas · N2 Carriles · N3 Álbum editorial · N4 Hoja de contactos | C1 Mosaico con pestañas · ⚛ C2 Carriles · C3 Álbum editorial · C4 Hoja de contactos · C5 Mesa de fotos · ⚛ C6 Columnas en movimiento (JP Ruiz Gomez) | A5 Revelado · A6 Capítulos · A7 Mesa de fotos · A8 Columnas en movimiento | [05-galeria](modelos/05-galeria/) |
 | **Prensa** | ✅ 1 Titulares · 2 Recortes · 3 Destacada · 4 Zócalo · 5 Pase a pase | N1 Titulares · N2 Recortes · ⚛ N3 Nota destacada · N4 Lo publicaron | C1 Titulares · C2 Recortes · ⚛ C3 Nota destacada · C4 Lo publicaron | A5 Cronología · ⚛ A6 En portada | [06-prensa](modelos/06-prensa/) |
-| **Contacto** | 1 Directorio · 2 Cierre con foto · 3 ¿Para qué escribís? · ✅ 4 Tarjetas mejoradas | N1 Directorio · N2 Cierre con foto · N3 ¿Para qué escribís? · ⚛ N4 Tarjetas grandes | C1 Directorio · C2 Cierre con foto · C3 ¿Para qué escribís? · ⚛ C4 Tarjetas grandes | ⚛ A1 Directorio | [07-contacto](modelos/07-contacto/) |
-| **Footer** | ✅ 1 Pulido · 2 Con navegación · 3 Firma | N1 Pulido · N2 Con navegación · ⚛ N3 Firma · N4 Escudos | C1 Pulido · C2 Con navegación · ⚛ C3 Firma · C4 Escudos | ⚛ A3 Firma | [08-footer](modelos/08-footer/) |
+| **Contacto** | 1 Directorio · 2 Cierre con foto · 3 ¿Para qué escribís? · ✅ 4 Tarjetas mejoradas | N1 Directorio · N2 Cierre con foto · N3 ¿Para qué escribís? · ⚛ N4 Tarjetas grandes | ⚛ C1 Directorio (JP Ruiz Gomez) · C2 Cierre con foto · C3 ¿Para qué escribís? · ⚛ C4 Tarjetas grandes · C5 Credencial · C6 Marquesina | ⚛ A1 Directorio · A5 Credencial · A6 Marquesina | [07-contacto](modelos/07-contacto/) |
+| **Footer** | ✅ 1 Pulido · 2 Con navegación · 3 Firma | N1 Pulido · N2 Con navegación · ⚛ N3 Firma · N4 Escudos | C1 Pulido · C2 Con navegación · ⚛ C3 Firma (Luis Ramos, JP Ruiz Gomez) · C4 Escudos · C5 Dorsal · C6 Fixture | ⚛ A3 Firma · A5 Dorsal · A6 Fixture | [08-footer](modelos/08-footer/) |
 | **Clubes** | (dentro de Estadísticas) | N1 Línea de tiempo · ⚛ N2 Grilla de escudos · N3 Planilla · N4 Árbol de pases | C1 Línea de tiempo · ⚛ C2 Grilla de escudos · C3 Planilla · C4 Escalera · C5 Pasaporte · C6 Carrera en el tiempo · ⚛ C7 Fichas en riel (JP Ruiz Gomez) | ⚛ A2 Grilla de escudos · A5 Carrera en el tiempo · A6 Vitrina · A7 Fichas en riel | [09-clubes](modelos/09-clubes/) |
 
 ## Cuándo conviene cada uno
@@ -64,6 +64,12 @@ Hay dos estilos:
 | quiere que el hero ocupe toda la pantalla, sin barra | Navbar C5 (Índice a pantalla completa) o C3 (Riel lateral) |
 | quiere el próximo partido siempre visible | Navbar C4 (Zócalo de partido) |
 | tiene un escudo lindo y reconocible | Navbar C2 (Escudo al centro) |
+| quiere menú hamburguesa también en desktop, con el próximo partido a mano | Navbar C6 (Cajón con partido) |
+| quiere el hero limpio, sin barra, y un menú cómodo para el pulgar en mobile | Navbar C7 (Botón flotante) |
+| lo buscan sobre todo clubes y conviene mostrar su ficha al contactar | Contacto C5 / A5 (Credencial) |
+| quiere un cierre llamativo con pocos canales | Contacto C6 / A6 (Marquesina) |
+| tiene un apellido compuesto o largo para la firma | Footer C5 / A5 (Dorsal) o la Firma con `FooterFirmaPaleta.jsx` |
+| quiere los partidos también al final de la página | Footer C6 / A6 (Fixture) |
 | tiene notas en medios conocidos | Prensa N4 (Lo publicaron) |
 | tiene representante y agencia de marketing | Contacto N4 (Tarjetas grandes) o N3 |
 | tiene un apellido corto o con fuerza | Footer N3 (Firma) |

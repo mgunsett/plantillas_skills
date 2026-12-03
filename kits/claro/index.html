@@ -56,7 +56,9 @@ const SECS={
   ['navbar-2-escudo','Escudo al centro','Barra a todo el ancho con el escudo del club y el nombre al centro, y los links repartidos a los lados. Transparente sobre el hero; al pasar el hero se vuelve blanca y aparece una línea azul y roja abajo.',['La sección activa se subraya en rojo.','Mobile: dorsal a la izquierda, escudo al centro y un cajón lateral azul con los links grandes y el dorsal gigante de fondo.']],
   ['navbar-3-riel','Riel lateral','Riel vertical fijo a la izquierda con las iniciales, el dorsal, un índice numerado 01 a 06 (el activo se estira en rojo y muestra el nombre al pasar el mouse), Instagram y bandera.',['Deja libre todo el ancho de arriba para el hero.','Mobile: cabecera mínima arriba (se va al bajar) y una barra de secciones abajo, tipo app, que sigue a la sección activa.']],
   ['navbar-4-zocalo','Zócalo de partido','Una franja azul arriba con el último resultado, el próximo partido y la temporada corriendo, y debajo la barra blanca con el dorsal en rojo, nombre, posición y club.',['Al bajar, la franja se esconde y queda solo la barra.','Mobile: la franja sigue corriendo y el menú se despliega con los links en grilla y una tarjeta con los dos partidos.']],
-  ['navbar-5-indice','Índice a pantalla completa','Barra mínima (iniciales + dorsal, Contacto y MENÚ) que se invierte sola sobre fondos claros u oscuros. El menú abre a pantalla completa con los links gigantes numerados y el retrato.',['Abajo de los links, los contactos del representante, marketing e Instagram.','Mobile: el retrato queda arriba como portada y los links debajo.']]]],
+  ['navbar-5-indice','Índice a pantalla completa','Barra mínima (iniciales + dorsal, Contacto y MENÚ) que se invierte sola sobre fondos claros u oscuros. El menú abre a pantalla completa con los links gigantes numerados y el retrato.',['Abajo de los links, los contactos del representante, marketing e Instagram.','Mobile: el retrato queda arriba como portada y los links debajo.'],
+  ['navbar-6-cajon','Cajón con partido','Barra con el dorsal en círculo, apellido, posición y club, y un botón hamburguesa. Abre un cajón desde la derecha con las secciones numeradas, el próximo partido con escudos y botones a las redes.'],
+  ['navbar-7-burbuja','Botón flotante','Sin barra: iniciales arriba y una píldora MENÚ flotante. Un círculo crece desde el botón y muestra links gigantes con una foto que cambia según la sección.']]]],
  hero:['Hero',[
   ['hero-1-split','Split editorial','Texto a la izquierda (posición, club y Selección, nombre, bio, 4 datos y dos botones) y a la derecha un panel azul en diagonal con el dorsal en contorno, el escudo y el recorte con la pelota.',['El más comercial: deja claro quién es y a quién escribirle.','Usa el recorte con la camiseta de la Selección.']],
   ['hero-2-marquesina','Marquesina','Bandas inclinadas con RAMOS, LUIS RAMOS y DELANTERO que corren en sentidos opuestos detrás del recorte. Nombre abajo a la izquierda, 09 en rojo a la derecha y un zócalo azul con partidos y temporada en loop.',['Reemplaza a la MatchBox con el zócalo.','Mucho movimiento: ideal si se quiere un arranque con energía.']],
@@ -94,11 +96,15 @@ const SECS={
  contacto:['Contacto',[['contacto-1-directorio','Directorio','Título a la izquierda y un renglón por contacto: Moon Sports, LED Sports e Instagram, con para qué escribirle a cada uno.'],
   ['contacto-2-cierre','Cierre con foto','Media pantalla con la foto del título y del otro lado "¿Jugamos juntos?" con las agencias y un botón grande a Instagram.'],
   ['contacto-3-motivo','¿Para qué escribís?','El visitante elige si es de un club, una marca o prensa/fan, y la tarjeta le muestra a quién escribirle.'],
-  ['contacto-4-tarjetas','Tarjetas grandes','Cuatro tarjetas 2x2 (Instagram, Transfermarkt, representante en azul y marketing) con el logo en gris de fondo.']]],
+  ['contacto-4-tarjetas','Tarjetas grandes','Cuatro tarjetas 2x2 (Instagram, Transfermarkt, representante en azul y marketing) con el logo en gris de fondo.'],
+  ['contacto-5-credencial','Credencial','Credencial colgante con foto, dorsal y datos rápidos, y un renglón por canal con su botón.'],
+  ['contacto-6-marquesina','Marquesina','¿Jugamos juntos? con una marquesina gigante (HABLEMOS + apellido + fotos) y tres botones grandes.']]],
  footer:['Footer',[['footer-1-pulido','Pulido','Una sola línea: logo, redes, derechos y el crédito de desarrollo.'],
   ['footer-2-navegacion','Con navegación','Columnas con logo y bajada, secciones, contactos y redes.'],
   ['footer-3-firma','Firma','Escudo, posición y club, links, Volver arriba y la firma RAM9S gigante a todo el ancho, con el dorsal en rojo en lugar de la O.'],
-  ['footer-4-escudos','Escudos','Franja con los escudos de sus 8 clubes en gris (Alianza a color) y debajo logo, derechos, crédito y Volver arriba.']]],
+  ['footer-4-escudos','Escudos','Franja con los escudos de sus 8 clubes en gris (Alianza a color) y debajo logo, derechos, crédito y Volver arriba.'],
+  ['footer-5-dorsal','Dorsal','Escudo, apellido y bio, columnas de secciones, contactos y redes, con el dorsal calado de fondo.'],
+  ['footer-6-partido','Fixture','Último resultado y próximo partido con escudos, y debajo logo, secciones, redes y crédito.']]],
 }
 const ORDER=Object.keys(SECS),tabs=document.getElementById('tabs'),secs=document.getElementById('secs'),stage=document.getElementById('stage')
 let sec='navbar',cur={};try{const v=JSON.parse(localStorage.getItem('kitClaro')||'{}');if(SECS[v.sec])sec=v.sec;cur=v.cur||{}}catch(e){}
