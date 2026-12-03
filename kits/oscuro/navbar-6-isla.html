@@ -1,0 +1,111 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Navbar 6 · Cápsula e isla</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Navbar 6 · Cápsula e isla. Arriba, una cápsula con escudo, nombre y links (sección activa con un punto dorado).
+   Al pasar el hero, la cápsula se va y aparece abajo una isla compacta: dorsal con anillo de progreso,
+   la sección actual y MENÚ. La isla se abre hacia arriba como panel. Solo transform y opacity. */
+.glass{background:#121822d9;border:1px solid var(--line);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:0 14px 44px #0007}
+/* Cápsula superior */
+.cap{position:fixed;top:18px;left:50%;z-index:60;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;transform:translateX(-50%);transition:transform .6s var(--ease),opacity .4s}
+.cap.away{transform:translate(-50%,-150%);opacity:0;pointer-events:none}
+.id{display:flex;align-items:center;gap:10px;padding:0 18px 0 6px;text-decoration:none}
+.id img{width:34px;height:auto}
+.id span{display:flex;flex-direction:column;line-height:1;white-space:nowrap}
+.id small{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}
+.id b{font-family:var(--disp);font-weight:400;font-size:24px;letter-spacing:.04em;color:var(--ink)}
+.id b i{font-style:normal;color:var(--acc2)}
+.sep{width:1px;height:26px;background:var(--line);margin:0 6px}
+.lk{display:flex}
+.lk a{position:relative;padding:12px 15px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--gray);transition:color .3s}
+.lk a:after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc2);transform:scale(0);transition:transform .45s var(--ease)}
+.lk a[aria-current]{color:var(--ink)}.lk a[aria-current]:after{transform:scale(1)}
+.cta{display:flex;align-items:center;gap:10px;margin-left:6px;padding:7px 7px 7px 18px;border-radius:999px;background:var(--acc);color:#fff;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.cta em{width:30px;height:30px;border-radius:50%;background:var(--acc2);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:15px;transition:transform .35s var(--ease)}
+@media (hover:hover) and (pointer:fine){.lk a:not([aria-current]):hover{color:var(--ink)}.cta:hover em{transform:rotate(-45deg)}}
+/* Isla inferior */
+.isla{position:fixed;left:50%;bottom:20px;z-index:62;width:340px;margin-left:-170px;border-radius:30px;transform:translateY(160%);opacity:0;transition:transform .65s var(--ease),opacity .4s}
+.isla.on,.open .isla{transform:none;opacity:1}
+.bar{display:flex;align-items:center;gap:12px;padding:7px 7px 7px 7px}
+.ring{position:relative;width:46px;height:46px;flex:none}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:2.5}.ring .tr{stroke:var(--line)}.ring .pg{stroke:var(--acc2);stroke-linecap:round}
+.ring b{position:absolute;inset:5px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-family:var(--disp);font-weight:400;font-size:22px;line-height:1;padding-top:2px}
+.now{flex:1;min-width:0;line-height:1;overflow:hidden}
+.now small{display:block;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}
+.now small i{font-style:normal;color:var(--acc2)}
+.now .sw{position:relative;height:24px;margin-top:3px}
+.now .sw span{position:absolute;left:0;top:0;font-family:var(--disp);font-size:24px;letter-spacing:.04em;color:var(--ink);white-space:nowrap;transition:transform .5s var(--ease),opacity .35s}
+.now .sw span.out{transform:translateY(-100%);opacity:0}.now .sw span.in{transform:translateY(100%);opacity:0}
+.mbtn{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.mbtn i{position:relative;width:14px;height:10px}
+.mbtn i:before,.mbtn i:after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .4s var(--ease)}
+.mbtn i:before{top:1px}.mbtn i:after{bottom:1px}
+.open .mbtn i:before{transform:translateY(3px) rotate(45deg)}.open .mbtn i:after{transform:translateY(-3px) rotate(-45deg)}
+/* Panel que sale de la isla */
+.panel{position:absolute;left:0;right:0;bottom:calc(100% + 10px);border-radius:26px;padding:10px;transform-origin:50% 100%;transform:translateY(16px) scale(.96);opacity:0;pointer-events:none;transition:transform .55s var(--ease),opacity .3s}
+.open .panel{transform:none;opacity:1;pointer-events:auto}
+.panel a.l{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:16px;text-decoration:none;color:var(--ink);font-family:var(--disp);font-size:30px;letter-spacing:.03em;line-height:1;opacity:0;transform:translateY(10px);transition:transform .5s var(--ease),opacity .4s,background .25s}
+.open .panel a.l{opacity:1;transform:none}
+.panel a.l small{font-family:var(--cond);font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--gray);width:20px}
+.panel a.l[aria-current]{background:var(--acc-l)}.panel a.l[aria-current] small{color:var(--acc2)}
+.panel a.l[aria-current]:after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--acc2)}
+@media (hover:hover) and (pointer:fine){.panel a.l:not([aria-current]):hover{background:#f5f0e80d}}
+.panel .row{display:flex;gap:8px;margin-top:8px}
+.panel .row a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:var(--acc);color:#fff}
+.panel .row a+a{background:#f5f0e80f;color:var(--ink)}
+.scrim{position:fixed;inset:0;z-index:61;background:#000a;opacity:0;pointer-events:none;transition:opacity .4s}
+.open .scrim{opacity:1;pointer-events:auto}
+/* Mobile: cápsula mínima arriba (escudo + nombre + MENÚ); la isla aparece al pasar el hero, igual que en desktop */
+.ctam{display:none}
+@media (max-width:980px){
+  .cap{left:12px;right:12px;top:12px;transform:none;justify-content:space-between}.cap.away{transform:translateY(-150%)}
+  .lk,.sep,.cta{display:none}.ctam{display:flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.ctam i{position:relative;width:14px;height:10px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+  .id{padding:0 10px 0 4px}.id b{font-size:22px}
+  .isla{left:12px;right:12px;width:auto;margin:0;bottom:12px}
+}
+</style></head><body>
+<nav class="cap glass" id="cap" aria-label="Principal">
+  <a class="id" href="#hero"><img src="{{crest}}" alt="Escudo de {{club}}"><span><small>{{number}} · {{position}}</small><b>{{full}}<i>.</i></b></span></a>
+  <span class="sep"></span>
+  <div class="lk" id="lk"></div>
+  <a class="cta" href="#contact">Contacto <em>→</em></a>
+  <button class="ctam" id="mb2" aria-expanded="false" aria-controls="panel">Menú <i></i></button>
+</nav>
+<div class="scrim" id="scrim"></div>
+<div class="isla" id="isla">
+  <div class="panel glass" id="panel" role="dialog" aria-label="Menú"><div id="pl"></div>
+    <div class="row"><a href="#contact">Contacto</a><a href="{{instagram.u}}" target="_blank" rel="noopener" id="igl">{{instagram.h}}</a></div></div>
+  <div class="bar glass" style="border-radius:30px">
+    <a class="ring" href="#hero" aria-label="Volver al inicio"><svg viewBox="0 0 46 46"><circle class="tr" cx="23" cy="23" r="21.5"/><circle class="pg" id="pg" cx="23" cy="23" r="21.5"/></svg><b>{{number}}</b></a>
+    <div class="now" aria-live="polite"><small><i id="ix">01</i> / 0<span id="tot"></span> · {{last}}</small><div class="sw" id="sw"><span>Inicio</span></div></div>
+    <button class="mbtn" id="mb" aria-expanded="false" aria-controls="panel">Menú <i></i></button>
+  </div>
+</div>
+<main id="demo"></main>
+<script src="player.js"></script><script src="kit.js"></script><script src="demo.js"></script><script src="navkit.js"></script>
+<script>
+const cap=document.getElementById('cap'),isla=document.getElementById('isla'),mb=document.getElementById('mb'),sw=document.getElementById('sw'),pg=document.getElementById('pg')
+document.getElementById('lk').innerHTML=NAVL.filter(([,h])=>h!=='#hero'&&h!=='#contact').map(([l,h])=>`<a href="${h}">${l}</a>`).join('')
+NK.links(document.getElementById('pl'),(l,h,i)=>`<a class="l" href="${h}" style="transition-delay:${.04*i}s"><small>0${i+1}</small>${l}</a>`)
+document.getElementById('tot').textContent=NAVL.length
+document.getElementById('igl').insertAdjacentHTML('afterbegin',IG)
+const C=2*Math.PI*21.5;pg.style.strokeDasharray=C;pg.style.strokeDashoffset=C
+let curH='#hero'
+function mark(h){document.querySelectorAll('.lk a,.panel a.l').forEach(a=>a.getAttribute('href')===h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))
+  if(h===curH)return;curH=h;const i=NAVL.findIndex(([,x])=>x===h);document.getElementById('ix').textContent='0'+(i+1)
+  const old=sw.querySelector('span:not(.out)'),n=document.createElement('span');n.className='in';n.textContent=NAVL[i][0];sw.appendChild(n)
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{n.className='';if(old){old.className='out';setTimeout(()=>old.remove(),500)}}))}
+NK.spy(mark)
+const open=()=>document.body.classList.contains('open')
+NK.scroll((y,down)=>{const hero=document.getElementById('hero').offsetHeight*.6
+  cap.classList.toggle('away',y>hero&&!open())
+  isla.classList.toggle('on',y>hero)
+  const max=document.documentElement.scrollHeight-innerHeight;pg.style.strokeDashoffset=C*(1-(max>0?Math.min(y/max,1):0))})
+function tog(v){document.body.classList.toggle('open',v);mb.setAttribute('aria-expanded',v);mb2.setAttribute('aria-expanded',v)}
+const mb2=document.getElementById('mb2');mb.onclick=mb2.onclick=()=>tog(!open());document.getElementById('scrim').onclick=()=>tog(false)
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){tog(false);NK.go(e)}})
+addEventListener('keydown',e=>e.key==='Escape'&&tog(false))
+NK.autoOpen(()=>tog(true))
+</script>
+<script src="bind.js"></script>
+</body></html>

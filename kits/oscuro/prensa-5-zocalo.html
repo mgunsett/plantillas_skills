@@ -1,0 +1,94 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prensa 5 · Zócalo</title>
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{background:var(--bg)}
+/* Prensa 5 · Zócalo (el modelo de Ivan Colman pasado al kit oscuro). Cada nota es el gráfico de una transmisión:
+   la foto en blanco y negro a todo el ancho y un zócalo de vidrio con el medio, la fecha, el titular corto y un
+   recuadro dorado con un dato. Debajo, un canal por medio para cambiar la nota. Al cambiar, el zócalo vuelve a
+   entrar con un barrido y la foto se funde (con teclado el cambio es inmediato). */
+.pz{max-width:1400px;margin:0 auto}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}.hd .sh{margin:0}
+.hd p{max-width:40ch;font-family:Barlow,sans-serif;font-size:15px;line-height:1.55;color:var(--gray)}
+.tv{margin-top:36px;position:relative;aspect-ratio:16/9;max-height:78vh;width:100%;border-radius:14px;overflow:hidden;background:#000;isolation:isolate}
+.tv .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.78);transition:opacity .45s var(--ease),filter .45s var(--ease)}
+.tv .ph.out{opacity:0;filter:grayscale(1) blur(6px) brightness(.78)}
+.tv:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,#080c1280)}
+.oa{position:absolute;top:22px;left:24px;z-index:2;display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:6px;background:#080c12a6;backdrop-filter:blur(8px);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.oa i{width:8px;height:8px;border-radius:50%;background:var(--acc2)}
+.lt{position:absolute;left:40px;max-width:calc(100% - 80px);bottom:36px;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;
+  clip-path:inset(0);transition:clip-path .32s var(--ease)}
+.lt.wipe{clip-path:inset(0 100% 0 0);transition:none}
+.lg{display:grid;place-items:center;width:80px;background:#f5f0e8e6;border-radius:10px 0 0 10px;color:#0b0f15;font-family:var(--disp);font-size:24px;letter-spacing:.02em}
+.lg img{width:48px;height:48px;object-fit:contain}
+.bd{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:14px 24px 15px;background:#080c1285;backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1)}
+.src{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.src small{font-size:13px;font-weight:600;letter-spacing:.06em;color:#d9d4cb}
+.src a{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2);text-decoration:none;border-bottom:1.5px solid #c9a84c80;padding-bottom:3px;transition:border-color .2s}
+.bd h3{margin-top:8px;font-family:var(--disp);font-weight:400;font-size:clamp(26px,2.6vw,42px);line-height:.95;letter-spacing:.01em;text-shadow:0 1px 12px #0004}
+.st{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:150px;padding:12px 22px;background:#c9a84ce6;color:#0b0f15;border-radius:0 10px 10px 0}
+.st b{font-family:var(--disp);font-weight:400;font-size:46px;line-height:.85}
+.st span{font-size:13px;font-weight:700;letter-spacing:.04em;line-height:1.1;max-width:14ch}
+@media (hover:hover) and (pointer:fine){.src a:hover{border-color:var(--acc2)}}
+.chs{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ch{position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:12px;border:1px solid #f5f0e833;text-align:left;background:var(--bg2);
+  transition:border-color .2s ease,background .2s ease,color .2s ease,transform .16s var(--ease)}
+.ch:active{transform:scale(.97)}
+.ch .lgc{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:8px;background:#f5f0e8;color:#0b0f15;font-family:var(--disp);font-size:16px}
+.ch .lgc img{width:34px;height:34px;object-fit:contain}
+.ch strong{display:block;font-size:17px;font-weight:700;letter-spacing:.02em}
+.ch small{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--gray)}
+.ch[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#0b0f15}
+.ch[aria-selected=true] small{color:#5d5a55}
+.ch[aria-selected=true]:after{content:"";position:absolute;left:18px;right:18px;top:-1px;height:3px;border-radius:0 0 3px 3px;background:var(--acc2)}
+@media (hover:hover) and (pointer:fine){.ch:not([aria-selected=true]):hover{border-color:#f5f0e880}}
+.rv{opacity:0;translate:0 26px;transition:opacity .8s var(--ease),translate .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.in .rv{opacity:1;translate:none}
+@media (max-width:1000px){.tv{aspect-ratio:4/3}.lt{left:20px;right:20px;bottom:20px;max-width:none}}
+@media (max-width:720px){
+  .tv{aspect-ratio:4/5;max-height:none}
+  .oa{top:14px;left:14px;font-size:11px}
+  .lt{left:12px;right:12px;bottom:12px}
+  .lg{width:50px;font-size:17px}.lg img{width:32px;height:32px}
+  .bd{padding:11px 12px 12px}.src{gap:10px}.src small,.src a{font-size:11px}
+  .bd h3{font-size:22px;margin-top:6px}
+  .st{min-width:0;padding:10px 12px}.st b{font-size:32px}.st span{font-size:11px;max-width:9ch}
+  .chs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+  .chs::-webkit-scrollbar{display:none}.ch{scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}.lt,.tv .ph{transition:opacity .2s ease}.lt.wipe{clip-path:inset(0);opacity:0}.tv .ph.out{filter:grayscale(1) brightness(.78)}}
+</style></head><body>
+<section class="sec" id="press">
+  <div class="pz" id="pz">
+    <div class="hd rv"><div class="sh"><div class="k">En los medios</div><h2>Prensa</h2></div><p>Lo que se dijo de Guido en la Liga Profesional y la Copa Libertadores. Elegí un medio para ver su nota.</p></div>
+    <div class="tv rv" style="--i:1" id="tv" role="tabpanel" aria-live="polite">
+      <img class="ph" id="ph" alt="">
+      <span class="oa"><i></i><span id="oa"></span></span>
+      <div class="lt" id="lt">
+        <div class="lg" id="lg"></div>
+        <div class="bd"><div class="src"><small id="sr"></small><a id="lk" target="_blank" rel="noopener noreferrer">Leer la nota ↗</a></div><h3 id="ti"></h3></div>
+        <div class="st" id="st"><b id="nu"></b><span id="un"></span></div>
+      </div>
+    </div>
+    <div class="chs rv" style="--i:2" role="tablist" aria-label="Medios" id="chs"></div>
+  </div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+const ini=n=>{const w=n.split(/\s+/);return w.length>1?w.map(x=>x[0]).join('').slice(0,3).toUpperCase():n.slice(0,4).toUpperCase()}
+const logo=p=>p.logo?`<img src="${p.logo}" alt="">`:ini(p.medio)
+chs.innerHTML=PRESS.map((p,i)=>`<button class="ch" role="tab" id="ch${i}" aria-controls="tv" data-i="${i}"><span class="lgc" aria-hidden="true">${logo(p)}</span><span><strong>${p.medio}</strong><small>${p.d}</small></span></button>`).join('')
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+let cur=-1
+function show(i,anim=true){if(i===cur)return;cur=i;const p=PRESS[i]
+ chs.querySelectorAll('.ch').forEach((c,j)=>{c.setAttribute('aria-selected',j===i);c.tabIndex=j===i?0:-1});tv.setAttribute('aria-labelledby','ch'+i)
+ const paint=()=>{ph.src=p.ph||P.photos.press;ph.style.objectPosition=p.pos||'50% 30%';ph.classList.remove('out')
+  lg.innerHTML=logo(p);sr.textContent=p.medio+', '+p.d.toLowerCase();ti.textContent=p.h||p.t;lk.href=p.u;lk.setAttribute('aria-label','Leer la nota en '+p.medio)
+  st.hidden=!p.n;nu.textContent=p.n||'';un.textContent=p.nl||'';oa.textContent='Nota en '+p.medio}
+ if(!anim){paint();return}
+ lt.classList.add('wipe');ph.classList.add('out');setTimeout(()=>{paint();lt.offsetWidth;lt.classList.remove('wipe')},reduce?120:180)}
+chs.addEventListener('click',e=>{const c=e.target.closest('.ch');if(c)show(+c.dataset.i)})
+chs.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault()
+ const n=(cur+d+PRESS.length)%PRESS.length;show(n,false);chs.children[n].focus();chs.scrollTo({left:chs.children[n].offsetLeft-20})})
+show(Math.max(0,PRESS.findIndex(p=>p.featured)),false)
+const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){pz.classList.add('in');io.disconnect()}},{threshold:.1});io.observe(pz)
+</script>
+</body></html>

@@ -66,3 +66,14 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
 
 - **A1. Directorio (aplicado en Ronaldo Martínez):** a la izquierda el título, una línea de texto y el botón de Transfermarkt; a la derecha una fila por contacto (representante, marketing e Instagram personal) con logo, rol en dorado, nombre grande, handle y para qué escribir. Con mouse, la fila se corre a la derecha y la flecha se llena.
   - **React:** [`react/ContactDirectorioAzul.jsx`](react/ContactDirectorioAzul.jsx). Lee `contact` (`title`, `label`, `handle`, `url`, `for`, `image`) y `socialMedia` (Instagram y Transfermarkt).
+
+## Kit oscuro (diseñado para Guido Mainero)
+
+Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes en `kits/oscuro/contacto-*.html`.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| O1 | Directorio | Alternativa | [html](previews/oscuro-1-directorio.html) · ![](previews/oscuro-1-directorio.jpg) |
+| O2 | Cierre con foto | Alternativa | [html](previews/oscuro-2-cierre.html) · ![](previews/oscuro-2-cierre.jpg) |
+| O3 | ¿Para qué escribís? | Alternativa | [html](previews/oscuro-3-motivo.html) · ![](previews/oscuro-3-motivo.jpg) |
+| O4 | **Tarjetas grandes** | ✅ Aplicado en Guido Mainero (React en [`react/ContactTarjetasOscuro.jsx`](react/ContactTarjetasOscuro.jsx)) | [html](previews/oscuro-4-tarjetas.html) · ![](previews/oscuro-4-tarjetas.jpg) |

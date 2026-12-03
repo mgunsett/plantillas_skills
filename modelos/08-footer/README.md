@@ -71,3 +71,14 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
 
 - **A3. Firma (aplicado en Ronaldo Martínez):** escudo con posición y club, botón "Volver arriba", links a redes y contactos, y la firma gigante a todo el ancho con los dos últimos caracteres en contorno (en Ronaldo, `ronaldo77`). Abajo, derechos y crédito de Sportfolio.
   - **React:** [`react/FooterFirmaAzul.jsx`](react/FooterFirmaAzul.jsx). La firma es la constante `SIGNATURE`; un `ResizeObserver` ajusta el tamaño de letra para que ocupe justo el ancho. La entrada usa `IntersectionObserver` y no ScrollTrigger, porque el footer es lo último y su posición cambia cuando cargan las secciones de arriba.
+
+## Kit oscuro (diseñado para Guido Mainero)
+
+Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes en `kits/oscuro/footer-*.html`.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| O1 | **Pulido** | ✅ Aplicado en Guido Mainero con un botón Volver arriba antes del crédito (React en [`react/FooterPulidoOscuro.jsx`](react/FooterPulidoOscuro.jsx)) | [html](previews/oscuro-1-pulido.html) · ![](previews/oscuro-1-pulido.jpg) |
+| O2 | Con navegación | Alternativa | [html](previews/oscuro-2-navegacion.html) · ![](previews/oscuro-2-navegacion.jpg) |
+| O3 | Firma | Alternativa | [html](previews/oscuro-3-firma.html) · ![](previews/oscuro-3-firma.jpg) |
+| O4 | Escudos | Alternativa | [html](previews/oscuro-4-escudos.html) · ![](previews/oscuro-4-escudos.jpg) |

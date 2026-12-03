@@ -6,7 +6,11 @@
 | 2 | Stories | Alternativa | [html](previews/opcion-2-stories.html) · ![](previews/opcion-2-stories.jpg) |
 | 3 | Temporadas | Alternativa | [html](previews/opcion-3-temporadas.html) · ![](previews/opcion-3-temporadas.jpg) |
 | 4a | Cards en foco | Alternativa | [html](previews/opcion-4-cards.html) · ![](previews/opcion-4-cards.jpg) |
-| 4b | **Cards + riel de Instagram** | ✅ Aplicado en Keki | [html](previews/opcion-4-riel.html) · ![](previews/opcion-4-riel.jpg) |
+| 4b | Cards + riel de Instagram | Base del 6 | [html](previews/opcion-4-riel.html) · ![](previews/opcion-4-riel.jpg) |
+| 6 | **Compacto + riel** | ✅ Aplicado en Keki | [html](previews/opcion-6-pantalla-riel.html) · ![](previews/opcion-6-pantalla-riel.jpg) |
+| 7 | Programa con ficha | Alternativa | [html](previews/opcion-7-programa-ficha.html) · ![](previews/opcion-7-programa-ficha.jpg) |
+| 8 | Pantalla de estadio | Alternativa | [html](previews/opcion-8-pantalla-estadio.html) · ![](previews/opcion-8-pantalla-estadio.jpg) |
+| 9 | Split con reels al costado | Alternativa | [html](previews/opcion-9-split.html) · ![](previews/opcion-9-split.jpg) |
 
 ## 4b. Cards + riel de Instagram (aplicado)
 
@@ -20,6 +24,17 @@
 - **Detalles técnicos:**
   - Las flechas usan `slider.scrollTo()`. Con `scrollIntoView()` se corría toda la sección hacia los costados.
   - La sección tiene `overflow: clip` (con `@supports`) para que nada se desborde.
+
+## 6. Compacto + riel (aplicado en Keki)
+
+Un video principal de YouTube (compacto de la temporada) a todo el ancho, arriba del 4b sin cambios (riel de Instagram + cards de reels).
+
+- **React:** [`react/HighlightVideo.jsx`](react/HighlightVideo.jsx). Va en `VideosSection.jsx` dentro del `wrapRef`, antes de las cards; tiene la clase `video-card`, así entra en la misma animación de las cards.
+- **Datos:** `playerData.highlight = { youtubeId, title, source, date, cover, coverPos }`. Si no hay `youtubeId`, no se muestra.
+- Muestra la portada con título y botón; al tocarla carga el reproductor de `youtube-nocookie.com` con autoplay (no se carga YouTube hasta el clic).
+- En pantallas bajas el 16:9 se limita a ~72vh de alto. En mobile el botón sube al 42% para no pisar el título.
+
+**7. Programa con ficha:** compacto a la izquierda y ficha (título, texto, etiquetas, botones) al lado; reels debajo con el año en contorno. **8. Pantalla de estadio:** el compacto con marco de esquinas doradas y "HIGHLIGHTS 2026" en contorno detrás; los reels se montan sobre su borde inferior. **9. Split:** compacto a la izquierda y reels en 2×2 a la derecha, todo en una pantalla.
 
 ## Alternativas
 
@@ -79,3 +94,19 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
 - **A5. Destacado + reels (aplicado en Ronaldo Martínez):** un highlight grande de YouTube con panel de datos (club, goles y valoración de la temporada) y, debajo, 3 reels de Instagram en 9:16. En mobile los reels pasan a un carrusel con snap y puntos.
   - **React:** [`react/VideosDestacadoAzul.jsx`](react/VideosDestacadoAzul.jsx). El iframe de `youtube-nocookie` se carga recién al tocar play. Lee `videos` (el primero es el destacado: `title`, `url`, `club`, `crest`), `reels` (`title`, `club`, `cover`, `url`), `socialMedia` (Instagram) y `seasonStats`.
   - **Temporada:** `useSeasonStats` (API-Football vía Firestore) con respaldo en `playerData.seasonStats`; los rótulos se buscan sin acentos con `seasonTiles()`. Copiá [`03-estadisticas/react/useSeasonStats.js`](../03-estadisticas/react/useSeasonStats.js) a `src/hooks/` y [`seasonTiles.js`](../03-estadisticas/react/seasonTiles.js) a `src/lib/`. Si el proyecto no tiene la sincronización, el hook puede devolver `null` y se usan los valores fijos.
+
+## Kit oscuro (diseñado para Guido Mainero)
+
+Todas tienen un highlight principal de YouTube que se reproduce en el lugar y 3 reels de Instagram debajo. Fuentes en `kits/oscuro/videos-*.html`, datos en `player.js` (`highlight` y `reels`) y el reproductor en `kits/oscuro/vd.js`.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| O1 | Pantalla de estadio | Alternativa | [html](previews/oscuro-1-pantalla.html) · ![](previews/oscuro-1-pantalla.jpg) |
+| O2 | Video con ficha | Alternativa | [html](previews/oscuro-2-ficha.html) · ![](previews/oscuro-2-ficha.jpg) |
+| O3 | Escenario | Alternativa | [html](previews/oscuro-3-escenario.html) · ![](previews/oscuro-3-escenario.jpg) |
+| O4 | **Transmisión** | ✅ Aplicado en Guido Mainero | [html](previews/oscuro-4-transmision.html) · ![](previews/oscuro-4-transmision.jpg) |
+
+- **O1 Pantalla de estadio:** highlight con esquinas doradas, HIGHLIGHTS en contorno detrás y play dorado; reels verticales 9:16 con el usuario arriba.
+- **O2 Video con ficha:** ficha apoyada sobre la esquina del video (título, duración, origen, Reproducir y YouTube); reels como fichas numeradas 01 a 03.
+- **O3 Escenario:** highlight de borde a borde con el título enorme; los 3 reels montados sobre el borde como celulares, el del medio más alto.
+- **O4 Transmisión:** repetición de TV con rótulo REPLAY y zócalo (escudo, título y duración) que barre al aparecer; reels como posteos de Instagram. React: [`react/VideosTransmision.jsx`](react/VideosTransmision.jsx).

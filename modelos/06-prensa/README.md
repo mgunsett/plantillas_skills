@@ -49,7 +49,7 @@ Las cuatro opciones del kit neón pasadas a la paleta clara (blanco azulado, azu
 |---|---|---|---|
 | C1 | Titulares | Alternativa | [html](previews/claro-1-titulares.html) · ![](previews/claro-1-titulares.jpg) |
 | C2 | Recortes | Alternativa | [html](previews/claro-2-recortes.html) · ![](previews/claro-2-recortes.jpg) |
-| C3 | Nota destacada | Alternativa (React del kit neón en `react/PressDestacada.jsx`) | [html](previews/claro-3-destacada.html) · ![](previews/claro-3-destacada.jpg) |
+| C3 | **Nota destacada** | ✅ Aplicado en Luis Ramos (React en [`react/PressDestacadaClaro.jsx`](react/PressDestacadaClaro.jsx)) | [html](previews/claro-3-destacada.html) · ![](previews/claro-3-destacada.jpg) |
 | C4 | Lo publicaron | Alternativa | [html](previews/claro-4-publicaron.html) · ![](previews/claro-4-publicaron.jpg) |
 
 ## Kit azul (diseñado para Ronaldo Martínez)
@@ -65,3 +65,17 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
   - **React (portado, no quedó aplicado):** [`react/PressCronologiaAzul.jsx`](react/PressCronologiaAzul.jsx). Lee `press` (`date` tipo "Diciembre 2025", `media`, `logo`, `title`, `excerpt`, `url`, `club`) y `clubs` (para el escudo del club de cada nota). Ordena por fecha solo.
 - **A6. En portada (aplicado en Ronaldo Martínez):** una nota por vez en grande, con la foto de esa etapa y el escudo del club, y abajo pestañas por medio con una barra que avanza. Pasa sola y se frena con el mouse encima, con el teclado, si la sección no se ve o si el lector eligió una nota.
   - **React:** [`react/PressPortadaAzul.jsx`](react/PressPortadaAzul.jsx). Lee `press` (`date` tipo "Marzo 2026", `media`, `logo`, `title`, `excerpt`, `url`, `club`, `photo`, `photoAlt`) y `clubs` (escudo del club de cada nota). La más nueva va primero. La barra usa Web Animations para pausar de verdad; el cambio de nota sale en 120 ms con blur y entra en 260 ms. Con flechas del teclado el cambio es instantáneo. En mobile, la foto arriba y las pestañas con el mes abreviado.
+
+## Kit oscuro (diseñado para Guido Mainero)
+
+Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes en `kits/oscuro/prensa-*.html`.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| O1 | Titulares | Alternativa | [html](previews/oscuro-1-titulares.html) · ![](previews/oscuro-1-titulares.jpg) |
+| O2 | Recortes | Alternativa | [html](previews/oscuro-2-recortes.html) · ![](previews/oscuro-2-recortes.jpg) |
+| O3 | Nota destacada | Alternativa | [html](previews/oscuro-3-destacada.html) · ![](previews/oscuro-3-destacada.jpg) |
+| O4 | Lo publicaron | Alternativa | [html](previews/oscuro-4-publicaron.html) · ![](previews/oscuro-4-publicaron.jpg) |
+| O5 | **Zócalo** | ✅ Aplicado en Guido Mainero (React en [`react/PressZocaloOscuro.jsx`](react/PressZocaloOscuro.jsx)) | [html](previews/oscuro-5-zocalo.html) · ![](previews/oscuro-5-zocalo.jpg) |
+
+- **O5 Zócalo:** el modelo 4 (Ivan Colman) pasado al kit oscuro. Cada nota necesita además `headline` (titular corto), `photo` y `photoPos`, y `stat` + `statLabel` para el recuadro dorado (opcional); `featured` marca la que arranca. Sin logo, el medio va con sus iniciales.

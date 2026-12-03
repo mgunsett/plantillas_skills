@@ -95,3 +95,18 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
   - **React:** [`react/HeroSplitFichaAzul.jsx`](react/HeroSplitFichaAzul.jsx). Lee `name`, `fullName`, `number`, `position`, `currentClub`, `logoCurrentClub`, `nationality`, `nationalityFlag`, `heroCutout`, `heroCutoutAlt` y `seasonStats`; los partidos salen de `useMatches` (panel `/admin`).
   - **Temporada:** `useSeasonStats` (API-Football vía Firestore) con respaldo en `playerData.seasonStats`; los rótulos se buscan sin acentos con `seasonTiles()`. Copiá [`03-estadisticas/react/useSeasonStats.js`](../03-estadisticas/react/useSeasonStats.js) a `src/hooks/` y [`seasonTiles.js`](../03-estadisticas/react/seasonTiles.js) a `src/lib/`. Si el proyecto no tiene la sincronización, el hook puede devolver `null` y se usan los valores fijos.
   - Mobile: el recorte entero arriba dentro del panel y los datos abajo, sin taparse.
+
+## MatchBox del kit oscuro (diseñadas para Guido Mainero)
+
+Seis opciones armadas sobre el hero real de la landing (`kits/oscuro/matchbox-*.html`, fondo en `img/fondo-hero-*.webp`). Usan los partidos de `player.js` (`lastMatch`, `nextMatch`) y, si un equipo no tiene escudo, su sigla en un círculo.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| O1 | Zócalo de TV | Alternativa | [html](previews/oscuro-1-zocalo.html) |
+| O2 | Cuenta regresiva | Alternativa (necesita fecha y hora completas en el panel) | [html](previews/oscuro-2-cuenta.html) |
+| O3 | Dos entradas | Alternativa | [html](previews/oscuro-3-tickets.html) |
+| O4 | Píldora | Alternativa | [html](previews/oscuro-4-pildora.html) |
+| O5 | Tarjeta doble | Alternativa | [html](previews/oscuro-5-doble.html) |
+| O6 | **Tarjeta en filas** | ✅ Aplicado en Guido Mainero | [html](previews/oscuro-6-filas.html) |
+
+- **O6 · React:** [`react/MatchBoxFilas.jsx`](react/MatchBoxFilas.jsx). Reemplaza al `MatchBox.jsx` del starter con la misma API (`variant="float"` en desktop, `variant="strip"` en mobile) y usa `useMatches`. Tema: `brand.amber` (filete y ganador), `brand.bone`, `brand.gray` y `brand.dark`. Las siglas salen de una tabla de equipos argentinos y, si no está, de las 3 primeras letras; si el escudo no carga, muestra la sigla.

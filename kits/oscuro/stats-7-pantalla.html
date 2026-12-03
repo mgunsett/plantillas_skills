@@ -1,0 +1,98 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estadísticas 7 · Pantalla completa</title>
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{background:#000}
+/* Estadísticas 7 · Pantalla completa (basada en Agent Wave, MotionSites). Una sola pantalla negra: la foto del
+   festejo de fondo que se asienta, un rótulo metálico, el titular enorme que sube por su ranura, una bajada y
+   dos botones; al pie, los seis números en una fila con íconos finos. Entrada escalonada al entrar en pantalla
+   (transform, opacity y un desenfoque corto en la foto). */
+.st7{position:relative;height:calc(100 * var(--sv));min-height:680px;overflow:hidden;background:#000;display:grid;grid-template-rows:1fr auto;isolation:isolate}
+.photo{position:absolute;inset:0;z-index:-2}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:62% 30%;transform:scale(1.08);filter:blur(10px) brightness(.7);transition:transform 2.4s var(--ease),filter 1.6s ease}
+.in .photo img{transform:none;filter:none}
+.photo:after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,#000000f0 0%,#000000c0 32%,#00000026 62%,#00000059 100%),
+  linear-gradient(180deg,#00000099 0%,transparent 22%,transparent 58%,#000000f2 100%)}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.14;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:34px 72px;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#ffffffb3}
+.top img{width:30px;height:auto}
+.top .cl{display:flex;align-items:center;gap:12px}
+.main{align-self:end;padding:0 72px 64px;max-width:1100px}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:9px 15px;border-radius:5px;margin-bottom:24px;
+  background:linear-gradient(90deg,#8a7a5c 0%,#3a3226 52%,#0d0b08 100%);color:#f6efe0;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.badge svg{color:var(--acc2)}
+h2.big{font-size:min(clamp(60px,7vw,128px),calc(12 * var(--sv)));line-height:.86;letter-spacing:.005em;color:#fff}
+h2.big .ln{display:block;overflow:hidden;padding-top:.04em}
+h2.big .ln>span{display:block}
+h2.big .g{color:var(--acc2)}
+.lede{margin-top:22px;max-width:500px;font-family:Barlow,var(--cond);font-size:clamp(16px,1.25vw,18px);line-height:1.55;color:#a7a7a7}
+.lede b{color:#fff;font-weight:500}
+.acts{display:flex;gap:10px;margin-top:28px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:6px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .16s ease-out,border-color .3s,background .3s}
+.btn:active{transform:scale(.97)}
+.btn.s{background:#fff;color:#000}
+.btn.g{border:1px solid #ffffff38;color:#fff;background:#0a0a0a8c;backdrop-filter:blur(8px)}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+@media (hover:hover) and (pointer:fine){.btn:hover:after{transform:translateX(120%)}.btn.g:hover{border-color:#ffffff80}}
+.stats{display:flex;justify-content:space-between;gap:24px;padding:22px 72px 30px;border-top:1px solid #ffffff24;background:linear-gradient(180deg,transparent,#000000b3)}
+.stat{display:flex;align-items:center;gap:14px;color:#d8d8d8;white-space:nowrap}
+.stat svg{flex:none;color:#e8e8e8}
+.stat b{font-family:var(--disp);font-weight:400;font-size:34px;line-height:1;letter-spacing:.01em;color:#fff}
+.stat.hl b{color:var(--acc2)}
+.stat small{display:block;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#9a9a9a;margin-top:3px}
+/* Entrada: estado oculto solo con JS activo, así nunca queda en blanco */
+.js .ap{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform 1.05s cubic-bezier(.16,1,.3,1);transition-delay:var(--d)}
+.js .ln>span{transform:translateY(105%);transition:transform 1.05s cubic-bezier(.16,1,.3,1);transition-delay:var(--d)}
+.js .in .ap{opacity:1;transform:none}
+.js .in .ln>span{transform:none}
+@media (max-width:900px){
+  .top{padding:20px}
+  .top .cl span{display:none}
+  .main{padding:0 20px 34px}
+  .st7{height:auto;min-height:calc(100 * var(--sv))}
+  .photo{bottom:auto;height:min(62%,520px)}
+  .photo img{object-position:46% 30%}
+  .photo:after{background:linear-gradient(180deg,#00000099 0%,transparent 22%,transparent 50%,#000 100%)}
+  .main{padding-top:min(52vh,440px)}
+  .acts{flex-direction:column}.btn{justify-content:center}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px 12px;padding:18px 20px 26px}
+  .stat{flex-direction:column;align-items:flex-start;gap:8px;white-space:normal}
+  .stat b{font-size:30px}.stat small{font-size:11px;letter-spacing:.14em}
+}
+@media (prefers-reduced-motion:reduce){.js .ap,.js .ln>span,.photo img{opacity:1;transform:none;filter:none;transition:none}}
+</style></head><body>
+<script>document.documentElement.classList.add('js')</script>
+<section class="st7" id="stats">
+  <div class="photo"><img src="{{photos.heroWide}}" alt="{{alts.heroWide}}"></div>
+  <div class="grain"></div>
+  <div class="top ap" style="--d:.05s"><span>Estadísticas</span><span class="cl"><span>{{clubFull}}</span><img src="{{crest}}" alt="Escudo de {{club}}"></span></div>
+  <div class="main">
+    <div class="badge ap" style="--d:.2s"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.5 4.5H12L8.3 7.3 9.7 12 6 9.2 2.3 12l1.4-4.7L0 4.5h4.5z" fill="currentColor"/></svg>Temporada {{seasonLabel}} · {{position}}</div>
+    <h2 class="big" id="hd"></h2>
+    <p class="lede ap" style="--d:.8s" id="lede"></p>
+    <div class="acts"><a class="btn s ap" style="--d:.95s" href="#videos">Ver los goles</a><a class="btn g ap" style="--d:1.08s" href="#clubes">Ver trayectoria</a></div>
+  </div>
+  <div class="stats" id="stats-row"></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+const v=k=>SEASON_BY(k).v
+// Titular: los dos números de ataque arriba y su zona abajo (si faltan, queda el número fuerte de la temporada)
+const L=v('goles')&&v('asis')?[`<span class="g">${v('goles')}</span> goles,`,`${v('asis')} asistencias.`]:[`${P.hl.v} ${P.hl.l.toLowerCase()}.`]
+const l2=P.positionDetail.includes('derecha')?'Desde la derecha.':`De ${P.position.toLowerCase()}.`
+hd.innerHTML=[...L,l2].map((t,i)=>`<span class="ln"><span style="--d:${(.42+i*.16).toFixed(2)}s">${t}</span></span>`).join('')
+lede.innerHTML=[v('pj')&&`<b>${v('pj')} partidos</b>`,v('min')&&`<b>${String(v('min')).replace("'",'')} minutos</b> en cancha`].filter(Boolean).join(' y ')+` con ${P.club}.`+(v('val')?` Valoración promedio de <b>${v('val')}</b> en la temporada.`:'')
+// Fila de números con íconos finos
+const I={
+ pj:'<path d="M4 6h16v13H4z M4 10h16 M8 3v5 M16 3v5"/>',
+ goles:'<circle cx="12" cy="12" r="8.5"/><path d="M12 8l3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/>',
+ asis:'<path d="M4 17c5 0 7-10 16-10 M16 4l4 3-4 3"/>',
+ pclave:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+ min:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+ val:'<path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4 6.9 19.2 8 13.5l-4.3-4 5.8-.7z"/>'}
+const ICON=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">${I[k]||I.val}</svg>`
+document.getElementById('stats-row').innerHTML=SEASON.map((s,i)=>`<div class="stat ap${s.hl?' hl':''}" style="--d:${(1.12+i*.1).toFixed(2)}s">${ICON(s.k)}<span><b class="tab">${s.v}</b><small>${s.l}</small></span></div>`).join('')
+const sec=document.getElementById('stats')
+const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){sec.classList.add('in');io.disconnect()}},{threshold:.35});io.observe(sec)
+</script>
+</body></html>

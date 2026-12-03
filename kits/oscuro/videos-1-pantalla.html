@@ -1,0 +1,74 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Videos 1 · Pantalla</title>
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{background:var(--bg)}
+/* Videos 1 · Pantalla. El highlight como la pantalla del estadio: esquinas doradas, la palabra HIGHLIGHTS en contorno
+   detrás y el play al centro (se reproduce en el lugar). Abajo, los 3 reels de Instagram en vertical, con el usuario
+   y un link al perfil. Entrada: la pantalla sube y los reels aparecen escalonados (transform + opacity). */
+.v1{position:relative;max-width:1320px;margin:0 auto}
+.v1 .gh{position:absolute;left:50%;top:-6px;translate:-50% -62%;font-family:var(--disp);font-size:clamp(90px,15vw,240px);line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px #c9a84c33;pointer-events:none}
+.scr{position:relative;aspect-ratio:16/9;max-height:78vh;width:100%;border-radius:18px;overflow:hidden;background:#000;
+  opacity:0;translate:0 30px;transition:opacity .8s ease,translate 1s var(--ease)}
+.in .scr{opacity:1;translate:none}
+.scr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.9);transition:transform 1.4s var(--ease)}
+.scr:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#080c1233,transparent 40%,#080c12e6);pointer-events:none}
+.cn{position:absolute;width:34px;height:34px;border:2px solid var(--acc2);z-index:2;pointer-events:none}
+.cn.a{left:18px;top:18px;border-right:0;border-bottom:0}.cn.b{right:18px;top:18px;border-left:0;border-bottom:0}
+.cn.c{left:18px;bottom:18px;border-right:0;border-top:0}.cn.d{right:18px;bottom:18px;border-left:0;border-top:0}
+.pl{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;width:104px;height:104px;border-radius:50%;background:var(--acc2);color:#0b0f15;display:grid;place-items:center;box-shadow:0 0 0 12px #c9a84c2e;transition:transform .25s var(--ease),box-shadow .3s}
+.pl svg{width:34px;height:34px;margin-left:5px}
+.pl:active{transform:scale(.95)}
+.cap{position:absolute;left:44px;right:44px;bottom:38px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none}
+.cap small{font-size:13px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--acc2)}
+.cap h3{font-family:var(--disp);font-weight:400;font-size:clamp(44px,5vw,80px);line-height:.85;margin-top:8px}
+.cap .mt{font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.8;text-align:right}
+@media (hover:hover) and (pointer:fine){.scr:hover>img{transform:scale(1.03)}.scr:hover .pl{transform:scale(1.06);box-shadow:0 0 0 18px #c9a84c26}}
+/* Reels */
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:56px auto 22px;max-width:1040px}
+.rh h3{font-size:15px;font-weight:700;letter-spacing:.42em;text-transform:uppercase}
+.rh a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);text-decoration:none}
+.rl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1040px;margin:0 auto}
+.rc{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--ink);
+  opacity:0;translate:0 26px;transition:opacity .6s ease,translate .9s var(--ease),border-color .3s;transition-delay:calc(.25s + var(--i) * 90ms)}
+.in .rc{opacity:1;translate:none}
+.rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.rc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#080c1299,transparent 28%,transparent 55%,#080c12f0)}
+.rc .top{position:absolute;left:16px;right:16px;top:16px;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;letter-spacing:.06em}
+.rc .top i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffffff1f;backdrop-filter:blur(8px);font-size:16px}
+.rc .bt{position:absolute;left:18px;right:18px;bottom:18px;z-index:2}
+.rc .bt small{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc2)}
+.rc .bt b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:.95;margin-top:6px}
+@media (hover:hover) and (pointer:fine){.rc:hover{border-color:#c9a84c66}.rc:hover img{transform:scale(1.05)}}
+@media (max-width:820px){
+  .v1 .gh{display:none}
+  .scr{aspect-ratio:4/5;max-height:none;border-radius:14px}
+  .pl{width:78px;height:78px}.pl svg{width:28px;height:28px}
+  .cap{left:30px;right:30px;bottom:34px;flex-direction:column;align-items:flex-start}.cap .mt{text-align:left;font-size:12px}
+  .cn{width:24px;height:24px}
+  .rh{margin-top:40px}.rh a span{display:none}
+  .rl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+  .rl::-webkit-scrollbar{display:none}
+  .rc{flex:0 0 68vw;scroll-snap-align:center}
+}
+@media (prefers-reduced-motion:reduce){.scr,.rc{opacity:1;translate:none;transition:none}}
+</style></head><body>
+<section class="sec" id="videos">
+  <div class="sh"><div class="k">Temporada {{seasonLabel}}</div><h2>Videos</h2></div>
+  <div class="v1" id="v1">
+    <span class="gh" aria-hidden="true">HIGHLIGHTS</span>
+    <div class="scr" data-hl id="scr"></div>
+    <div class="rh"><h3>Reels</h3><a href="" id="igl" target="_blank" rel="noopener"></a></div>
+    <div class="rl" id="rl"></div>
+  </div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script src="vd.js"></script><script>
+const h=HL,ig=P.instagram
+scr.innerHTML=`<img src="${h.img}" alt="${h.t}" style="object-position:${h.pos}"><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>
+<button class="pl" aria-label="Reproducir ${h.t}">${PLAY}</button>
+<div class="cap"><div><small>Highlight principal</small><h3>${h.t}</h3></div><div class="mt">${h.d} · ${h.src}</div></div>`
+igl.href=ig.u;igl.innerHTML=IG+'<span>Ver más en Instagram </span>'+ig.h
+rl.innerHTML=REELS.map((r,i)=>`<a class="rc" style="--i:${i}" href="${r.u}" target="_blank" rel="noopener" aria-label="Reel: ${r.t} (abre Instagram)"><img src="${r.img}" alt="" style="object-position:${r.pos}" loading="lazy">
+<span class="top">${ig.h}<i>${IG}</i></span><span class="bt"><small>${r.tag}</small><b>${r.t}</b></span></a>`).join('')
+VD.bind('.pl');VD.reveal(v1)
+</script>
+</body></html>

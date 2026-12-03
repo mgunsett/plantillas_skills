@@ -1,0 +1,62 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Navbar 7 · Barra con pestañas</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Navbar 7 · Barra con pestañas (la simple). Una barra sólida y compacta: marca a la izquierda, links al centro
+   con un indicador que se desliza bajo la sección activa, Contacto a la derecha. En mobile no hay hamburguesa:
+   las secciones quedan siempre a la vista en una fila de pestañas que se desplaza sola hasta la activa.
+   Al bajar se esconde y vuelve al subir. Solo transform y opacity. */
+.nb{position:fixed;top:0;left:0;right:0;z-index:60;background:#080c12e6;border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .3s var(--ease)}
+.nb.hide{transform:translateY(-100%)}
+.row1{display:flex;align-items:center;gap:28px;height:68px;padding:0 48px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand .d{font-family:var(--disp);font-size:40px;line-height:1;color:var(--acc2);padding-top:4px}
+.brand span{display:flex;flex-direction:column;line-height:1;border-left:1px solid var(--line);padding-left:12px}
+.brand b{font-family:var(--disp);font-weight:400;font-size:22px;letter-spacing:.05em;color:var(--ink)}
+.brand small{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);margin-top:2px}
+.tabs{position:relative;display:flex;margin:0 auto;height:100%}
+.tabs a{display:flex;align-items:center;height:100%;padding:0 16px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--gray);transition:color .2s ease;white-space:nowrap}
+.tabs a[aria-current]{color:var(--ink)}
+.ind{position:absolute;left:0;bottom:-1px;width:100px;height:2px;background:var(--acc2);transform-origin:0 0;transition:transform .28s var(--ease),opacity .2s;pointer-events:none}
+.cta{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:3px;background:var(--acc);color:#fff;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:transform .16s ease-out}
+.cta:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.tabs a:not([aria-current]):hover{color:var(--ink)}}
+/* Mobile: dos filas. Arriba marca + Contacto; abajo las pestañas con scroll horizontal. */
+@media (max-width:900px){
+  .row1{height:58px;padding:0 16px;gap:12px;justify-content:space-between}
+  .brand .d{font-size:34px}.brand b{font-size:20px}.brand small{font-size:11px}
+  .cta{height:38px;padding:0 14px;font-size:12px}
+  .tabs{position:relative;margin:0;height:46px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-top:1px solid var(--line);padding:0 8px;scroll-padding:0 24px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{padding:0 14px;font-size:13px}
+  .fade{position:absolute;right:0;bottom:0;width:40px;height:46px;background:linear-gradient(90deg,transparent,#080c12);pointer-events:none}
+}
+@media (min-width:901px){.fade{display:none}.m-only{display:none}}
+@media (max-width:900px){.d-only{display:none}}
+</style></head><body>
+<header class="nb" id="nb">
+  <div class="row1">
+    <a class="brand" href="#hero" aria-label="{{full}}, ir al inicio"><span class="d">{{number}}</span><span><b>{{full}}</b><small>{{position}} · {{club}}</small></span></a>
+    <nav class="tabs d-only" id="tabsD" aria-label="Secciones"><span class="ind" id="indD"></span></nav>
+    <a class="cta" href="#contact">Contacto</a>
+  </div>
+  <nav class="tabs m-only" id="tabsM" aria-label="Secciones"><span class="ind" id="indM"></span></nav>
+  <span class="fade m-only"></span>
+</header>
+<main id="demo"></main>
+<script src="player.js"></script><script src="kit.js"></script><script src="demo.js"></script><script src="navkit.js"></script>
+<script>
+const nb=document.getElementById('nb'),T=[[tabsD,indD],[tabsM,indM]]
+T.forEach(([t])=>t.insertAdjacentHTML('beforeend',NAVL.filter(([,h])=>h!=='#contact'||t.id==='tabsM').map(([l,h])=>`<a href="${h}">${l}</a>`).join('')))
+function place(h){T.forEach(([t,ind])=>{const a=t.querySelector(`a[href="${h}"]`)
+  t.querySelectorAll('a').forEach(x=>x===a?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'))
+  if(!a||!t.offsetParent){ind.style.opacity=0;return}
+  ind.style.opacity=1;ind.style.transform=`translateX(${a.offsetLeft+14}px) scaleX(${(a.offsetWidth-28)/100})`
+  // Lección Keki: mover el riel con scrollTo, nunca con scrollIntoView (desplaza la página)
+  if(t.scrollWidth>t.clientWidth)t.scrollTo({left:a.offsetLeft-(t.clientWidth-a.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}
+let cur='#hero';NK.spy(h=>{cur=h;place(h)});addEventListener('resize',()=>place(cur));document.fonts.ready.then(()=>place(cur))
+NK.scroll((y,down)=>nb.classList.toggle('hide',down&&y>500))
+document.addEventListener('click',NK.go)
+</script>
+<script src="bind.js"></script>
+</body></html>

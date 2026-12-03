@@ -18,7 +18,7 @@ if (!kitArg) { console.error('Uso: node previews/empaquetar.mjs <kit> [salida] [
 const KIT = path.resolve(kitArg)
 const KIT_NAME = path.basename(KIT)
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
-const SECCIONES = { navbar: '00-navbar', hero: '01-hero', stats: '03-estadisticas', videos: '04-videos', galeria: '05-galeria', prensa: '06-prensa', contacto: '07-contacto', footer: '08-footer', clubes: '09-clubes' }
+const SECCIONES = { navbar: '00-navbar', hero: '01-hero', matchbox: '01-hero', final: '02-final', stats: '03-estadisticas', videos: '04-videos', galeria: '05-galeria', prensa: '06-prensa', contacto: '07-contacto', footer: '08-footer', clubes: '09-clubes' }
 const MIME = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', woff2: 'font/woff2' }
 const ASSET_RX = /(?:img|fonts)\/[\w.-]+\.(?:webp|png|jpe?g|svg|woff2)/g
 
@@ -74,10 +74,15 @@ for (const f of files) {
     const pg = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 })
     await pg.goto(pathToFileURL(out).href, { waitUntil: 'networkidle' })
     await pg.evaluate(() => document.fonts.ready)
+    if (sec !== 'hero' && sec !== 'navbar') { // que se disparen las entradas al scrollear
+      const H = await pg.evaluate(() => document.body.scrollHeight)
+      for (let y = 0; y < H; y += 500) { await pg.evaluate(y => scrollTo(0, y), y); await pg.waitForTimeout(40) }
+      await pg.evaluate(() => scrollTo(0, 0))
+    }
     await pg.waitForTimeout(sec === 'hero' ? 2600 : 1400) // que terminen las entradas
     const shot = { path: out.replace(/\.html$/, '.jpg'), type: 'jpeg', quality: 72 }
     if (sec === 'footer') await pg.locator('footer').screenshot(shot) // sin el relleno de arriba
-    else if (sec === 'navbar') await pg.screenshot(shot) // solo la primera pantalla (abajo hay relleno)
+    else if (sec === 'navbar' || slug === 'ronda') await pg.screenshot(shot) // solo la primera pantalla (abajo hay relleno)
     else await pg.screenshot({ ...shot, fullPage: true })
     await pg.close()
   }

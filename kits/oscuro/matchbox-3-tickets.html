@@ -1,0 +1,71 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MatchBox 3 · Dos entradas</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* MatchBox 3 · Dos entradas. El último resultado como una entrada ya usada (oscura, con el marcador en el talón) y el
+   próximo partido como una entrada de cancha, con perforaciones, el día grande y el talón con la hora.
+   Desktop: apiladas a la derecha. Mobile: lado a lado abajo. */
+.tk{position:fixed;right:80px;top:60%;z-index:5;width:300px;display:flex;flex-direction:column;gap:10px;transform:translateY(-50%)}
+.p{position:relative;opacity:0;animation:in .7s var(--ease) forwards}
+.p:nth-child(2){animation-delay:.08s}
+@keyframes in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.k{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.k b{color:var(--acc2);font-weight:600}
+/* Entrada */
+.tix{--st:78px;display:grid;grid-template-columns:1fr var(--st);background:var(--bone,#F5F0E8);color:#14110D;border-radius:6px;
+  -webkit-mask:radial-gradient(circle 9px at calc(100% - var(--st)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--st)) 100%,#0000 98%,#000) bottom/100% 50% no-repeat;
+  mask:radial-gradient(circle 9px at calc(100% - var(--st)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--st)) 100%,#0000 98%,#000) bottom/100% 50% no-repeat}
+.tix .a{padding:14px 16px}
+.tix .k{color:#6B6256}.tix .k b{color:var(--acc)}
+.tix .vs{display:flex;align-items:center;gap:8px;margin-top:10px;font-family:var(--disp);font-size:24px;line-height:1}
+.tix .vs i{font-style:normal;font-family:var(--cond);font-size:12px;font-weight:700;color:#6B6256}
+.tix .vs .sig{color:#14110D;background:#fff;border-color:#14110D55}
+.tix .v{margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6B6256;line-height:1.3}
+.tix .stub{border-left:2px dashed #14110D33;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--acc);color:#fff}
+.stub b{font-family:var(--disp);font-weight:400;font-size:48px;line-height:.85}
+.stub span{font-size:13px;font-weight:700;letter-spacing:.16em}
+.stub small{font-family:var(--disp);font-size:20px;color:var(--bg);margin-top:4px}
+.tix .cr{width:24px;height:24px}
+/* Resultado: la misma entrada, ya usada (oscura, con el sello del resultado en el talón) */
+.tix.used{background:#141a24;color:var(--ink)}
+.tix.used .k{color:var(--gray)}.tix.used .k b{color:var(--acc2)}
+.tix.used .vs i{color:var(--gray)}.tix.used .v{color:var(--gray)}
+.tix.used .vs .sig{color:var(--ink);background:#080c12;border-color:var(--gray)}
+.tix.used .stub{background:#0b1017;border-left-color:#f5f0e826;color:var(--ink)}
+.tix.used .stub b{font-size:34px;letter-spacing:.02em;white-space:nowrap}
+.tix.used .stub b em{font-style:normal;color:var(--acc2)}
+.tix.used .stub span{color:var(--acc2);font-size:11px}
+.tmx{display:inline-flex;align-items:center;gap:8px}.tix.used .vs .lose{opacity:.45}
+.tix.used .stub small{color:var(--gray)}.tix.used .stub span{text-transform:uppercase}
+.tix.used:after{content:"";position:absolute;inset:0;border:1px solid #f5f0e81a;border-radius:6px;pointer-events:none}
+@media (max-width:1100px){.tk{right:24px}}
+@media (max-width:700px){
+  .tk{left:10px;right:10px;top:auto;bottom:12px;width:auto;transform:none;display:grid;grid-template-columns:1fr 1.25fr;gap:8px}
+  .tk{grid-template-columns:1fr 1fr}
+  .tix.used .stub b{font-size:24px}
+  .tix{--st:56px}
+  .tix .a{padding:10px 12px}.tix .vs{font-size:18px;gap:6px}.tix .v{font-size:10px;margin-top:6px}.tix .cr{width:20px;height:20px}
+  .stub b{font-size:36px}.stub span{font-size:11px}.stub small{font-size:16px}
+  .k{font-size:10px;letter-spacing:.14em}
+  .tix .v .vn{display:none}.k .cp{display:none}
+  .tmx{gap:6px}
+}
+</style></head><body>
+<div class="bgh" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/fondo-hero-m.webp"><img src="img/fondo-hero-d.webp" alt=""></picture></div>
+<section class="tk" aria-label="Partidos">
+  <div class="p tix used" id="res"></div>
+  <div class="p tix" id="tix"></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="mb.js"></script>
+<script>
+const L=P.lastMatch,N=P.nextMatch,[d,mo]=MB.dm(N.date),hw=+L.hs>+L.as,aw=+L.as>+L.hs
+res.innerHTML=`<div class="a"><div class="k"><b>Último</b><span class="cp"> · ${L.comp}</span></div>
+ <div class="vs"><span class="tmx ${aw?'lose':''}">${MB.crest(L.hc,L.home)}${L.home}</span><i>vs</i><span class="tmx ${hw?'lose':''}">${L.away}${MB.crest(L.ac,L.away)}</span></div>
+ <div class="v"><span class="vn">${L.venue}</span></div></div>
+ <div class="stub"><b>${hw?'<em>'+L.hs+'</em>':L.hs}-${aw?'<em>'+L.as+'</em>':L.as}</b><span>Final</span><small>${L.date}</small></div>`
+tix.innerHTML=`<div class="a"><div class="k"><b>Próximo</b><span class="cp"> · ${N.comp}</span></div>
+ <div class="vs">${MB.crest(N.hc,N.home)}${N.home}<i>vs</i>${N.away}${MB.crest(N.ac,N.away)}</div>
+ <div class="v"><span class="vn">${N.venue}</span></div></div>
+ <div class="stub"><b>${d}</b><span>${mo}</span><small>${N.time}</small></div>`
+</script>
+<script src="bind.js"></script>
+</body></html>

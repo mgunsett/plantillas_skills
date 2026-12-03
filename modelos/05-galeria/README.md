@@ -82,3 +82,14 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
 
 - **A5. Revelado:** mosaico en columnas que respeta la forma de cada foto; las fotos se revelan de abajo hacia arriba al entrar en pantalla, los filtros tienen una pestaña que se desliza (recortada con `clip-path`) y cada foto se abre creciendo desde su lugar en la grilla (FLIP, en `kits/azul/flip-lb.js`). En el celular, la foto abierta se cierra arrastrándola hacia abajo.
 - **A6. Capítulos:** la galería contada en etapas (club actual, Selección y clubes anteriores): índice fijo que sigue el scroll, una foto de apertura por capítulo y un carril deslizable con el resto. Al pasar el mouse por el carril, las demás fotos bajan un poco. Ojo: el sticky necesita `overflow-x: clip` (no `hidden`) en `html` y `body`.
+
+## Kit oscuro (diseñado para Guido Mainero)
+
+Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes en `kits/oscuro/galeria-*.html`.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| O1 | **Mosaico con pestañas** | ✅ Aplicado en Guido Mainero (React en [`react/GalleryMosaicoOscuro.jsx`](react/GalleryMosaicoOscuro.jsx), una pestaña por torneo con `useTournamentGallery`) | [html](previews/oscuro-1-mosaico.html) · ![](previews/oscuro-1-mosaico.jpg) |
+| O2 | Carriles | Alternativa | [html](previews/oscuro-2-carriles.html) · ![](previews/oscuro-2-carriles.jpg) |
+| O3 | Álbum editorial | Alternativa | [html](previews/oscuro-3-album.html) · ![](previews/oscuro-3-album.jpg) |
+| O4 | Hoja de contactos | Alternativa | [html](previews/oscuro-4-hoja.html) · ![](previews/oscuro-4-hoja.jpg) |

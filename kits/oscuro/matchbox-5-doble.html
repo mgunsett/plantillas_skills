@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MatchBox 5 · Tarjeta doble</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* MatchBox 5 · Tarjeta doble. Una tarjeta de vidrio apaisada, partida al medio por una línea: a la izquierda
+   ÚLTIMO (escudo, marcador, escudo y la fecha), a la derecha PRÓXIMO en dorado (escudo, VS, escudo, fecha y
+   estadio). Desktop: abajo a la derecha, sin tapar el nombre. Mobile: a todo el ancho abajo, misma estructura. */
+.dbl{position:fixed;right:80px;bottom:48px;z-index:5;display:grid;grid-template-columns:auto 1px auto;border-radius:14px;border:1px solid var(--line);
+  background:#0d131ccc;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:0 20px 50px #0008;
+  opacity:0;transform:translateY(14px);animation:in .7s var(--ease) .35s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.sep{background:var(--line);margin:16px 0}
+.col{padding:18px 26px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.k{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}
+.col.nx .k{color:var(--acc2)}
+.ln{display:flex;align-items:center;gap:14px}
+.ln .cr{width:34px;height:34px}.ln .sig{font-size:11px}
+.sc{font-family:var(--disp);font-size:40px;line-height:1;letter-spacing:.02em;color:var(--ink);white-space:nowrap;padding-top:3px}
+.sc em{font-style:normal;color:var(--acc2)}
+.vs{font-family:var(--disp);font-size:34px;line-height:1;color:var(--ink);padding-top:3px}
+.f{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
+@media (max-width:1100px){.dbl{right:24px}}
+@media (max-width:700px){
+  .dbl{left:10px;right:10px;bottom:12px;grid-template-columns:1fr 1px 1.25fr}
+  .col{padding:13px 14px 12px;gap:6px}.sep{margin:12px 0}
+  .k{font-size:11px;letter-spacing:.2em}
+  .ln{gap:9px}.ln .cr{width:26px;height:26px}.ln .sig{font-size:9px}
+  .sc{font-size:30px}.vs{font-size:26px}
+  .f{font-size:11px;letter-spacing:.1em;max-width:none}
+}
+</style></head><body>
+<div class="bgh" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/fondo-hero-m.webp"><img src="img/fondo-hero-d.webp" alt=""></picture></div>
+<section class="dbl" aria-label="Partidos">
+  <div class="col" id="last"></div><span class="sep" aria-hidden="true"></span><div class="col nx" id="next"></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="mb.js"></script>
+<script>
+const L=P.lastMatch,N=P.nextMatch,hw=+L.hs>+L.as,aw=+L.as>+L.hs
+last.innerHTML=`<div class="k">Último</div><div class="ln">${MB.crest(L.hc,L.home)}<span class="sc">${hw?'<em>'+L.hs+'</em>':L.hs}–${aw?'<em>'+L.as+'</em>':L.as}</span>${MB.crest(L.ac,L.away)}</div><div class="f">${L.date} ${P.year}</div>`
+next.innerHTML=`<div class="k">Próximo</div><div class="ln">${MB.crest(N.hc,N.home)}<span class="vs">vs</span>${MB.crest(N.ac,N.away)}</div><div class="f" title="${N.venue}">${N.date} · ${N.time} · ${N.venue}</div>`
+</script>
+<script src="bind.js"></script>
+</body></html>

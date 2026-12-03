@@ -1,0 +1,53 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MatchBox 1 · Zócalo de TV</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* MatchBox 1 · Zócalo de TV. Barra pegada abajo del hero, como el zócalo de una transmisión: a la izquierda el
+   último resultado con el marcador en un bloque del acento; a la derecha el próximo partido con VS en contorno,
+   fecha, hora y estadio. Mobile: los dos partidos apilados abajo, a todo el ancho. */
+.zoc{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);
+  background:#080c12e6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transform:translateY(100%);animation:in .8s var(--ease) .3s forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.m{display:flex;align-items:center;gap:16px;padding:16px 28px;min-width:0}
+.m+.m{border-left:1px solid var(--line)}
+.tag{flex:none;display:flex;flex-direction:column;gap:4px}
+.tag b{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2)}
+.tag small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);white-space:nowrap}
+.tm{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:24px;letter-spacing:.03em;color:var(--ink);white-space:nowrap}
+.tm.r{flex-direction:row-reverse}
+.sc{display:flex;align-items:center;gap:2px;padding:6px 14px;background:var(--acc);font-family:var(--disp);font-size:34px;line-height:1;color:#fff}
+.sc i{font-style:normal;opacity:.6;padding:0 6px}
+.sc .w{color:var(--bg);background:var(--acc2);padding:0 6px}
+.vs{font-family:var(--disp);font-size:34px;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--acc2);padding:0 6px}
+.when{margin-left:auto;text-align:right;flex:none}
+.when b{display:block;font-family:var(--disp);font-weight:400;font-size:26px;line-height:1;color:var(--acc2)}
+.when small{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.cr{width:30px;height:30px}
+.tm .cd{display:none}
+@media (max-width:1320px){.tm .nm{display:none}.tm .cd{display:inline}.when small{display:none}.m{padding:14px 24px;gap:14px}}
+@media (max-width:700px){
+  .zoc{grid-template-columns:1fr}
+  .m{padding:11px 14px;gap:10px}.m+.m{border-left:0;border-top:1px solid var(--line)}
+  .tag small{display:none}.tag b{font-size:11px;width:64px}
+  .tm{font-size:19px;gap:7px}.tm .nm{display:none}.cr{width:24px;height:24px}
+  .sc{font-size:24px;padding:4px 10px}.vs{font-size:24px}
+  .when b{font-size:19px}.when small{display:none}
+}
+</style></head><body>
+<div class="bgh" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/fondo-hero-m.webp"><img src="img/fondo-hero-d.webp" alt=""></picture></div>
+<section class="zoc" aria-label="Partidos">
+  <div class="m" id="last"></div>
+  <div class="m" id="next"></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="mb.js"></script>
+<script>
+const L=P.lastMatch,N=P.nextMatch,pW=+L.as>+L.hs
+document.getElementById('last').innerHTML=`<div class="tag"><b>${L.note}</b><small>${L.comp}</small></div>
+ <span class="tm">${MB.crest(L.hc,L.home)}<span class="nm">${L.homeName}</span><span class="cd">${L.home}</span></span>
+ <span class="sc"><span>${L.hs}</span><i>-</i><span class="${pW?'w':''}">${L.as}</span></span>
+ <span class="tm r">${MB.crest(L.ac,L.away)}<span class="nm">${L.awayName}</span><span class="cd">${L.away}</span></span>`
+document.getElementById('next').innerHTML=`<div class="tag"><b>Próximo</b><small>${N.comp}</small></div>
+ <span class="tm">${MB.crest(N.hc,N.home)}<span class="nm">${N.homeName}</span><span class="cd">${N.home}</span></span><span class="vs">VS</span><span class="tm r">${MB.crest(N.ac,N.away)}<span class="nm">${N.awayName}</span><span class="cd">${N.away}</span></span>
+ <div class="when"><b>${N.date} · ${N.time}</b><small>${N.venue}</small></div>`
+</script>
+<script src="bind.js"></script>
+</body></html>
