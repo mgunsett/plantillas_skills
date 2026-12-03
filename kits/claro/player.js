@@ -84,6 +84,15 @@ window.P = {
     { t: 'Selección Perú', f: 'Jugadas destacadas con Perú', club: 'Selección Perú', lg: 'Eliminatorias', yr: '24', img: 'img/g5.webp', crest: 'img/esc_peru.webp', ig: 'DBXRQzgP80c' },
   ],
 
+  // Video principal (YouTube) y reels de Instagram de la sección Videos con highlight (opciones 6 a 8).
+  // yt = id del video, d = duración, src = canal/origen, img = portada (foto propia), pos = encuadre.
+  highlight: { yt: 'RiYFJIZJKVE', t: 'Compacto Luis Ramos', d: 'Temporada 2026', src: 'LED Sports', date: 'Dic 2026', img: 'img/hero-ancho.webp', pos: '50% 22%' },
+  reels: [
+    { t: "Gol con Alianza '26", tag: 'Liga 1 · Perú', yr: '26', club: 'Alianza Lima', crest: 'img/escudo-actual.webp', img: 'img/g1.webp', pos: '50% 35%', u: 'https://www.instagram.com/reel/DPaIw9xjjds/' },
+    { t: "Highlights Alianza '26", tag: 'Highlights · Perú', yr: '26', club: 'Alianza Lima', crest: 'img/escudo-actual.webp', img: 'img/g17.webp', pos: '50% 30%', u: 'https://www.instagram.com/reel/DBXRQzgP80c/' },
+    { t: "Gol con América '25", tag: 'Liga BetPlay · Colombia', yr: '25', club: 'América de Cali', crest: 'img/esc_america.webp', img: 'img/g15.webp', pos: '50% 40%', u: 'https://www.instagram.com/reel/DaEvRiyOIXL/' },
+  ],
+
   // Galería. c: 'u' = club actual, 's' = selección, 'c' = clubes anteriores. a = texto alternativo.
   galleryCats: [['all', 'Todas'], ['u', 'Alianza Lima'], ['s', 'Selección'], ['c', 'Clubes anteriores']],
   gallery: [
@@ -135,7 +144,7 @@ window.P = {
   P.loanText = P.loanFrom ? ', a préstamo de ' + P.loanFrom : '';
   P.media = Math.round(P.attrs.reduce((a, [, v]) => a + v, 0) / P.attrs.length);
   window.NAVL = P.nav; window.SEASON = P.season; window.CONTACT = { social: P.social, reps: P.reps };
-  window.CLUBS = P.clubs; window.VIDS = P.videos; window.GAL = P.gallery; window.CATS = P.galleryCats; window.PRESS = P.press;
+  window.CLUBS = P.clubs; window.VIDS = P.videos; window.HL = P.highlight; window.REELS = P.reels; window.GAL = P.gallery; window.CATS = P.galleryCats; window.PRESS = P.press;
   window.SEASON_ORDER = keys => { const a = keys.map(k => P.season.find(s => s.k === k)).filter(Boolean); return a.concat(P.season.filter(s => !a.includes(s))); };
   window.ATTRS = P.attrs; window.SEASON_BY = k => P.season.find(s => s.k === k) || { v: '', l: '' };
 })(window.P);
