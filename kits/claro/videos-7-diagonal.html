@@ -1,0 +1,126 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Videos 7 · Diagonal con ficha</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Videos 7 · Diagonal con ficha. Repite el corte diagonal del hero: a la izquierda, sobre blanco, la ficha del compacto
+   (título, canal, temporada y dos botones); a la derecha, el panel azul con el 9 en contorno y el video encima.
+   Debajo, los 3 reels verticales numerados 01–03 sobre una línea, con el usuario de Instagram.
+   Entrada: el panel azul entra desde la derecha, la ficha sube y los reels suben en cascada. */
+.v7{position:relative;background:var(--bg);overflow:hidden}
+.band{position:relative;padding:110px 60px 120px}
+.band:before{content:"";position:absolute;top:0;bottom:0;right:0;width:62%;background:var(--acc);clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);
+  translate:12% 0;opacity:0;transition:translate 1.2s var(--ease),opacity .6s ease}
+.in .band:before{translate:none;opacity:1}
+.band:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--acc2)}
+.ghost{position:absolute;right:4%;top:50%;translate:0 -50%;font-size:min(46vw,720px);line-height:.75;font-weight:700;color:transparent;-webkit-text-stroke:2px #ffffff1f;pointer-events:none;user-select:none}
+.grid{position:relative;z-index:2;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:56px;align-items:center}
+.ficha{opacity:0;translate:0 30px;transition:opacity .8s ease .2s,translate 1s var(--ease) .2s}
+.in .ficha{opacity:1;translate:none}
+.ficha .chip{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--acc-l);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.ficha .chip i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc2);color:#fff;font-style:normal;font-size:11px}
+.ficha h3{font-size:clamp(44px,5.2vw,84px);line-height:.86;font-weight:700;text-transform:uppercase;color:var(--acc);margin:22px 0 0}
+.ficha h3 span{display:block;color:var(--gray);font-size:.44em;letter-spacing:.06em;margin-bottom:8px}
+.meta{display:flex;flex-wrap:wrap;gap:18px 26px;margin:26px 0 30px;padding-top:22px;border-top:1px solid var(--line)}
+.meta div{min-width:0}
+.meta small{display:block;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}
+.meta b{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:15px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
+.meta b img{width:22px;height:22px;object-fit:contain}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:transform .16s ease-out,background .25s,color .25s}
+.btn svg{width:16px;height:16px}
+.btn.pri{background:var(--acc2);color:#fff}
+.btn.sec2{border:1px solid var(--acc);color:var(--acc)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn.pri:hover{background:#c92633}.btn.sec2:hover{background:var(--acc);color:#fff}}
+.scr{position:relative;opacity:0;translate:40px 0;transition:opacity .8s ease .35s,translate 1.1s var(--ease) .35s}
+.in .scr{opacity:1;translate:none}
+.hl{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:var(--deep);cursor:pointer;box-shadow:0 40px 90px #04070f80;outline:1px solid #ffffff2e;outline-offset:10px}
+.hl>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.hl:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0A1226cc,transparent 50%)}
+.hl .pc{position:absolute;inset:0;z-index:2;display:grid;place-items:center}
+.hl .pc i{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:#ffffff26;backdrop-filter:blur(10px);border:1.5px solid #ffffffb3;color:#fff;transition:transform .3s var(--ease),background .3s}
+.hl .pc i svg{width:28px;height:28px;margin-left:4px}
+.hl .bar{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.hl .bar span{display:flex;align-items:center;gap:8px}.hl .bar span i{width:8px;height:8px;border-radius:50%;background:var(--acc2)}
+@media (hover:hover) and (pointer:fine){.hl:hover>img{transform:scale(1.04)}.hl:hover .pc i{transform:scale(1.08);background:var(--acc2);border-color:var(--acc2)}}
+/* Reels */
+.reels{max-width:1440px;margin:0 auto;padding:80px 60px 100px}
+.rh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.rh .k{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--acc2)}
+.rh h3{font-size:clamp(30px,3.2vw,46px);line-height:.9;font-weight:700;color:var(--acc);text-transform:uppercase;margin-top:6px}
+.rh a{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--acc);text-decoration:none}
+.rh a svg{font-size:18px;color:var(--acc2)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rc{position:relative;display:block;text-decoration:none;color:var(--ink);opacity:0;translate:0 50px;transition:opacity .7s ease,translate 1s var(--ease);transition-delay:calc(var(--i)*110ms)}
+.reels.in .rc{opacity:1;translate:none}
+.rc .n{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--acc);padding-bottom:10px;margin-bottom:14px}
+.rc .n b{font-size:40px;line-height:.8;font-weight:700;color:var(--acc2)}
+.rc .n span{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.rc .n img{width:22px;height:22px;object-fit:contain}
+.rc .ph{position:relative;display:block;aspect-ratio:9/14;overflow:hidden;border-radius:6px;background:#000}
+.rc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.rc .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#0A1226e6)}
+.rc .ig{position:absolute;left:14px;top:14px;z-index:2;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.06em;padding:6px 10px;border-radius:999px;background:#0A122666;backdrop-filter:blur(8px)}
+.rc .pp{position:absolute;right:14px;bottom:14px;z-index:2;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--acc);transition:transform .3s var(--ease),background .3s,color .3s}
+.rc .pp svg{width:16px;height:16px;margin-left:2px}
+.rc .tt{position:absolute;left:16px;right:72px;bottom:16px;z-index:2;color:#fff}
+.rc .tt b{display:block;font-size:20px;line-height:1;font-weight:700;text-transform:uppercase}
+.rc .tt small{display:block;margin-top:6px;font-size:11px;letter-spacing:.08em;color:#ffffffc7}
+.rc:focus-visible{outline:none}.rc:focus-visible .ph{outline:2px solid var(--acc2);outline-offset:4px}
+@media (hover:hover) and (pointer:fine){.rc:hover .ph img{transform:scale(1.05)}.rc:hover .pp{background:var(--acc2);color:#fff;transform:scale(1.08)}}
+@media (max-width:900px){
+  .band{padding:64px 20px 0}
+  .band:before{top:auto;height:280px;width:100%;clip-path:polygon(0 16%,100% 4%,100% 100%,0 100%)}
+  .ghost{display:none}
+  .grid{grid-template-columns:1fr;gap:34px}
+  .ficha h3{font-size:52px}
+  .meta{margin:20px 0 22px}
+  .btn{height:46px;padding:0 18px;font-size:11px}
+  .scr{padding-bottom:44px}
+  .hl{outline-offset:6px}.hl .pc i{width:68px;height:68px}
+  .reels{padding:54px 0 70px}
+  .rh{padding:0 20px;flex-direction:column;align-items:flex-start}
+  .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 20px;scroll-padding-inline:20px}
+  .row::-webkit-scrollbar{display:none}
+  .rc{flex:0 0 72%;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.band:before,.ficha,.scr,.rc{opacity:1;translate:none}}
+</style></head><body>
+<section id="videos" class="v7">
+  <div class="band" id="band">
+    <div class="ghost" aria-hidden="true">{{number}}</div>
+    <div class="grid">
+      <div class="ficha">
+        <div class="sh" style="margin-bottom:28px"><div class="k">Highlights</div><h2>Videos</h2></div>
+        <span class="chip"><i>{{number}}</i>Compacto oficial</span>
+        <h3><span>{{full}}</span>Temporada {{seasonLabel}}</h3>
+        <div class="meta">
+          <div><small>Club</small><b><img src="{{crest}}" alt="">{{club}}</b></div>
+          <div><small>Producido por</small><b>LED Sports</b></div>
+          <div><small>Publicado</small><b>{{highlight.date}}</b></div>
+        </div>
+        <div class="btns" id="btns"></div>
+      </div>
+      <div class="scr"><button type="button" class="hl" id="hl" data-hl aria-label="Reproducir {{highlight.t}}">
+        <img src="{{highlight.img}}" alt="" style="object-position:{{highlight.pos}}">
+        <span class="pc" id="pc"></span>
+        <span class="bar"><span><i></i>Compacto</span><span>{{highlight.t}}</span></span>
+      </button></div>
+    </div>
+  </div>
+  <div class="reels" id="reels">
+    <div class="rh"><div><div class="k">En Instagram</div><h3>Reels destacados</h3></div><a id="igl" target="_blank" rel="noopener"></a></div>
+    <div class="row" id="row"></div>
+  </div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script src="vd.js"></script><script>
+const ig=P.instagram,h=HL,v=document.getElementById('videos')
+pc.innerHTML=`<i>${PLAY}</i>`
+btns.innerHTML=`<button type="button" class="btn pri" id="go">${PLAY}Reproducir</button><a class="btn sec2" href="https://www.youtube.com/watch?v=${h.yt}" target="_blank" rel="noopener">Ver en YouTube</a>`
+igl.href=ig.u;igl.innerHTML=IG+ig.h
+row.innerHTML=REELS.map((r,i)=>`<a class="rc" style="--i:${i}" href="${r.u}" target="_blank" rel="noopener" aria-label="Ver ${r.t} en Instagram">
+<span class="n"><b>0${i+1}</b><span><img src="${r.crest}" alt="">${r.club}</span></span>
+<span class="ph"><img src="${r.img}" alt="" loading="lazy" style="object-position:${r.pos}"><span class="ig">${IG} Reel</span><span class="tt"><b>${r.t}</b><small>${r.tag}</small></span><span class="pp">${PLAY}</span></span></a>`).join('')
+hl.onclick=()=>VD.play(hl);go.onclick=()=>VD.play(hl)
+VD.reveal(v,'in',.1);VD.reveal(reels,'in',.1)
+</script>
+</body></html>
