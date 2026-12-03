@@ -73,6 +73,9 @@ Opciones en paleta clara (blanco azulado, azul del club y rojo) con tipografía 
 | C3 | **Temporadas** | ✅ Aplicado en Luis Ramos | [html](previews/claro-3-temporadas.html) · ![](previews/claro-3-temporadas.jpg) |
 | C4 | Paneles | Alternativa | [html](previews/claro-4-paneles.html) · ![](previews/claro-4-paneles.jpg) |
 | C5 | Mazo de reels | Alternativa | [html](previews/claro-5-mazo.html) · ![](previews/claro-5-mazo.jpg) |
+| C6 | Compacto + Temporadas | Alternativa | [html](previews/claro-6-compacto-temporadas.html) · ![](previews/claro-6-compacto-temporadas.jpg) |
+| C7 | Diagonal con ficha | Alternativa | [html](previews/claro-7-diagonal.html) · ![](previews/claro-7-diagonal.jpg) |
+| C8 | Pantalla de estadio | Alternativa | [html](previews/claro-8-estadio.html) · ![](previews/claro-8-estadio.jpg) |
 
 - **C1. Programa:** Un reel grande y, al lado, título, club y la lista "Más videos" para cambiarlo. Ideal para 3 videos.
 - **C2. Stories:** Los reels como historias de Instagram, con barras de progreso, avance automático y círculos por club.
@@ -80,6 +83,11 @@ Opciones en paleta clara (blanco azulado, azul del club y rojo) con tipografía 
   - **React:** [`react/VideosTemporadasClaro.jsx`](react/VideosTemporadasClaro.jsx).
 - **C4. Paneles:** Paneles a todo el ancho: el activo se abre grande a color y los otros quedan finos en blanco y negro.
 - **C5. Mazo de reels:** Los reels apilados como cartas verticales 9:16. Se arrastran con el mouse o se deslizan con el dedo para pasar al siguiente; al costado, el año gigante en contorno y el título cambian con la carta.
+
+- **C6 a C8 (highlight de YouTube + 3 reels):** usan `highlight` y `reels` de `kits/claro/player.js` y el reproductor de `vd.js` (YouTube sin cookies, se carga al tocar).
+  - **C6. Compacto + Temporadas:** el compacto a todo el ancho arriba del C3 (año en contorno + escudo). En mobile, video 4:5 y reels en carrusel.
+  - **C7. Diagonal con ficha:** repite el corte diagonal del hero 6: ficha (temporada, club, productora, fecha, Reproducir / Ver en YouTube) y el video sobre el panel del acento con el dorsal en contorno; reels numerados 01–03.
+  - **C8. Pantalla de estadio:** franja oscura con HIGHLIGHTS en contorno, esquinas de pantalla en `--acc2`, REPLAY y zócalo de TV; los reels como celulares montados sobre el borde.
 
 En React, cada video necesita `year`, `club` y `clubLogo` en `playerData.videos`.
 
