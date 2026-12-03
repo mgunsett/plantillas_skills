@@ -38,6 +38,7 @@ Opciones en paleta clara (blanco azulado, azul del club y rojo) con tipografía 
 | C4 | Escalera | Alternativa | [html](previews/claro-4-escalera.html) · ![](previews/claro-4-escalera.jpg) |
 | C5 | Pasaporte | Alternativa | [html](previews/claro-5-pasaporte.html) · ![](previews/claro-5-pasaporte.jpg) |
 | C6 | Carrera en el tiempo | Alternativa | [html](previews/claro-6-carrera.html) · ![](previews/claro-6-carrera.jpg) |
+| C7 | Fichas en riel | Alternativa (referencia Ivan Colman; aplicado en JP Ruiz Gomez) | [html](previews/claro-7-fichas.html) · ![](previews/claro-7-fichas.jpg) |
 
 - **C1. Línea de tiempo:** Los 8 clubes del debut en Mannucci a Alianza Lima sobre una línea. Cada parada con escudo, años, país y vínculo; el actual destacado con su título.
 - **C2. Grilla de escudos (aplicado en Luis Ramos):** Una baldosa por club con el escudo grande en gris de fondo. Alianza en azul y una baldosa final con clubes, países y títulos.
@@ -58,8 +59,13 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
 | A2 | **Grilla de escudos** | ✅ Aplicado en Ronaldo Martínez | [html](previews/azul-2-grilla.html) · ![](previews/azul-2-grilla.jpg) |
 | A5 | Carrera en el tiempo | Alternativa | [html](previews/azul-5-carrera.html) · ![](previews/azul-5-carrera.jpg) |
 | A6 | Vitrina | Alternativa | [html](previews/azul-6-vitrina.html) · ![](previews/azul-6-vitrina.jpg) |
+| A7 | Fichas en riel | Alternativa (referencia Ivan Colman) | [html](previews/azul-7-fichas.html) · ![](previews/azul-7-fichas.jpg) |
 
 - **A2. Grilla de escudos (aplicado en Ronaldo Martínez):** la N2 en azul: el club actual en el acento, escudo de fondo en gris, etiquetas Actual, Selección, Préstamo y Debut, y notas como "Goleador del Torneo" en dorado.
   - **React:** [`react/ClubsGridAzul.jsx`](react/ClubsGridAzul.jsx). Lee `clubs` (`name`, `country`, `years`, `logo`, `titles`, `info`, `note`). Va como sección propia con `id="clubes"`.
 - **A5. Carrera en el tiempo:** cada club es una barra sobre un eje de años, con color por país, préstamos rayados y ★ en cada título. Al tocar una barra se abre la ficha del club al costado (desktop) o debajo de la fila (mobile). Muestra bien préstamos que se superponen.
 - **A6. Vitrina:** lista de clubes y una ficha que cambia al elegir: escudo grande, vínculo, años sobre un eje y títulos. Indicador que se desliza, cambio de ficha con un blur corto, teclado sin animación y swipe en mobile.
+
+
+- **A7 / C7. Fichas en riel (aplicado en JP Ruiz Gomez):** una ficha por club en un riel horizontal con scroll-snap, del club actual hacia atrás. Banda con años y número de etapa, escudo en un aro (el actual iluminado), nombre, país y vínculo o títulos. Flechas con `scrollTo` (nunca `scrollIntoView`) que se apagan en los extremos, barra de avance y teclado. Archivos: `kits/<azul|claro>/clubes-7-fichas.html`.
+  - **React:** [`react/ClubsFichas.jsx`](react/ClubsFichas.jsx). Usa `playerData.clubs` (`name`, `country`, `years`, `logo`, `titles`, `info`; el primero es el actual) y los colores del tema.

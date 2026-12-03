@@ -22,7 +22,7 @@ Hay dos estilos:
 | **Prensa** | ✅ 1 Titulares · 2 Recortes · 3 Destacada · 4 Zócalo · 5 Pase a pase | N1 Titulares · N2 Recortes · ⚛ N3 Nota destacada · N4 Lo publicaron | C1 Titulares · C2 Recortes · ⚛ C3 Nota destacada · C4 Lo publicaron | A5 Cronología · ⚛ A6 En portada | [06-prensa](modelos/06-prensa/) |
 | **Contacto** | 1 Directorio · 2 Cierre con foto · 3 ¿Para qué escribís? · ✅ 4 Tarjetas mejoradas | N1 Directorio · N2 Cierre con foto · N3 ¿Para qué escribís? · ⚛ N4 Tarjetas grandes | C1 Directorio · C2 Cierre con foto · C3 ¿Para qué escribís? · ⚛ C4 Tarjetas grandes | ⚛ A1 Directorio | [07-contacto](modelos/07-contacto/) |
 | **Footer** | ✅ 1 Pulido · 2 Con navegación · 3 Firma | N1 Pulido · N2 Con navegación · ⚛ N3 Firma · N4 Escudos | C1 Pulido · C2 Con navegación · ⚛ C3 Firma · C4 Escudos | ⚛ A3 Firma | [08-footer](modelos/08-footer/) |
-| **Clubes** | (dentro de Estadísticas) | N1 Línea de tiempo · ⚛ N2 Grilla de escudos · N3 Planilla · N4 Árbol de pases | C1 Línea de tiempo · ⚛ C2 Grilla de escudos · C3 Planilla · C4 Escalera · C5 Pasaporte · C6 Carrera en el tiempo | ⚛ A2 Grilla de escudos · A5 Carrera en el tiempo · A6 Vitrina | [09-clubes](modelos/09-clubes/) |
+| **Clubes** | (dentro de Estadísticas) | N1 Línea de tiempo · ⚛ N2 Grilla de escudos · N3 Planilla · N4 Árbol de pases | C1 Línea de tiempo · ⚛ C2 Grilla de escudos · C3 Planilla · C4 Escalera · C5 Pasaporte · C6 Carrera en el tiempo · ⚛ C7 Fichas en riel (JP Ruiz Gomez) | ⚛ A2 Grilla de escudos · A5 Carrera en el tiempo · A6 Vitrina · A7 Fichas en riel | [09-clubes](modelos/09-clubes/) |
 
 ## Cuándo conviene cada uno
 
@@ -73,6 +73,7 @@ Hay dos estilos:
 | tiene un highlight largo de YouTube y algunos reels | Videos A5 (Destacado + reels) |
 | tuvo préstamos que se superponen en el tiempo | Clubes A5 o C6 (Carrera en el tiempo) |
 | quiere contar cada club con detalle sin hacer larga la sección | Clubes A6 (Vitrina) |
+| quiere los clubes como fichas prolijas que se recorren con flechas (estilo Ivan Colman) | Clubes A7 / C7 (Fichas en riel) |
 | tiene fotos de formatos muy distintos | Galería A5 (Revelado) |
 | tiene fotos de varias etapas (club, Selección, anteriores) | Galería A6 (Capítulos) |
 | quiere una galería para jugar, con fotos que se arrastran | Galería C5 / A7 (Mesa de fotos) |
