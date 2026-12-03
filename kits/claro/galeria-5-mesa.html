@@ -1,0 +1,74 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galería 5 · Mesa de fotos</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Galería "Mesa de fotos": las fotos como copias impresas tiradas sobre una mesa, cada una un poco girada.
+   Se arrastran (la que tocás pasa adelante), un toque la abre grande y "Ordenar" las vuelve a acomodar.
+   En el celular la mesa se vuelve un riel de copias que se desliza con el dedo. */
+.gm{--A:var(--acc);--A2:var(--acc2);--INK:var(--ink);--TBL:#E3EAF5;--ON:#fff;--LN:var(--line)}
+.gm .top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.gm .top .sh{margin:0}
+.gm .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gm .chip{font:inherit;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;border-radius:999px;border:1px solid var(--LN);background:transparent;color:var(--gray);cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s}
+.gm .chip[aria-pressed="true"]{background:var(--A);border-color:var(--A);color:var(--ON)}
+.gm .sort{font:inherit;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;border-radius:999px;border:1.5px solid var(--A2);background:transparent;color:var(--A2);cursor:pointer}
+.gm .tbl{position:relative;height:640px;border-radius:10px;background:var(--TBL);overflow:hidden;border:1px solid var(--LN)}
+.gm .tbl:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 45%,#ffffff10,transparent 70%);pointer-events:none}
+.gm .ph{position:absolute;left:0;top:0;width:210px;padding:9px 9px 34px;background:#fbfaf6;border-radius:2px;box-shadow:0 2px 3px #0003,0 14px 30px #0005;cursor:grab;touch-action:none;
+  transition:transform .7s var(--ease),opacity .45s var(--ease),box-shadow .3s;will-change:transform}
+.gm .ph.drag{transition:box-shadow .3s;cursor:grabbing;box-shadow:0 4px 6px #0003,0 30px 50px #0007}
+.gm .ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none;background:#ddd}
+.gm .ph figcaption{position:absolute;left:12px;right:12px;bottom:9px;font-size:11px;font-weight:500;letter-spacing:.06em;color:#3a3a3a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm .ph figcaption b{color:var(--acc);margin-right:6px}
+.gm .ph.off{opacity:0;pointer-events:none}
+.gm .ph:focus-visible{outline:3px solid var(--A2);outline-offset:4px}
+.gm .hint{margin-top:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+@media (max-width:820px){
+ .gm .tbl{height:auto;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 22px 40px;scrollbar-width:none}
+ .gm .tbl::-webkit-scrollbar{display:none}
+ .gm .ph{position:relative;flex:0 0 62vw;width:auto;scroll-snap-align:center;transform:rotate(var(--r)) !important;transition:opacity .3s}
+ .gm .ph.off{display:none}
+ .gm .sort{display:none}
+}
+@media (prefers-reduced-motion:reduce){.gm .ph{transition:none}}
+</style></head><body>
+<section class="sec gm" id="galeria">
+  <div class="top"><div class="sh"><div class="k">Fotos · {{club}}</div><h2>Galería</h2></div>
+   <div class="tools"><div class="tools" id="chips" role="group" aria-label="Filtrar fotos"></div><button class="sort" id="sort" type="button">Ordenar</button></div></div>
+  <div class="tbl" id="tbl" aria-label="Fotos"></div>
+  <p class="hint" id="hint">Arrastrá las fotos para moverlas · tocá una para verla grande</p>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script src="lb.js"></script><script>
+{
+const tbl=document.getElementById('tbl'),chips=document.getElementById('chips'),hint=document.getElementById('hint')
+const CAT=Object.fromEntries(CATS),rnd=s=>{const x=Math.sin(s*999)*10000;return x-Math.floor(x)}
+let filt='all',Z=GAL.length+1
+tbl.innerHTML=GAL.map((g,i)=>`<figure class="ph" tabindex="0" data-i="${i}" style="--r:${(rnd(i+1)*10-5).toFixed(1)}deg" aria-label="${g.a}"><img src="${g.s}" alt="${g.a}" loading="lazy"><figcaption><b>${String(i+1).padStart(2,'0')}</b>${CAT[g.c]||''}</figcaption></figure>`).join('')
+const P=[...tbl.children]
+chips.innerHTML=CATS.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('')
+// Acomoda las fotos visibles en una grilla floja, con giro y corrimiento al azar (siempre el mismo)
+function lay(){if(innerWidth<=820)return;const W=tbl.clientWidth,H=tbl.clientHeight,v=P.filter(p=>!p.classList.contains('off')),n=v.length
+ const cols=Math.min(n,Math.max(3,Math.round(Math.sqrt(n*W/H)))),rows=Math.ceil(n/cols),pw=210,ph=pw*1.25+43
+ v.forEach((p,k)=>{const i=+p.dataset.i,cx=(k%cols+.5)*W/cols,cy=(Math.floor(k/cols)+.5)*H/rows
+  const x=cx-pw/2+(rnd(i+7)-.5)*W/cols*.45,y=cy-ph/2+(rnd(i+3)-.5)*H/rows*.35
+  p._x=Math.max(8,Math.min(W-pw-8,x));p._y=Math.max(8,Math.min(H-ph-8,y));p._r=(rnd(i+1)*14-7);place(p)})}
+const place=p=>p.style.transform=`translate(${p._x}px,${p._y}px) rotate(${p._r}deg)`
+function filter(k){filt=k;[...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));P.forEach(p=>p.classList.toggle('off',k!=='all'&&GAL[p.dataset.i].c!==k));lay()}
+chips.onclick=e=>{const b=e.target.closest('.chip');if(b)filter(b.dataset.k)}
+document.getElementById('sort').onclick=lay
+// Arrastre: la foto pasa adelante y se endereza un poco; si no se movió, se abre
+let cur=null,sx=0,sy=0,moved=false
+tbl.addEventListener('pointerdown',e=>{if(innerWidth<=820)return;const p=e.target.closest('.ph');if(!p)return;cur=p;moved=false;sx=e.clientX-p._x;sy=e.clientY-p._y;p.style.zIndex=++Z;p.classList.add('drag');p.setPointerCapture(e.pointerId)})
+tbl.addEventListener('pointermove',e=>{if(!cur)return;const nx=e.clientX-sx,ny=e.clientY-sy;if(Math.abs(nx-cur._x)+Math.abs(ny-cur._y)>3)moved=true
+ const W=tbl.clientWidth,H=tbl.clientHeight;cur._x=Math.max(-60,Math.min(W-150,nx));cur._y=Math.max(-60,Math.min(H-150,ny));cur._r*=.92;place(cur)})
+const up=()=>{if(!cur)return;cur.classList.remove('drag');if(!moved)openLB(GAL,+cur.dataset.i);cur=null}
+tbl.addEventListener('pointerup',up);tbl.addEventListener('pointercancel',up)
+tbl.addEventListener('click',e=>{if(innerWidth>820)return;const p=e.target.closest('.ph');if(p)openLB(GAL,+p.dataset.i)})
+tbl.addEventListener('keydown',e=>{const p=e.target.closest('.ph');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLB(GAL,+p.dataset.i)}})
+const sync=()=>{hint.textContent=innerWidth<=820?'Deslizá las fotos · tocá una para verla grande':'Arrastrá las fotos para moverlas · tocá una para verla grande';lay()}
+addEventListener('resize',sync);sync()
+// Entrada: las fotos caen sobre la mesa una por una
+if(innerWidth>820&&!matchMedia('(prefers-reduced-motion: reduce)').matches){P.forEach((p,k)=>{p.style.opacity=0;const t=p.style.transform;p.style.transition='none';p.style.transform=t+' translateY(-80px) scale(1.15)';p.offsetWidth
+ setTimeout(()=>{p.style.transition='';p.style.opacity='';p.style.transform=t},120+k*70)})}
+}
+</script>
+</body></html>

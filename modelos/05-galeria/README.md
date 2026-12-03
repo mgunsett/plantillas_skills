@@ -62,6 +62,8 @@ Opciones en paleta clara (blanco azulado, azul del club y rojo) con tipografía 
 | C2 | **Carriles** | ✅ Aplicado en Luis Ramos | [html](previews/claro-2-carriles.html) · ![](previews/claro-2-carriles.jpg) |
 | C3 | Álbum editorial | Alternativa | [html](previews/claro-3-album.html) · ![](previews/claro-3-album.jpg) |
 | C4 | Hoja de contactos | Alternativa | [html](previews/claro-4-hoja.html) · ![](previews/claro-4-hoja.jpg) |
+| C5 | Mesa de fotos | Alternativa (diseñado para JP Ruiz Gomez) | [html](previews/claro-5-mesa.html) · ![](previews/claro-5-mesa.jpg) |
+| C6 | **Columnas en movimiento** | ✅ Aplicado en JP Ruiz Gomez | [html](previews/claro-6-columnas.html) · ![](previews/claro-6-columnas.jpg) |
 
 - **C1. Mosaico con pestañas:** Grilla con una foto grande cada cinco, filtros por Alianza, Selección y clubes anteriores, "Ver más fotos" sin huecos y visor a pantalla completa.
 - **C2. Carriles (aplicado en Luis Ramos):** Dos filas de fotos que corren solas en sentidos opuestos. Se frenan con el mouse y cualquier foto se abre grande.
@@ -79,6 +81,8 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
 |---|---|---|---|
 | A5 | Revelado | Alternativa | [html](previews/azul-5-revelado.html) · ![](previews/azul-5-revelado.jpg) |
 | A6 | Capítulos | Alternativa | [html](previews/azul-6-capitulos.html) · ![](previews/azul-6-capitulos.jpg) |
+| A7 | Mesa de fotos | Alternativa (diseñado para JP Ruiz Gomez) | [html](previews/azul-7-mesa.html) · ![](previews/azul-7-mesa.jpg) |
+| A8 | Columnas en movimiento | Alternativa (en claro, C6, aplicado en JP Ruiz Gomez) | [html](previews/azul-8-columnas.html) · ![](previews/azul-8-columnas.jpg) |
 
 - **A5. Revelado:** mosaico en columnas que respeta la forma de cada foto; las fotos se revelan de abajo hacia arriba al entrar en pantalla, los filtros tienen una pestaña que se desliza (recortada con `clip-path`) y cada foto se abre creciendo desde su lugar en la grilla (FLIP, en `kits/azul/flip-lb.js`). En el celular, la foto abierta se cierra arrastrándola hacia abajo.
 - **A6. Capítulos:** la galería contada en etapas (club actual, Selección y clubes anteriores): índice fijo que sigue el scroll, una foto de apertura por capítulo y un carril deslizable con el resto. Al pasar el mouse por el carril, las demás fotos bajan un poco. Ojo: el sticky necesita `overflow-x: clip` (no `hidden`) en `html` y `body`.
@@ -93,3 +97,10 @@ Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes e
 | O2 | Carriles | Alternativa | [html](previews/oscuro-2-carriles.html) · ![](previews/oscuro-2-carriles.jpg) |
 | O3 | Álbum editorial | Alternativa | [html](previews/oscuro-3-album.html) · ![](previews/oscuro-3-album.jpg) |
 | O4 | Hoja de contactos | Alternativa | [html](previews/oscuro-4-hoja.html) · ![](previews/oscuro-4-hoja.jpg) |
+
+
+## Modelos nuevos (JP Ruiz Gomez)
+
+- **Mesa de fotos (C5 / A7):** las fotos como copias impresas tiradas sobre una mesa, giradas y con número y categoría al pie. Se arrastran (la que tocás pasa adelante), un toque abre el visor (`lb.js`) y "Ordenar" las vuelve a acomodar. Los filtros sacan de la mesa las que no van. En mobile, riel de copias con scroll-snap. Archivos: `kits/claro/galeria-5-mesa.html`, `kits/azul/galeria-7-mesa.html`.
+- **Columnas en movimiento (C6 / A8, aplicado en JP Ruiz Gomez):** muro de 4 columnas (2 en mobile) que suben y bajan solas con CSS `animation` (cada una a su velocidad, las pares al revés), con máscara que funde arriba y abajo. Título, contador y filtros al costado. Se frena con hover, al tocar en mobile o con el botón "Pausar el muro"; con `prefers-reduced-motion` queda quieto y se recorre con scroll. Las fotos se repiten para que el giro no tenga cortes (las copias con `aria-hidden` y `tabIndex=-1`). Archivos: `kits/claro/galeria-6-columnas.html`, `kits/azul/galeria-8-columnas.html`.
+  - **React:** [`react/GalleryColumnas.jsx`](react/GalleryColumnas.jsx). Usa `playerData.gallery` (`src`, `alt`, `category`) y el `Lightbox` exportado de `GallerySection.jsx` del starter. Colores del tema: `brand.dorado` (filtro activo, pausa), `brand.amber` (título y contador), `brand.gray`, `brand.amberLight` y `brand.brown`. Tipografía Nippo.

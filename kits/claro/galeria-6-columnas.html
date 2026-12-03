@@ -1,0 +1,69 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galería 6 · Columnas en movimiento</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Galería "Columnas en movimiento": las fotos en columnas que suben y bajan solas, cada una a su ritmo,
+   como un muro de pantallas. Se frenan al pasar el mouse (o al tocar en el celular) y cualquier foto se abre grande.
+   A la izquierda, el título, los filtros y cuántas fotos hay. */
+.gc{--A:var(--acc);--A2:var(--acc2);--INK:var(--ink);--ON:#fff;--LN:var(--line);--BG:var(--bg2)}
+.gc .lay{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:56px;align-items:center}
+.gc .intro .sh{margin-bottom:22px}
+.gc .intro p{color:var(--gray);font-size:15px;line-height:1.6;max-width:34ch}
+.gc .count{margin-top:26px;display:flex;align-items:baseline;gap:10px}
+.gc .count b{font-size:72px;font-weight:700;line-height:.85;color:var(--A)}
+.gc .count small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.gc .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.gc .chip{font:inherit;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;border-radius:999px;border:1px solid var(--LN);background:transparent;color:var(--gray);cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease)}
+.gc .chip[aria-pressed="true"]{background:var(--A);border-color:var(--A);color:var(--ON)}
+.gc .pause{margin-top:18px;font:inherit;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid var(--A2);color:var(--INK);padding:0 0 4px;cursor:pointer}
+.gc .wall{position:relative;height:680px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.gc .col{min-width:0}
+.gc .trk{display:flex;flex-direction:column;gap:14px;animation:up var(--d) linear infinite;will-change:transform}
+.gc .col:nth-child(even) .trk{animation-name:down}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.gc .wall:hover .trk,.gc.paused .trk{animation-play-state:paused}
+.gc .it{position:relative;display:block;width:100%;padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;background:var(--BG)}
+.gc .it img{display:block;width:100%;height:auto;object-fit:cover;transition:transform .6s var(--ease),filter .4s}
+.gc .it span{position:absolute;left:10px;bottom:10px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:#050C1Aa6;padding:5px 8px;border-radius:4px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .4s var(--ease)}
+@media (hover:hover) and (pointer:fine){.gc .wall:hover .it img{filter:saturate(.6) brightness(.8)}.gc .wall .it:hover img{filter:none;transform:scale(1.05)}.gc .it:hover span{opacity:1;transform:none}}
+.gc .it:focus-visible{outline:3px solid var(--A2);outline-offset:2px}
+@media (max-width:980px){.gc .lay{grid-template-columns:1fr;gap:28px}.gc .intro p{max-width:none}.gc .count{margin-top:16px}.gc .count b{font-size:52px}}
+@media (max-width:640px){.gc .wall{height:540px;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gc .trk{gap:10px}.gc .col:nth-child(n+3){display:none}}
+@media (prefers-reduced-motion:reduce){.gc .trk{animation:none}.gc .wall{overflow-y:auto}.gc .pause{display:none}}
+</style></head><body>
+<section class="sec gc" id="galeria">
+  <div class="lay">
+    <div class="intro">
+      <div class="sh"><div class="k">Fotos · {{club}}</div><h2>Galería</h2></div>
+      <p>Partidos, festejos y el equipo, en un muro que no se queda quieto. Pasá el mouse para frenarlo y tocá una foto para verla grande.</p>
+      <div class="count"><b class="tab" id="n"></b><small id="nl">fotos</small></div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar fotos"></div>
+      <button class="pause" id="pause" type="button" aria-pressed="false">Pausar el muro</button>
+    </div>
+    <div class="wall" id="wall" aria-label="Fotos"></div>
+  </div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script src="lb.js"></script><script>
+{
+const wall=document.getElementById('wall'),chips=document.getElementById('chips'),sec=document.querySelector('.gc'),CAT=Object.fromEntries(CATS)
+const SPEED=[42,56,48,62]
+chips.innerHTML=CATS.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('')
+function render(k){const list=GAL.map((g,i)=>({...g,i})).filter(g=>k==='all'||g.c===k);n.textContent=String(list.length).padStart(2,'0');nl.textContent=list.length===1?'foto':'fotos'
+ const cols=[[],[],[],[]];list.forEach((g,j)=>cols[j%4].push(g))
+ // Con pocas fotos se repiten para que cada columna llene el alto y el giro no tenga cortes
+ const two=innerWidth<=640;if(two){const all=[...cols[0],...cols[2]],b=[...cols[1],...cols[3]];cols[0]=all;cols[1]=b}
+ wall.innerHTML=cols.map((c,ci)=>{let seq=c.length?c:list;while(seq.length<4)seq=seq.concat(c.length?c:list)
+  const item=(g,dup)=>`<button class="it" type="button" data-i="${g.i}" ${dup?'tabindex="-1" aria-hidden="true"':''} aria-label="Ver foto: ${g.a}"><img src="${g.s}" alt="${dup?'':g.a}" loading="lazy" style="aspect-ratio:${[4/5,3/4,1,4/5,2/3][g.i%5]}"><span>${CAT[g.c]||''}</span></button>`
+  return `<div class="col"><div class="trk" style="--d:${SPEED[ci]}s">${seq.map(g=>item(g,false)).join('')}${seq.map(g=>item(g,true)).join('')}</div></div>`}).join('')
+ ;[...chips.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+let filt='all';chips.onclick=e=>{const b=e.target.closest('.chip');if(b){filt=b.dataset.k;render(filt)}}
+wall.onclick=e=>{const it=e.target.closest('.it');if(it)openLB(GAL,+it.dataset.i)}
+// En el celular, tocar el muro lo frena; el botón también
+const pause=document.getElementById('pause');pause.onclick=()=>{const on=!sec.classList.toggle('paused');pause.setAttribute('aria-pressed',!on);pause.textContent=on?'Pausar el muro':'Reanudar el muro'}
+wall.addEventListener('touchstart',()=>sec.classList.add('paused'),{passive:true});wall.addEventListener('touchend',()=>{if(pause.getAttribute('aria-pressed')!=='true')sec.classList.remove('paused')})
+let w0=innerWidth<=640;addEventListener('resize',()=>{const w=innerWidth<=640;if(w!==w0){w0=w;render(filt)}})
+render('all')
+}
+</script>
+</body></html>
