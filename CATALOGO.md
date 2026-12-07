@@ -24,6 +24,7 @@ Hay dos estilos:
 | **Footer** | ✅ 1 Pulido · 2 Con navegación · 3 Firma | N1 Pulido · N2 Con navegación · ⚛ N3 Firma · N4 Escudos | C1 Pulido · C2 Con navegación · ⚛ C3 Firma (Luis Ramos, JP Ruiz Gomez) · C4 Escudos · C5 Dorsal · C6 Fixture | ⚛ A3 Firma · A5 Dorsal · A6 Fixture | [08-footer](modelos/08-footer/) |
 | **Clubes** | (dentro de Estadísticas) | N1 Línea de tiempo · ⚛ N2 Grilla de escudos · N3 Planilla · N4 Árbol de pases | C1 Línea de tiempo · ⚛ C2 Grilla de escudos · C3 Planilla · C4 Escalera · C5 Pasaporte · C6 Carrera en el tiempo · ⚛ C7 Fichas en riel (JP Ruiz Gomez) | ⚛ A2 Grilla de escudos · A5 Carrera en el tiempo · A6 Vitrina · A7 Fichas en riel | [09-clubes](modelos/09-clubes/) |
 | **Landing preview** (vender una landing, no va en la del jugador) | — | — | — | A Recorrido · B En vivo · C Anatomía · D Despiece · ✅ E Vitrina (Portfolio, con la landing de Ronaldo Martínez) | [10-landing-preview](modelos/10-landing-preview/) |
+| **Destacados** (casos de jugadores en un portfolio) | — | — | — | A Cartas · B Pizarra · C Pasillo · ✅ D Abanico (Portfolio) · E Taquillas | [11-destacados](modelos/11-destacados/) |
 
 ## Cuándo conviene cada uno
 

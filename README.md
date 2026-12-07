@@ -32,7 +32,8 @@ plantillas_skills/
 │   ├── 07-contacto/       ← 4 clásicas + 4 neón
 │   ├── 08-footer/         ← 3 clásicas + 4 neón
 │   ├── 09-clubes/         ← trayectoria como sección propia (4 neón)
-│   └── 10-landing-preview/ ← sección para vender una landing (portfolio): 5 modelos React
+│   ├── 10-landing-preview/ ← sección para vender una landing (portfolio): 5 modelos React
+│   └── 11-destacados/     ← casos de jugadores en un portfolio: 4 modelos React
 ├── herramientas/
 │   ├── favicon/favicon.py ← genera favicon.svg/.ico/PNGs con el logo del navbar
 │   ├── og/                ← plantilla de imagen para redes (og.html → og-image.jpg)
