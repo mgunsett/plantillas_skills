@@ -29,6 +29,7 @@ Hay dos estilos:
 | **Desarrollo** (el proceso de trabajo en un portfolio) | — | — | — | ✅ A En obra (Portfolio, con scroll) · B Charla · C Jugada | [13-desarrollo](modelos/13-desarrollo/) |
 | **Más proyectos** (catálogo de casos en un portfolio) | — | — | — | A Planilla · ✅ B Mural (Portfolio, con scroll) · C Álbum | [14-mas-proyectos](modelos/14-mas-proyectos/) |
 | **Planes** (alcances de un servicio en un portfolio) | — | — | — | A Tabla · B Escalera (scroll) · ✅ C Mostrador (Portfolio, con avatar) | [15-planes](modelos/15-planes/) |
+| **Contacto de portfolio** (cierre de la página de un servicio) | — | — | — | A Borrador (scroll) · ✅ B Fichaje (Portfolio) · C Mano a mano (avatar) | [16-contacto-portfolio](modelos/16-contacto-portfolio/) |
 
 ## Cuándo conviene cada uno
 
