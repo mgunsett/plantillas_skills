@@ -38,7 +38,8 @@ plantillas_skills/
 │   ├── 13-desarrollo/     ← el proceso de trabajo en un portfolio: 2 modelos React
 │   ├── 14-mas-proyectos/  ← catálogo de casos en un portfolio: 2 modelos React
 │   ├── 15-planes/         ← alcances de un servicio en un portfolio: 2 modelos React
-│   └── 16-contacto-portfolio/ ← cierre de contacto en un portfolio: 2 modelos React
+│   ├── 16-contacto-portfolio/ ← cierre de contacto en un portfolio: 2 modelos React
+│   └── 17-footer-portfolio/   ← footer de un portfolio: 3 modelos React
 ├── herramientas/
 │   ├── favicon/favicon.py ← genera favicon.svg/.ico/PNGs con el logo del navbar
 │   ├── og/                ← plantilla de imagen para redes (og.html → og-image.jpg)
