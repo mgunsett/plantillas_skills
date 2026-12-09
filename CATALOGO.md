@@ -27,6 +27,7 @@ Hay dos estilos:
 | **Destacados** (casos de jugadores en un portfolio) | — | — | — | A Cartas · B Pizarra · C Pasillo · ✅ D Abanico (Portfolio) · E Taquillas | [11-destacados](modelos/11-destacados/) |
 | **Partners** (alianza con una agencia en un portfolio) | — | — | — | A Cartel LED · B Alianza (scroll) · ✅ C Credencial (Portfolio) | [12-partners](modelos/12-partners/) |
 | **Desarrollo** (el proceso de trabajo en un portfolio) | — | — | — | ✅ A En obra (Portfolio, con scroll) · B Charla · C Jugada | [13-desarrollo](modelos/13-desarrollo/) |
+| **Más proyectos** (catálogo de casos en un portfolio) | — | — | — | A Planilla · ✅ B Mural (Portfolio, con scroll) · C Álbum | [14-mas-proyectos](modelos/14-mas-proyectos/) |
 
 ## Cuándo conviene cada uno
 

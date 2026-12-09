@@ -35,7 +35,8 @@ plantillas_skills/
 │   ├── 10-landing-preview/ ← sección para vender una landing (portfolio): 5 modelos React
 │   ├── 11-destacados/     ← casos de jugadores en un portfolio: 4 modelos React
 │   ├── 12-partners/       ← alianza con una agencia en un portfolio: 2 modelos React
-│   └── 13-desarrollo/     ← el proceso de trabajo en un portfolio: 2 modelos React
+│   ├── 13-desarrollo/     ← el proceso de trabajo en un portfolio: 2 modelos React
+│   └── 14-mas-proyectos/  ← catálogo de casos en un portfolio: 2 modelos React
 ├── herramientas/
 │   ├── favicon/favicon.py ← genera favicon.svg/.ico/PNGs con el logo del navbar
 │   ├── og/                ← plantilla de imagen para redes (og.html → og-image.jpg)
