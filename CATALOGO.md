@@ -26,6 +26,7 @@ Hay dos estilos:
 | **Landing preview** (vender una landing, no va en la del jugador) | — | — | — | A Recorrido · B En vivo · C Anatomía · D Despiece · ✅ E Vitrina (Portfolio, con la landing de Ronaldo Martínez) | [10-landing-preview](modelos/10-landing-preview/) |
 | **Destacados** (casos de jugadores en un portfolio) | — | — | — | A Cartas · B Pizarra · C Pasillo · ✅ D Abanico (Portfolio) · E Taquillas | [11-destacados](modelos/11-destacados/) |
 | **Partners** (alianza con una agencia en un portfolio) | — | — | — | A Cartel LED · B Alianza (scroll) · ✅ C Credencial (Portfolio) | [12-partners](modelos/12-partners/) |
+| **Desarrollo** (el proceso de trabajo en un portfolio) | — | — | — | ✅ A En obra (Portfolio, con scroll) · B Charla · C Jugada | [13-desarrollo](modelos/13-desarrollo/) |
 
 ## Cuándo conviene cada uno
 
