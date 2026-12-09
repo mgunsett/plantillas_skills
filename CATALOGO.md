@@ -28,6 +28,7 @@ Hay dos estilos:
 | **Partners** (alianza con una agencia en un portfolio) | — | — | — | A Cartel LED · B Alianza (scroll) · ✅ C Credencial (Portfolio) | [12-partners](modelos/12-partners/) |
 | **Desarrollo** (el proceso de trabajo en un portfolio) | — | — | — | ✅ A En obra (Portfolio, con scroll) · B Charla · C Jugada | [13-desarrollo](modelos/13-desarrollo/) |
 | **Más proyectos** (catálogo de casos en un portfolio) | — | — | — | A Planilla · ✅ B Mural (Portfolio, con scroll) · C Álbum | [14-mas-proyectos](modelos/14-mas-proyectos/) |
+| **Planes** (alcances de un servicio en un portfolio) | — | — | — | A Tabla · B Escalera (scroll) · ✅ C Mostrador (Portfolio, con avatar) | [15-planes](modelos/15-planes/) |
 
 ## Cuándo conviene cada uno
 
