@@ -8,6 +8,7 @@ Hay dos estilos:
 - **Kit oscuro (Guido Mainero):** el estilo clásico armado como kit (`kits/oscuro/`, datos en `player.js`): fondo oscuro, acento marrón y dorado de Platense, Bebas Neue y Barlow. Tiene navbars, heros, MatchBox y Final (camino a la final).
 - **Kit claro (Luis Ramos):** opciones C1, C2… Fondo blanco azulado, acento azul del club y rojo, tipografía Nippo. Datos en [`kits/claro/player.js`](kits/claro/). Cubre todas las secciones; ⚛ marca lo aplicado en Luis Ramos, con el componente React en `modelos/<sección>/react/`.
 - **Kit azul (Ronaldo Martínez):** opciones A1, A2… Fondo azul casi negro, azul Vélez y dorado, tipografía Nippo. Es el kit neón recoloreado más 9 modelos nuevos ([`kits/azul`](kits/azul/)); ⚛ marca lo aplicado en Ronaldo, con el componente en `modelos/<sección>/react/*Azul.jsx`.
+- **Kit DT (Miguel Rondelli):** el kit oscuro para un **director técnico**, en rojo, dorado y negro de FBC Melgar ([`kits/dt`](kits/dt/)). Suma secciones propias de entrenador: Filosofía (pizarras tácticas animadas), Palmarés, Gestión (récord y puntos por partido por club) y Staff, 4 opciones cada una.
 - **Kit neón (Héctor Fertoli):** opciones N1 a N4 en cada sección. Fondo casi negro, acento lima y magenta, tipografía Nippo. Los datos del jugador están en un solo archivo ([`kits/neon/player.js`](kits/neon/)), así que se regeneran para otro jugador con `herramientas/previews/empaquetar.mjs`. Las opciones con ⚛ tienen el componente React en `modelos/<sección>/react/`.
 
 | Sección | Clásico | Kit neón | Kit claro | Kit azul | Carpeta |
@@ -36,6 +37,7 @@ Hay dos estilos:
 
 | Si el jugador… | Probá |
 |---|---|
+| es entrenador (DT) | Kit DT: Filosofía, Palmarés, Gestión y Staff, más el resto del kit oscuro |
 | tiene datos de scouting y una carrera larga | Estadísticas 1 (Ficha) |
 | se destaca por un número de la temporada | Estadísticas 2 (Marcador) |
 | tiene muchos títulos o distinciones | Estadísticas 3 (Palmarés) |

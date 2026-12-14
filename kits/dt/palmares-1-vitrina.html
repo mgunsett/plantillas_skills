@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Palmarés 1 · Vitrina</title>
+<link rel="stylesheet" href="base.css">
+<!-- Palmarés 1 · Vitrina: el logro destacado (featured) en una tarjeta grande con el escudo de fondo y el ícono en dorado;
+     el resto en tarjetas chicas al costado. Entran escalonadas. Datos: P.honors. -->
+<style>
+.gr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+.cd{position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:26px;opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease) var(--d),transform .8s var(--ease) var(--d)}
+.cd.in{opacity:1;transform:none}
+.cd .wm{position:absolute;right:-30px;bottom:-30px;width:200px;height:200px;object-fit:contain;opacity:.08;filter:grayscale(1)}
+.cd .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--acc2);border:1px solid #d9b62755}
+.cd .y{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--gray);text-transform:uppercase;margin-top:18px}
+.cd h3{font:400 32px/1 var(--disp);text-transform:uppercase;margin-top:6px}
+.cd .cl{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}.cd .cl img{width:22px;height:22px;object-fit:contain}
+.cd p{font:400 15px/1.55 Barlow,sans-serif;color:#cfc8c1;margin-top:12px;max-width:46ch;position:relative}
+.ft{grid-row:span 3;display:flex;flex-direction:column;justify-content:flex-end;min-height:520px;background:linear-gradient(160deg,#5e0e15,#1c181a 60%);border-color:#c41e2a66}
+.ft .wm{width:420px;height:420px;right:-60px;top:-40px;bottom:auto;opacity:.16;filter:none}
+.ft .ic{width:72px;height:72px;font-size:38px;background:#d9b6271a}
+.ft h3{font-size:clamp(52px,6vw,88px);line-height:.88}
+.ft .big{position:absolute;left:26px;top:20px;font:400 180px/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px #d9b62766}
+.side{display:grid;gap:18px}.side .cd{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start}.side .cd .y{margin-top:2px}.side .cd>div:last-child{min-width:0}
+@media (max-width:900px){.gr{grid-template-columns:1fr}.ft{min-height:420px}.ft .big{font-size:120px}.cd{padding:20px}}
+</style></head><body>
+<section class="sec" id="palmares">
+  <div class="sh"><div class="k">Logros a nivel club</div><h2>Palmarés</h2></div>
+  <div class="gr" id="gr"></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+const f=HONORS.find(h=>h.featured)||HONORS[0],rest=HONORS.filter(h=>h!==f)
+document.getElementById('gr').innerHTML=`<article class="cd ft" data-rv style="--d:0s"><img class="wm" src="${f.l}" alt=""><span class="big" aria-hidden="true">${f.y}</span><span class="ic">${DT.icon(f.ic)}</span><div class="y">${f.y}</div><h3>${f.t}</h3><div class="cl"><img src="${f.l}" alt="">${f.club}</div><p>${f.x}</p></article>
+<div class="side">${rest.map((h,i)=>`<article class="cd" data-rv style="--d:${.12+i*.1}s"><img class="wm" src="${h.l}" alt=""><span class="ic">${DT.icon(h.ic)}</span><div><div class="y">${h.y}</div><h3>${h.t}</h3><div class="cl">${h.club}</div><p>${h.x}</p></div></article>`).join('')}</div>`
+DT.reveal()
+</script></body></html>

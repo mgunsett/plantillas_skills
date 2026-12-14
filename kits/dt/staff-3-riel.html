@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staff 3 · Fichas en riel</title>
+<link rel="stylesheet" href="base.css">
+<!-- Staff 3 · Fichas en riel: cada integrante es una ficha horizontal (foto redonda, rol, nombre, tarea) en un riel que se
+     recorre con flechas o deslizando. Se mueve con slider.scrollTo(), nunca con scrollIntoView. Datos: P.staff. -->
+<style>
+#staff{overflow:clip}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.ar{display:flex;gap:10px}.ar button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);color:var(--acc2);font-size:20px;transition:background .3s var(--ease),border-color .3s var(--ease)}
+.ar button:disabled{opacity:.3;cursor:default}
+@media (hover:hover) and (pointer:fine){.ar button:not(:disabled):hover{background:var(--acc);border-color:var(--acc);color:#fff}}
+.rl{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.rl::-webkit-scrollbar{display:none}
+.cd{flex:0 0 min(440px,82vw);scroll-snap-align:start;display:grid;grid-template-columns:140px 1fr;gap:22px;align-items:center;padding:22px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);opacity:0;transform:translateX(30px);transition:opacity .8s var(--ease) var(--d),transform .8s var(--ease) var(--d)}
+.rl.in .cd{opacity:1;transform:none}
+.cd .ph{width:140px;height:140px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#8e1620,#1c181a);border:2px solid #d9b62755}
+.cd .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.cd .r{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc2)}
+.cd h3{font:400 32px/.95 var(--disp);text-transform:uppercase;margin-top:6px}
+.cd p{font:400 14px/1.5 Barlow,sans-serif;color:var(--gray);margin-top:8px}
+.cd .no{font:400 14px/1 var(--disp);color:var(--acc);letter-spacing:.1em}
+.pg{margin-top:18px;height:2px;background:var(--line);position:relative}.pg i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(var(--p,.2));transition:transform .3s var(--ease)}
+@media (max-width:700px){.cd{grid-template-columns:96px 1fr;gap:14px;padding:16px}.cd .ph{width:96px;height:96px}.cd h3{font-size:26px}.ar button{width:44px;height:44px}}
+</style></head><body>
+<section class="sec" id="staff">
+  <div class="top sh"><div><div class="k">Cuerpo técnico</div><h2>Staff</h2></div><div class="ar"><button id="pv" aria-label="Integrante anterior">←</button><button id="nx" aria-label="Integrante siguiente">→</button></div></div>
+  <div class="rl" id="rl" data-rv tabindex="0" aria-label="Integrantes del cuerpo técnico"></div>
+  <div class="pg" aria-hidden="true"><i id="pi"></i></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+const rl=document.getElementById('rl'),pv=document.getElementById('pv'),nx=document.getElementById('nx'),pi=document.getElementById('pi')
+rl.innerHTML=STAFF.map((s,i)=>`<article class="cd" style="--d:${i*.08}s"><div class="ph"><img src="${s.img}" alt="${s.n}" loading="lazy"></div><div><span class="no">0${i+1} / 0${STAFF.length}</span><div class="r">${s.r}</div><h3>${s.n}</h3><p>${s.x}</p></div></article>`).join('')
+const step=()=>rl.querySelector('.cd').offsetWidth+16
+const upd=()=>{const m=rl.scrollWidth-rl.clientWidth;pv.disabled=rl.scrollLeft<4;nx.disabled=rl.scrollLeft>m-4;pi.style.setProperty('--p',m>0?Math.max(.08,(rl.scrollLeft+rl.clientWidth)/rl.scrollWidth):1)}
+pv.onclick=()=>rl.scrollTo({left:rl.scrollLeft-step(),behavior:DT.reduce?'auto':'smooth'});nx.onclick=()=>rl.scrollTo({left:rl.scrollLeft+step(),behavior:DT.reduce?'auto':'smooth'})
+rl.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();DT.reveal('[data-rv]',.2)
+</script></body></html>

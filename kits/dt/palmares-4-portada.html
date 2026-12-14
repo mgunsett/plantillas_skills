@@ -1,0 +1,33 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Palmarés 4 · Gran logro</title>
+<link rel="stylesheet" href="base.css">
+<!-- Palmarés 4 · Gran logro: la foto de Cusco (photos.press) de fondo y el logro destacado a toda pantalla, con el puesto
+     en un número gigante dorado; los demás logros en una columna de fichas de vidrio a la derecha. Datos: P.honors. -->
+<style>
+.hero{position:relative;min-height:640px;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;padding:48px;align-items:end}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.8) brightness(.5);transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.hero.in .bg{transform:none}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0a0bf2 0%,#0b0a0b99 55%,#0b0a0bd9 100%)}
+.hero>*:not(.bg){position:relative;z-index:1}
+.mn{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease) .2s,transform 1s var(--ease) .2s}.hero.in .mn{opacity:1;transform:none}
+.mn .pos{font:400 clamp(140px,18vw,260px)/.8 var(--disp);color:var(--acc2)}
+.mn h3{font:400 clamp(44px,5vw,76px)/.9 var(--disp);text-transform:uppercase;margin-top:10px}
+.mn .cl{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2)}.mn .cl img{width:30px;height:30px;object-fit:contain}
+.mn p{font:400 16px/1.6 Barlow,sans-serif;color:#d9d3cc;max-width:48ch;margin-top:14px}
+.ls{display:grid;gap:12px}
+.gl{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:16px 18px;border-radius:10px;background:#f7f4ee10;border:1px solid #f7f4ee22;backdrop-filter:blur(10px);opacity:0;transform:translateX(24px);transition:opacity .7s var(--ease) var(--d),transform .7s var(--ease) var(--d)}
+.hero.in .gl{opacity:1;transform:none}
+.gl .ic{font-size:24px;color:var(--acc2);display:grid;place-items:center}
+.gl b{display:block;font:600 16px/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.gl span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+@media (max-width:900px){.hero{grid-template-columns:1fr;padding:24px;min-height:0;gap:28px}.hero:after{background:linear-gradient(180deg,#0b0a0b80,#0b0a0bf2 60%)}.mn{padding-top:120px}}
+</style></head><body>
+<section class="sec" id="palmares">
+  <div class="sh"><div class="k">Su mejor campaña</div><h2>Palmarés</h2></div>
+  <div class="hero" id="hero" data-rv></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+const f=HONORS.find(h=>h.featured)||HONORS[0],rest=HONORS.filter(h=>h!==f),pos=/subcampe/i.test(f.t)?'2º':/campe/i.test(f.t)?'1º':f.y
+document.getElementById('hero').innerHTML=`<img class="bg" src="${P.photos.press}" alt=""><div class="mn"><div class="pos">${pos}</div><h3>${f.t} ${f.y}</h3><div class="cl"><img src="${f.l}" alt="">${f.club}</div><p>${f.x}</p></div>
+<div class="ls">${rest.map((h,i)=>`<div class="gl" style="--d:${.4+i*.12}s"><span class="ic">${DT.icon(h.ic)}</span><div><b>${h.t}</b><span>${h.club} · ${h.y}</span></div></div>`).join('')}</div>`
+DT.reveal('[data-rv]',.2)
+</script></body></html>

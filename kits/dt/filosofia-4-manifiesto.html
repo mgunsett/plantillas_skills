@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Filosofía 4 · Manifiesto</title>
+<link rel="stylesheet" href="base.css">
+<!-- Filosofía 4 · Manifiesto: cada idea es un renglón tipográfico gigante. Al abrirlo (acordeón con aria-expanded)
+     se despliega el texto, el dato y la pizarra. Arranca con la primera abierta. Datos: P.philosophy. -->
+<style>
+.ac{border-top:1px solid var(--line)}
+.it{border-bottom:1px solid var(--line)}
+.hd{width:100%;display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:20px;padding:22px 0;text-align:left}
+.hd .n{font-size:13px;font-weight:700;letter-spacing:.2em;color:var(--gray)}
+.hd h3{font:400 clamp(40px,6.4vw,104px)/.9 var(--disp);text-transform:uppercase;color:#f7f4ee55;transition:color .35s var(--ease)}
+.hd .pm{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--acc2);font-size:22px;transition:transform .4s var(--ease),background .3s var(--ease)}
+.it.op .hd h3{color:var(--ink)}.it.op .hd .pm{transform:rotate(45deg);background:var(--acc);border-color:var(--acc);color:#fff}
+@media (hover:hover) and (pointer:fine){.hd:hover h3{color:var(--ink)}}
+.bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.it.op .bd{grid-template-rows:1fr}
+.bd>div{overflow:hidden}
+.ix{display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,1.1fr);gap:20px;padding:4px 0 34px;align-items:center}
+.ix .tg{grid-column:2;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--acc2)}
+.ix p{font:400 17px/1.6 Barlow,sans-serif;color:#d9d3cc;margin-top:10px;max-width:44ch}
+.ix .k{margin-top:18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}.ix .k b{font:400 44px/1 var(--disp);color:var(--acc);margin-right:12px;vertical-align:-8px}
+.ix .bx{background:#0e0c0d;border:1px solid var(--line);border-radius:10px;padding:16px}
+@media (max-width:820px){.hd{grid-template-columns:34px 1fr auto;gap:10px;padding:16px 0}.hd .pm{width:38px;height:38px}.ix{grid-template-columns:1fr;gap:16px}.ix>*{grid-column:1!important}}
+@media (prefers-reduced-motion:reduce){.bd{transition:none}}
+</style></head><body>
+<section class="sec" id="filosofia">
+  <div class="sh"><div class="k">Manifiesto</div><h2>Filosofía</h2></div>
+  <div class="ac" id="ac"></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+const ac=document.getElementById('ac')
+ac.innerHTML=PHILO.map((p,i)=>`<div class="it${i?'':' op'}"><button class="hd" aria-expanded="${!i}" aria-controls="b${i}"><span class="n">${p.n}</span><h3>${p.t}</h3><span class="pm" aria-hidden="true">+</span></button>
+<div class="bd" id="b${i}" role="region"><div><div class="ix"><div style="grid-column:2"><div class="tg">${p.tag}</div><p>${p.x}</p><div class="k"><b>${p.k}</b>${p.kl}</div></div><div class="bx anim">${DT.board(p.b)}</div></div></div></div></div>`).join('')
+const open=it=>{it.querySelector('.anim').classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>it.querySelector('.anim').classList.add('in')))}
+ac.addEventListener('click',e=>{const h=e.target.closest('.hd');if(!h)return;const it=h.parentElement,on=!it.classList.contains('op')
+ ac.querySelectorAll('.it').forEach(x=>{x.classList.remove('op');x.querySelector('.hd').setAttribute('aria-expanded','false')})
+ if(on){it.classList.add('op');h.setAttribute('aria-expanded','true');open(it)}})
+DT.reveal('.anim',.3)
+</script>
+</body></html>

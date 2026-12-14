@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Filosofía 2 · Cuaderno táctico</title>
+<link rel="stylesheet" href="base.css">
+<!-- Filosofía 2 · Cuaderno táctico: las 4 ideas como fichas en una grilla de 2 x 2, cada una con su pizarra chica,
+     número, título, texto y el dato que la respalda. Entran escalonadas. Datos: P.philosophy. -->
+<style>
+.gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;align-items:center;padding:26px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease) var(--d),transform .8s var(--ease) var(--d)}
+.cd.in{opacity:1;transform:none}
+.cd .nn{position:absolute;right:18px;top:6px;font:400 120px/1 var(--disp);color:transparent;-webkit-text-stroke:1px #f7f4ee14;pointer-events:none}
+.cd .tg{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--acc2)}
+.cd h3{font:400 34px/1 var(--disp);letter-spacing:.02em;text-transform:uppercase;margin-top:8px}
+.cd p{font:400 15px/1.55 Barlow,sans-serif;color:#cfc8c1;margin-top:12px}
+.cd .k{display:flex;align-items:baseline;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.cd .k b{font:400 34px/1 var(--disp);color:var(--acc)}.cd .k span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.cd .bd{background:#0e0c0d;border-radius:8px;padding:12px;border:1px solid var(--line)}
+@media (hover:hover) and (pointer:fine){.cd{transition:opacity .8s var(--ease) var(--d),transform .8s var(--ease) var(--d),border-color .3s var(--ease)}.cd:hover{border-color:#c41e2a88}}
+@media (max-width:1100px){.cd{grid-template-columns:1fr}.cd .bd{order:-1}}
+@media (max-width:700px){.gr{grid-template-columns:1fr}.cd{padding:18px}.cd h3{font-size:30px}}
+</style></head><body>
+<section class="sec" id="filosofia">
+  <div class="sh"><div class="k">Cuaderno táctico</div><h2>Filosofía de juego</h2></div>
+  <div class="gr" id="gr"></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+document.getElementById('gr').innerHTML=PHILO.map((p,i)=>`<article class="cd anim" data-rv style="--d:${i*.1}s"><span class="nn" aria-hidden="true">${p.n}</span>
+<div><div class="tg">${p.n} · ${p.tag}</div><h3>${p.t}</h3><p>${p.x}</p><div class="k"><b>${p.k}</b><span>${p.kl}</span></div></div>
+<div class="bd">${DT.board(p.b)}</div></article>`).join('')
+DT.reveal('[data-rv]',.25)
+</script>
+</body></html>

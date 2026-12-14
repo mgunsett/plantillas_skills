@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Palmarés 3 · Acta</title>
+<link rel="stylesheet" href="base.css">
+<!-- Palmarés 3 · Acta: cada logro es un renglón ancho, como un acta: el año en contorno gigante, el título, el club con
+     su escudo y el detalle. El destacado lleva una barra roja y el año relleno en dorado. Datos: P.honors. -->
+<style>
+.ls{border-top:1px solid var(--line)}
+.rw{display:grid;grid-template-columns:220px minmax(0,1.1fr) minmax(0,1fr) 64px;gap:28px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);position:relative;opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease) var(--d),transform .7s var(--ease) var(--d)}
+.rw.in{opacity:1;transform:none}
+.rw .y{font:400 64px/1 var(--disp);color:transparent;-webkit-text-stroke:1.2px #f7f4ee55;white-space:nowrap}
+.rw h3{font:400 38px/1 var(--disp);text-transform:uppercase}
+.rw .cl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2);margin-top:8px}
+.rw p{font:400 15px/1.55 Barlow,sans-serif;color:var(--gray)}
+.rw img{width:56px;height:56px;object-fit:contain;justify-self:end}
+.rw.ft:before{content:"";position:absolute;left:-60px;top:0;bottom:0;width:6px;background:var(--acc)}
+.rw.ft .y{color:var(--acc2);-webkit-text-stroke:0}
+@media (hover:hover) and (pointer:fine){.rw:hover .y{-webkit-text-stroke-color:var(--acc2)}}
+@media (max-width:900px){.rw{grid-template-columns:1fr 48px;gap:8px 16px;padding:20px 0}.rw .y{font-size:44px;grid-column:1}.rw img{grid-row:1;grid-column:2;width:44px;height:44px}.rw>div,.rw p{grid-column:1/-1}.rw h3{font-size:30px}.rw.ft:before{left:-20px;width:4px}}
+</style></head><body>
+<section class="sec" id="palmares">
+  <div class="sh"><div class="k">Logros a nivel club</div><h2>Palmarés</h2></div>
+  <div class="ls" id="ls"></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+document.getElementById('ls').innerHTML=HONORS.map((h,i)=>`<article class="rw${h.featured?' ft':''}" data-rv style="--d:${i*.08}s"><span class="y">${h.y.replace(/ /g,'')}</span><div><h3>${h.t}</h3><div class="cl">${h.club}</div></div><p>${h.x}</p><img src="${h.l}" alt="Escudo de ${h.club}"></article>`).join('')
+DT.reveal()
+</script></body></html>

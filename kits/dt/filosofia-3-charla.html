@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Filosofía 3 · Charla técnica</title>
+<link rel="stylesheet" href="base.css">
+<!-- Filosofía 3 · Charla técnica: la pizarra queda fija a la izquierda mientras las ideas pasan a la derecha con el scroll;
+     la pizarra se redibuja con la idea activa. En mobile la pizarra queda fija arriba, más chica. Datos: P.philosophy. -->
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px}
+.stk{position:sticky;top:12vh;align-self:start;height:76vh;display:flex;flex-direction:column;justify-content:center}
+.pz{background:radial-gradient(120% 90% at 50% 40%,#1c181a,#0e0c0d);border:1px solid var(--line);border-radius:14px;padding:26px}
+.pz .hd{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gray);margin-bottom:16px}.pz .hd b{color:var(--acc2)}
+.dots{display:flex;gap:8px;margin-top:18px}.dots i{height:3px;flex:1;background:var(--line);border-radius:2px;transform-origin:left;transition:background .4s var(--ease)}.dots i.on{background:var(--acc)}
+.st{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s var(--ease)}
+.st.on{opacity:1}
+.st .n{font:400 92px/1 var(--disp);color:transparent;-webkit-text-stroke:1.2px var(--acc)}
+.st .tg{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--acc2);margin-top:10px}
+.st h3{font:400 clamp(36px,4vw,58px)/.95 var(--disp);text-transform:uppercase;margin-top:8px}
+.st p{font:400 17px/1.6 Barlow,sans-serif;color:#d9d3cc;margin-top:16px;max-width:44ch}
+.st .k{margin-top:18px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}.st .k b{font:400 40px/1 var(--disp);color:var(--acc2);letter-spacing:.02em;margin-right:10px;vertical-align:-6px}
+@media (max-width:900px){.wrap{display:block}.stk{top:0;height:auto;z-index:2;background:var(--bg);padding:12px 0}.pz{padding:12px}.pz .hd{margin-bottom:8px}.st{min-height:62vh}.st .n{font-size:64px}}
+@media (prefers-reduced-motion:reduce){.st{opacity:1}}
+</style></head><body>
+<section class="sec" id="filosofia">
+  <div class="sh"><div class="k">Charla técnica</div><h2>Así juegan mis equipos</h2></div>
+  <div class="wrap"><div class="stk"><div class="pz anim in" id="pz"></div><div class="dots" id="dots" aria-hidden="true"></div></div><div id="sts"></div></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+const pz=document.getElementById('pz'),sts=document.getElementById('sts'),dots=document.getElementById('dots');let cur=-1
+sts.innerHTML=PHILO.map((p,i)=>`<article class="st" data-i="${i}"><span class="n" aria-hidden="true">${p.n}</span><div class="tg">${p.tag}</div><h3>${p.t}</h3><p>${p.x}</p><div class="k"><b>${p.k}</b>${p.kl}</div></article>`).join('')
+dots.innerHTML=PHILO.map(()=>'<i></i>').join('')
+function show(i){if(i===cur)return;cur=i;const p=PHILO[i]
+ sts.querySelectorAll('.st').forEach((s,k)=>s.classList.toggle('on',k===i));dots.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k<=i))
+ pz.classList.remove('in');pz.innerHTML=`<div class="hd"><span>${p.tag}</span><b>${p.n} / 0${PHILO.length}</b></div>${DT.board(p.b)}`
+ requestAnimationFrame(()=>requestAnimationFrame(()=>pz.classList.add('in')))}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'})
+sts.querySelectorAll('.st').forEach(s=>io.observe(s));show(0)
+</script>
+</body></html>

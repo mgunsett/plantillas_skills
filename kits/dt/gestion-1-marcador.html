@@ -1,0 +1,38 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gestión 1 · Marcador</title>
+<link rel="stylesheet" href="base.css">
+<!-- Gestión 1 · Marcador: el % de victorias de la carrera en un anillo grande que se completa al aparecer, al lado el
+     récord (ganados, empatados, perdidos) en una barra partida y los números clave en un tablero. Datos: P.season y P.clubs[].rec. -->
+<style>
+.wrap{display:grid;grid-template-columns:380px minmax(0,1fr);gap:56px;align-items:center}
+.ring{position:relative;width:100%;aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}.ring .bk{stroke:#f7f4ee14}.ring .fg{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:var(--c);stroke-dashoffset:var(--c);transition:stroke-dashoffset 1.6s var(--ease)}
+.wrap.in .ring .fg{stroke-dashoffset:var(--o)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font:400 112px/1 var(--disp);color:var(--ink)}.ring b small{font-size:.45em;color:var(--acc2)}
+.ring span{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}
+.bar{display:flex;height:54px;border-radius:8px;overflow:hidden;gap:3px}
+.bar div{display:flex;align-items:center;padding:0 16px;font:400 28px/1 var(--disp);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease) var(--d)}
+.wrap.in .bar div{transform:none}
+.bar .w{background:var(--acc)}.bar .d{background:#4a4245}.bar .l{background:#2a2426;color:var(--gray)}
+.lg{display:flex;gap:22px;margin-top:12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.tb{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border-top:1px solid var(--line)}
+.tb div{padding:22px 18px 0 0}.tb div+div{padding-left:18px;border-left:1px solid var(--line)}
+.tb b{display:block;font:400 54px/1 var(--disp)}.tb .hl b{color:var(--acc2)}
+.tb span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.src{margin-top:26px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a79ea199}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;gap:30px}.ring{max-width:280px;margin:0 auto}.ring b{font-size:84px}.tb{grid-template-columns:1fr 1fr}.tb div:nth-child(3){border-left:0;padding-left:0}.tb div{padding-bottom:18px}.bar div{font-size:22px;padding:0 10px}}
+</style></head><body>
+<section class="sec" id="stats">
+  <div class="sh"><div class="k">Estadísticas de gestión</div><h2>Números de carrera</h2></div>
+  <div class="wrap" id="wrap" data-rv></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+const S=k=>SEASON_BY(k).v,pj=+S('pj'),w=+S('goles'),d=+S('asis'),l=+S('pclave'),pct=w/pj*100,C=2*Math.PI*45
+document.getElementById('wrap').innerHTML=`<div class="ring" style="--c:${C};--o:${C*(1-pct/100)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bk" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45"/></svg><div class="c"><b><span data-to="${pct.toFixed(1)}" style="font:inherit;color:inherit;letter-spacing:0">${pct.toFixed(1)}</span><small>%</small></b><span>de victorias</span></div></div>
+<div><div class="bar" role="img" aria-label="${w} victorias, ${d} empates y ${l} derrotas"><div class="w" style="flex:${w};--d:.2s">${w}</div><div class="d" style="flex:${d};--d:.35s">${d}</div><div class="l" style="flex:${l};--d:.5s">${l}</div></div>
+<div class="lg"><span><i style="background:var(--acc)"></i>Ganados</span><span><i style="background:#4a4245"></i>Empatados</span><span><i style="background:#2a2426"></i>Perdidos</span></div>
+<div class="tb"><div><b data-to="${pj}">${pj}</b><span>Partidos dirigidos</span></div><div class="hl"><b data-to="${S('val')}">${S('val')}</b><span>Puntos por partido</span></div><div><b data-to="${P.dtClubs}">${P.dtClubs}</b><span>Clubes en primera</span></div><div><b>2</b><span>Países</span></div></div>
+<div class="src">Fuente: Transfermarkt y BeSoccer · Julio 2026</div></div>`
+DT.reveal('[data-rv]',.25);DT.count(document.getElementById('wrap'))
+</script></body></html>

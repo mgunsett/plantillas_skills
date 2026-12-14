@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staff 1 · Retratos</title>
+<link rel="stylesheet" href="base.css">
+<!-- Staff 1 · Retratos: una tarjeta alta por integrante con el recorte sobre un degradé rojo, el rol arriba y el nombre
+     grande abajo. Con mouse, la tarjeta se eleva y muestra la tarea; en mobile la tarea se ve siempre. Datos: P.staff. -->
+<style>
+.gr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px}
+.cd{position:relative;aspect-ratio:3/4.4;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#1c181a 0%,#5e0e15 100%);border:1px solid var(--line);opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease) var(--d),transform .8s var(--ease) var(--d)}
+.cd.in{opacity:1;transform:none}
+.cd img{position:absolute;left:50%;bottom:0;width:118%;height:82%;object-fit:cover;object-position:50% 0;transform:translateX(-50%);transition:transform .6s var(--ease)}
+.cd:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#0b0a0bf0 88%)}
+.cd .r{position:absolute;left:16px;top:14px;z-index:1;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2)}
+.cd .b{position:absolute;left:16px;right:16px;bottom:16px;z-index:1}
+.cd h3{font:400 30px/.92 var(--disp);text-transform:uppercase}
+.cd p{font:400 13px/1.45 Barlow,sans-serif;color:#d9d3cc;margin-top:8px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s var(--ease)}
+@media (hover:hover) and (pointer:fine){.cd:hover img{transform:translateX(-50%) scale(1.05)}.cd:hover p{max-height:80px;opacity:1}}
+@media (hover:none),(pointer:coarse){.cd p{max-height:none;opacity:1}}
+@media (max-width:1100px){.gr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cd h3{font-size:24px}.cd .r{left:12px;font-size:10px}.cd .b{left:12px;right:12px;bottom:12px}.cd p{font-size:12px}.cd:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 5px);justify-self:center}}
+</style></head><body>
+<section class="sec" id="staff">
+  <div class="sh"><div class="k">Cuerpo técnico</div><h2>Staff</h2></div>
+  <div class="gr" id="gr"></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+const gr=document.getElementById('gr');gr.style.setProperty('--n',STAFF.length)
+gr.innerHTML=STAFF.map((s,i)=>`<article class="cd" data-rv style="--d:${i*.08}s"><img src="${s.img}" alt="${s.n}, ${s.r.toLowerCase()} del cuerpo técnico de ${P.full}" loading="lazy"><span class="r">${s.r}</span><div class="b"><h3>${s.n.replace(' ','<br>')}</h3><p>${s.x}</p></div></article>`).join('')
+DT.reveal()
+</script></body></html>

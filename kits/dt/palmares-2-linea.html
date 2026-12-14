@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Palmarés 2 · Línea dorada</title>
+<link rel="stylesheet" href="base.css">
+<!-- Palmarés 2 · Línea dorada: los logros sobre una línea de tiempo dorada que se dibuja al aparecer, del más reciente
+     al más antiguo. Cada parada es una medalla con el ícono y una ficha debajo. En mobile, la línea pasa a vertical. Datos: P.honors. -->
+<style>
+.tl{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px;padding-top:30px}
+.tl:before{content:"";position:absolute;left:0;right:0;top:66px;height:2px;background:linear-gradient(90deg,var(--acc2),#d9b62733);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
+.tl.in:before{transform:none}
+.st{position:relative;opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease) var(--d),transform .7s var(--ease) var(--d)}
+.tl.in .st{opacity:1;transform:none}
+.md{width:72px;height:72px;border-radius:50%;background:var(--bg);border:2px solid var(--acc2);display:grid;place-items:center;font-size:30px;color:var(--acc2);position:relative;z-index:1}
+.st.ft .md{background:var(--acc2);color:var(--bg);box-shadow:0 0 0 8px #d9b62722}
+.y{font:400 44px/1 var(--disp);margin-top:22px;color:var(--ink)}
+.st h3{font:600 17px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+.cl{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2)}.cl img{width:20px;height:20px;object-fit:contain}
+.st p{font:400 14px/1.55 Barlow,sans-serif;color:var(--gray);margin-top:10px}
+@media (max-width:820px){.tl{grid-template-columns:1fr;gap:30px;padding:0 0 0 0}.tl:before{left:35px;right:auto;top:0;bottom:0;width:2px;height:auto;transform:scaleY(0);transform-origin:top;background:linear-gradient(180deg,var(--acc2),#d9b62733)}
+.st{display:grid;grid-template-columns:72px 1fr;column-gap:18px}.st .md{grid-row:1/6}.st>*:not(.md){grid-column:2}.y{margin-top:6px;font-size:36px}}
+</style></head><body>
+<section class="sec" id="palmares">
+  <div class="sh"><div class="k">Logros</div><h2>Palmarés</h2></div>
+  <div class="tl" id="tl" data-rv></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+const tl=document.getElementById('tl');tl.style.setProperty('--n',HONORS.length)
+tl.innerHTML=HONORS.map((h,i)=>`<article class="st${h.featured?' ft':''}" style="--d:${.2+i*.15}s"><div class="md">${DT.icon(h.ic)}</div><div class="y">${h.y}</div><h3>${h.t}</h3><div class="cl"><img src="${h.l}" alt="">${h.club}</div><p>${h.x}</p></article>`).join('')
+DT.reveal('[data-rv]',.2)
+</script></body></html>

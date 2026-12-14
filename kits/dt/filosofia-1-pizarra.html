@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Filosofía 1 · Pizarra con pestañas</title>
+<link rel="stylesheet" href="base.css">
+<!-- Filosofía 1 · Pizarra con pestañas: las 4 ideas de juego en una lista a la izquierda (pestañas) y una pizarra grande
+     a la derecha que se redibuja con cada idea, con el dato que la respalda. Datos: P.philosophy. -->
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.tl{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tb{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;text-align:left;padding:20px 4px;border-bottom:1px solid var(--line);color:var(--gray);transition:color .3s var(--ease)}
+.tb .n{font:400 26px/1 var(--disp);color:inherit}
+.tb b{font:600 15px/1.2 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.tb i{font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateX(-8px);transition:opacity .3s var(--ease),transform .3s var(--ease);color:var(--acc2)}
+.tb[aria-selected=true]{color:var(--ink)}.tb[aria-selected=true] .n{color:var(--acc)}.tb[aria-selected=true] i{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){.tb:hover{color:var(--ink)}}
+.txt{margin-top:28px;min-height:120px}
+.txt p{font:400 17px/1.6 Barlow,sans-serif;color:#d9d3cc;max-width:46ch}
+.kpi{display:flex;align-items:baseline;gap:12px;margin-top:20px}.kpi b{font:400 56px/1 var(--disp);color:var(--acc2)}.kpi span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.pz{position:relative;background:radial-gradient(120% 90% at 50% 40%,#1c181a,#0e0c0d);border:1px solid var(--line);border-radius:14px;padding:30px}
+.pz .hd{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gray);margin-bottom:18px}.pz .hd b{color:var(--acc2)}
+.fade{animation:rv .6s var(--ease) both}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;gap:28px}.pz{order:-1;padding:16px}.tb{padding:16px 2px}.kpi b{font-size:44px}}
+</style></head><body>
+<section class="sec" id="filosofia">
+  <div class="sh"><div class="k">Idea de juego</div><h2>Filosofía</h2></div>
+  <div class="wrap">
+    <div><div class="tl" role="tablist" aria-label="Ideas de juego" id="tl"></div>
+      <div class="txt" id="txt" role="tabpanel"></div></div>
+    <div class="pz anim" id="pz"></div>
+  </div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+const tl=document.getElementById('tl'),pz=document.getElementById('pz'),txt=document.getElementById('txt'),mob=matchMedia('(max-width:900px)')
+tl.innerHTML=PHILO.map((p,i)=>`<button class="tb" role="tab" id="t${i}" aria-controls="txt" aria-selected="${!i}" tabindex="${i?-1:0}"><span class="n">${p.n}</span><b>${p.t}</b><i>${p.tag}</i></button>`).join('')
+function show(i){const p=PHILO[i]
+ tl.querySelectorAll('.tb').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1})
+ txt.setAttribute('aria-labelledby','t'+i)
+ txt.innerHTML=`<div class="fade"><p>${p.x}</p><div class="kpi"><b>${p.k}</b><span>${p.kl}</span></div></div>`
+ pz.classList.remove('in');pz.innerHTML=`<div class="hd"><span>Pizarra · ${p.tag}</span><b>${p.n} / 0${PHILO.length}</b></div>${DT.board(p.b,{vertical:false})}`
+ requestAnimationFrame(()=>requestAnimationFrame(()=>pz.classList.add('in')))}
+tl.addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)show([...tl.children].indexOf(b))})
+tl.addEventListener('keydown',e=>{const k=[...tl.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=k
+ if(e.key==='ArrowDown'||e.key==='ArrowRight')n=(k+1)%PHILO.length;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=(k-1+PHILO.length)%PHILO.length;else return
+ e.preventDefault();show(n);tl.children[n].focus()})
+show(0)
+</script>
+</body></html>

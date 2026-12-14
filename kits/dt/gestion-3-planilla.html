@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gestión 3 · Planilla</title>
+<link rel="stylesheet" href="base.css">
+<!-- Gestión 3 · Planilla: cuatro números grandes que cuentan hacia arriba y debajo la planilla del récord por club
+     (PJ, G, E, P, puntos por partido y % de victorias) con una mini barra de G/E/P por fila y el total al pie. Datos: P.season y P.clubs[].rec. -->
+<style>
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kp div{padding:22px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease) var(--d),transform .7s var(--ease) var(--d)}
+.in .kp div{opacity:1;transform:none}
+.kp b{display:block;font:400 72px/1 var(--disp)}.kp .hl{background:var(--acc);border-color:var(--acc)}.kp .gd b{color:var(--acc2)}
+.kp span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray)}.kp .hl span{color:#ffffffcc}
+table{width:100%;border-collapse:collapse;margin-top:36px;font-variant-numeric:tabular-nums}
+th{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);text-align:right;padding:0 12px 12px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{padding:16px 12px;text-align:right;border-bottom:1px solid var(--line);font:600 18px/1 var(--cond)}
+td .cl{display:flex;align-items:center;gap:12px}td .cl img{width:32px;height:32px;object-fit:contain}td .cl b{font-size:17px;letter-spacing:.06em;text-transform:uppercase}td .cl small{display:block;font-size:11px;letter-spacing:.14em;color:var(--gray);margin-top:3px;font-weight:500}
+td.p{color:var(--acc2);font:400 26px/1 var(--disp)}
+.mb{display:flex;width:120px;height:8px;gap:2px;margin-left:auto}.mb i{display:block;height:100%}.mb .w{background:var(--acc)}.mb .d{background:#6a6064}.mb .l{background:#3a3336}
+tfoot td{border-bottom:0;color:var(--ink);font-weight:700}tfoot td:first-child{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc2)}
+tbody tr{opacity:0;transition:opacity .6s var(--ease) var(--d)}.in tbody tr{opacity:1}
+@media (max-width:900px){.kp{grid-template-columns:1fr 1fr}.kp b{font-size:54px}.kp div{padding:16px}
+ .tw{overflow-x:auto;margin:0 -20px;padding:0 20px}table{min-width:620px}}
+</style></head><body>
+<section class="sec" id="stats">
+  <div class="sh"><div class="k">Estadísticas de gestión</div><h2>Récord de carrera</h2></div>
+  <div id="wrap" data-rv></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+const R=CLUBS.filter(c=>c.rec),S=k=>SEASON_BY(k).v
+const row=(c,i)=>`<tr style="--d:${.3+i*.08}s"><td><div class="cl"><img src="${c.l}" alt=""><div><b>${c.n}</b><small>${c.c} · ${c.y}</small></div></div></td><td>${c.rec.pj}</td><td>${c.rec.pg}</td><td>${c.rec.pe}</td><td>${c.rec.pp}</td><td class="p">${c.rec.ppm.toFixed(2)}</td><td>${Math.round(c.rec.pg/c.rec.pj*100)}%</td><td><div class="mb" aria-hidden="true"><i class="w" style="flex:${c.rec.pg}"></i><i class="d" style="flex:${c.rec.pe}"></i><i class="l" style="flex:${c.rec.pp}"></i></div></td></tr>`
+document.getElementById('wrap').innerHTML=`<div class="kp"><div style="--d:0s"><b data-to="${S('pj')}">${S('pj')}</b><span>Partidos dirigidos</span></div><div class="hl" style="--d:.08s"><b data-to="${S('goles')}">${S('goles')}</b><span>Victorias</span></div><div class="gd" style="--d:.16s"><b data-to="${S('val')}">${S('val')}</b><span>Puntos por partido</span></div><div style="--d:.24s"><b data-to="${S('min')}">${S('min')}</b><span>De victorias</span></div></div>
+<div class="tw"><table><thead><tr><th>Club</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>Pts/PJ</th><th>% G</th><th><span class="sr" style="position:absolute;clip:rect(0 0 0 0)">Reparto</span></th></tr></thead><tbody>${R.map(row).join('')}</tbody>
+<tfoot><tr><td>Total en primera</td><td>${S('pj')}</td><td>${S('goles')}</td><td>${S('asis')}</td><td>${S('pclave')}</td><td class="p">${S('val')}</td><td>${S('min')}</td><td></td></tr></tfoot></table></div>`
+DT.reveal('[data-rv]',.15);DT.count(document.querySelector('.kp'))
+</script></body></html>

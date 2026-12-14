@@ -1,0 +1,148 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparador · Miguel Rondelli</title>
+<!-- Comparador del kit DT: elegís sección y opción, y se ve en desktop 1440 y mobile 390 (en Navbar, también con el menú abierto).
+     Se abre directo (doble clic) o publicando la salida de empaquetar.mjs junto con este archivo. -->
+<style>
+@font-face{font-family:'Bebas Neue';src:url(fonts/BebasNeue.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;src:url(fonts/BarlowCondensed-600.woff2) format('woff2')}
+:root{--bg:#F5F0E8;--panel:#FFFFFF;--line:#DDD3C2;--fg:#14110D;--muted:#6B6256;--acc:#8E1620;--acc2:#C41E2A;color-scheme:light;--display:'Bebas Neue',Impact,sans-serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0A0B;--panel:#151315;--line:#2a2426;--fg:#F5F0E8;--muted:#8A8F9E;--acc:#D9B627;--acc2:#C41E2A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0A0B;--panel:#151315;--line:#2a2426;--fg:#F5F0E8;--muted:#8A8F9E;--acc:#D9B627;--acc2:#C41E2A;color-scheme:dark}
+*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:1560px;margin:0 auto;padding:28px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.k{font:600 12px/1.2 var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+h1{font:400 clamp(34px,4.4vw,56px)/1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin-top:8px;color:var(--acc)}h1 span{color:var(--acc2)}
+.tabs,.secs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.secs button{font:600 13px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:999px;cursor:pointer}
+.tabs button b{color:var(--acc2);margin-right:8px}
+.tabs button[aria-selected="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc)}.tabs button[aria-selected="true"] b{color:var(--bg)}
+.secs button[aria-selected="true"]{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+#tabs{margin-bottom:20px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.stage.three{grid-template-columns:minmax(0,1fr) 240px 240px}
+.dev{min-width:0}.dev .lbl{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.frame{position:relative;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#000}
+.frame.d{aspect-ratio:1440/900}.frame.m{aspect-ratio:390/844;border-radius:26px;border-width:6px;border-color:#2a2426}
+.frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+#mo{display:none}.three #mo{display:block}
+.info{margin-top:22px;border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+.info h2{font:400 34px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;color:var(--acc);margin-top:8px}
+.info p{color:var(--muted);line-height:1.6;margin-top:10px;max-width:72ch}
+.info ul{margin-top:10px;padding-left:18px;color:var(--muted);line-height:1.6}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:14px;line-height:1.55;color:var(--muted)}
+.note b{color:var(--fg)}
+a.open{color:var(--acc2);font:600 12px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+@media (max-width:1000px){.stage,.stage.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dev.d{grid-column:1/-1}.stage:not(.three) .dev.m{grid-column:1/-1;max-width:300px;margin:0 auto;width:100%}.info{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap">
+  <header class="top"><div><div class="k">{{full}} · rediseño · kit DT</div><h1><span id="h1s">Navbar</span> · <span id="cnt" style="color:inherit"></span> opciones</h1></div><div class="secs" role="tablist" id="secs" aria-label="Sección"></div></header>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Opción"></div>
+  <div class="stage" id="stage">
+    <div class="dev d"><div class="lbl"><span class="k">Desktop 1440</span><a class="open" id="openD" target="_blank">Abrir completo ↗</a></div><div class="frame d"><iframe id="fd" title="Vista desktop" width="1440" height="900"></iframe></div></div>
+    <div class="dev m"><div class="lbl"><span class="k">Mobile 390</span></div><div class="frame m"><iframe id="fm" title="Vista mobile" width="390" height="844"></iframe></div></div>
+    <div class="dev m" id="mo"><div class="lbl"><span class="k" id="moL">Menú abierto</span></div><div class="frame m"><iframe id="fo" title="Vista mobile con el menú abierto" width="390" height="844"></iframe></div></div>
+  </div>
+  <section class="info" aria-live="polite"><div><div class="k" id="iNum"></div><h2 id="iTitle"></h2><p id="iDesc"></p><ul id="iList"></ul></div>
+    <div class="note" id="note"></div></section>
+</div>
+<script>
+const NOTE={_:'<b>Datos reales de Miguel.</b> Fotos, escudos, staff, prensa y contactos salen de tu landing actual. Los números de carrera son los de Transfermarkt y BeSoccer (julio 2026).',
+navbar:'<b>Probalo con scroll.</b> Abrí cada opción completa: abajo del hero hay secciones de relleno para ver cómo marca la sección activa. Los links son los 8 de la landing de un DT.',
+hero:'<b>Partidos de ejemplo.</b> El último resultado y el próximo partido son los que tenés cargados por defecto: en la landing salen del panel <b>/admin</b>, como hoy. Los números son de toda la carrera en primera.',
+matchbox:'<b>Con tu landing de fondo.</b> Atrás está tu navbar y tu hero actuales, sin la pestaña "Partidos" de hoy. Los partidos son los de ejemplo (Melgar 2-1 Alianza Lima y Universitario vs Melgar); en la landing salen del panel <b>/admin</b>.',
+filosofia:'<b>Diseños nuevos para DT.</b> Las 4 ideas de juego y sus textos son los de tu sección Tácticas actual. Las pizarras son esquemas dibujados en SVG (no capturas), así que se pueden cambiar posiciones y flechas fácil.',
+clubes:'<b>Trayectoria real como DT.</b> Vélez (inferiores), U. Católica (formativas y primera), Emelec, Cusco FC y FBC Melgar, con los escudos de tu landing. Donde el diseño de jugador decía "títulos" ahora dice "logros".',
+palmares:'<b>Diseños nuevos para DT.</b> Los 4 logros son los de tu sección Logros actual: subcampeonato 2025, Libertadores 2026, Sudamericana 2025 y la etapa de formador en Vélez.',
+gestion:'<b>Ojo con los totales.</b> En tu landing el total dice 75 G · 34 E · 46 P y 55.7% de victorias, pero sumando el récord de cada club da <b>74 G · 37 E · 44 P</b>, 47.7% de victorias y 1.67 puntos por partido. Acá usé la suma por club; confirmame cuál es el correcto.',
+staff:'<b>Diseños nuevos para DT.</b> Los 5 integrantes, sus fotos y tareas son los de tu sección Staff actual. La opción 2 usa la foto grupal recortada del hero.',
+galeria:'<b>Las 7 fotos de tu galería</b>, separadas en FBC Melgar y Cusco FC.',
+prensa:'<b>Las 3 notas reales</b> (ESPN, Infobae y Fútbol Peruano) con los logos de tu landing.',
+contacto:'<b>Moon Sports Group y LED Sports</b>, más Instagram y Transfermarkt. El link de Instagram todavía apunta a instagram.com: pasame el usuario real.',
+footer:'<b>El crédito de Sportfolio</b> queda igual en todas las opciones.'}
+const SECS={
+ navbar:['Navbar',[
+  ['navbar-1-capsula','Cápsula','Cápsula flotante centrada: DT en un círculo rojo con RONDELLI, los links con una píldora que se desliza a la sección activa y Contacto en dorado.',['Se esconde al bajar y vuelve al subir.','Mobile: hoja que sube desde abajo con los links grandes numerados.']],
+  ['navbar-2-escudo','Escudo al centro','Barra a todo el ancho con el escudo de Melgar y el nombre al centro, y los links repartidos a los lados. Transparente sobre el hero, oscura al bajar.',['Mobile: cajón lateral rojo con los links grandes.']],
+  ['navbar-4-zocalo','Zócalo de partido','Una franja roja arriba con el último resultado, el próximo partido y el récord de carrera corriendo; debajo la barra con DT, nombre y club.',['Al bajar, la franja se esconde.','Los partidos salen del panel /admin.']],
+  ['navbar-5-indice','Índice a pantalla completa','Barra mínima (MR_DT, Contacto y MENÚ). El menú abre a pantalla completa con una cortina roja, los links gigantes numerados y la foto de Miguel con la pizarra.',['Ya tiene componente React en el catálogo (NavbarIndex.jsx).']],
+  ['navbar-7-pestanas','Barra con pestañas','Barra sólida y compacta: DT dorado con el nombre, los links al centro con una línea dorada bajo la sección activa y Contacto.',['Mobile sin hamburguesa: las secciones en una fila de pestañas que se corre sola.','La más liviana y clara.']],
+  ['navbar-8-pizarra','Pizarra táctica','Sin barra: dos fichas en las esquinas. PIZARRA abre una cancha dibujada donde cada sección es un jugador en su posición; la sección activa es la ficha dorada.',['Encaja perfecto con un DT: el menú es su herramienta de trabajo.','Mobile: la cancha se pone vertical, con fichas grandes para el pulgar.']]]],
+ hero:['Hero',[
+  ['hero-1-split','Split editorial','Texto a la izquierda (cargo y club, MIGUEL y RONDELLI gigante en rojo, la bio, 4 datos y dos botones) y a la derecha un panel rojo en diagonal con DT en contorno, el escudo y el recorte con la pizarra.',['El más comercial: bio y botones a la vista para clubes.']],
+  ['hero-2-marquesina','Marquesina','Bandas inclinadas con RONDELLI y DIRECTOR TÉCNICO corriendo detrás del recorte de brazos cruzados. Nombre abajo, DT dorado a la derecha y un zócalo rojo con partidos y récord en loop.',['Mucho movimiento sin tapar a Miguel.']],
+  ['hero-3-transmision','Transmisión TV','La foto del entrenamiento de Melgar a todo el ancho con gráficos de transmisión: marcador de último y próximo partido, zócalo con DT y el nombre, y el récord de carrera abajo a la derecha.',['Mobile: el récord pasa a una fila de 4 números.']],
+  ['hero-5-portada','Portada de revista','Como una tapa: la frase "Equipos que juegan para ganar", el nombre enorme y tres números grandes, con la foto de la pizarra a la derecha, un lomo dorado y un código de barras.',['El más editorial, pensado para marca personal.']],
+  ['hero-6-split-ficha','Split con ficha','Columna ordenada: píldora con DT y el cargo, MIGUEL en gris y RONDELLI gigante, club y país, 4 números y una tarjeta con último y próximo partido sobre la foto.',['Partidos y récord a la vista sin bajar.']],
+  ['hero-8-cartel','Nombre detrás','RONDELLI ocupa todo el ancho detrás del recorte de brazos cruzados, con MIGUEL en dorado arriba. Abajo, escudo, DT, cargo y un botón.',['Una sola idea fuerte: carga rápido y se lee al instante.','Es la evolución más cercana a tu hero de hoy.']],
+  ['hero-9-mosaico','Mosaico','El hero como un tablero: la foto del entrenamiento, el nombre en un bloque rojo, las victorias con el récord, DT en contorno, el próximo partido y el club.',['Todo lo importante a la vista, ideal para un dirigente que busca DT.']]]],
+ matchbox:['MatchBox',[
+  ['matchbox-1-zocalo','Zócalo de TV','Una barra pegada abajo del hero con el último resultado (Melgar 2-1 Alianza) en un bloque rojo y el próximo partido con fecha, hora y estadio.',['Libera el costado derecho: el hero queda limpio.','Ya existe en React en el catálogo (MatchTicker).']],
+  ['matchbox-3-tickets','Dos entradas','Dos entradas de cancha: la usada (último resultado, oscura) y la nueva (próximo partido, en crema, con el día grande).',['La más gráfica. Basada en MatchTickets del catálogo.']],
+  ['matchbox-5-doble','Tarjeta doble','Una tarjeta de vidrio apaisada partida al medio: ÚLTIMO a la izquierda y PRÓXIMO en dorado a la derecha.',['Desktop: abajo a la derecha. Mobile: a todo el ancho.']],
+  ['matchbox-6-filas','Tarjeta en filas','Vertical, en el lugar de tu pestaña "Partidos" de hoy: una fila por partido, con el rótulo, la fecha y los escudos con el marcador o el VS.',['Reemplaza a la de hoy sin mover nada del hero.']]]],
+ filosofia:['Filosofía',[
+  ['filosofia-1-pizarra','Pizarra con pestañas','Las 4 ideas en una lista numerada a la izquierda y una pizarra grande a la derecha que se redibuja con cada idea: los jugadores aparecen y las flechas o pases se trazan. Debajo, el texto y el dato (70% de posesión, menos de 1 gol en contra…).',['Pestañas accesibles con flechas del teclado.','Mobile: la pizarra arriba y la lista debajo.']],
+  ['filosofia-2-cuaderno','Cuaderno táctico','Las 4 ideas como fichas de un cuaderno en una grilla de 2 x 2, cada una con su pizarra chica, número en contorno, título, texto y dato.',['Todo a la vista sin tocar nada.','Mobile: una ficha por fila con la pizarra arriba.']],
+  ['filosofia-3-charla','Charla técnica','La pizarra queda fija a la izquierda mientras las ideas pasan a la derecha con el scroll. Cada vez que cambia la idea, la pizarra se redibuja y avanza el riel de abajo.',['Probalo con scroll en Abrir completo.','Mobile: la pizarra queda fija arriba, más chica.']],
+  ['filosofia-4-manifiesto','Manifiesto','Cada idea es un renglón tipográfico gigante. Al abrirlo se despliegan el texto, el dato y la pizarra; arranca con la primera abierta.',['La más sobria y editorial.','Acordeón con aria-expanded y teclado.']]]],
+ clubes:['Trayectoria',[
+  ['clubes-1-linea','Línea de tiempo','Las 6 etapas, de Vélez a Melgar, sobre una línea: escudo, años, país y rol (inferiores, formativas, DT). Melgar destacado como actual.'],
+  ['clubes-2-grilla','Grilla de escudos','Una baldosa por etapa con el escudo grande de fondo. Melgar en rojo y una baldosa final con etapas, países y logros.'],
+  ['clubes-3-planilla','Planilla','Una tabla tipo ficha: años, club, país, rol y logros. El club actual marcado con una barra roja.'],
+  ['clubes-5-pasaporte','Pasaporte','La carrera como un pasaporte abierto: la hoja de datos (foto, nacionalidad, nacimiento, cargo, sistema) y un sello por club.',['Los sellos se estampan uno por uno al entrar en pantalla.']],
+  ['clubes-7-color','Color de club','Cada club inunda la pantalla con el color de su camiseta: el nombre enorme, el escudo al centro y fichas flotando. Arranca en Melgar, en rojo.',['Flechas, puntos, teclado y deslizar.']],
+  ['clubes-8-recorrido','Recorrido','Tu línea de trayectoria llevada a un encuadre grande, del club actual al primero, con una tarjeta alta por etapa y los totales arriba.',['Se recorre con flechas, arrastrando o deslizando.']]]],
+ palmares:['Palmarés',[
+  ['palmares-1-vitrina','Vitrina','El subcampeonato 2025 en una tarjeta grande con degradé rojo, el escudo de Cusco de fondo y el año en contorno; los otros 3 logros en tarjetas chicas al costado.',['Entran escalonadas.','Mobile: la destacada arriba y el resto en lista.']],
+  ['palmares-2-linea','Línea dorada','Los 4 logros sobre una línea dorada que se dibuja al aparecer, cada uno con una medalla e ícono. El subcampeonato con la medalla rellena.',['Mobile: la línea pasa a vertical.']],
+  ['palmares-3-acta','Acta','Cada logro es un renglón ancho: el año en contorno gigante, el título, el club con su escudo y el detalle. El destacado lleva una barra roja y el año en dorado.',['El más limpio y fácil de leer.']],
+  ['palmares-4-portada','Gran logro','La foto de Cusco de fondo con un 2º gigante en dorado y "Subcampeón Liga 1 2025"; los demás logros en fichas de vidrio a la derecha.',['El más emotivo: pone la mejor campaña en primer plano.']]]],
+ gestion:['Gestión',[
+  ['gestion-1-marcador','Marcador','El % de victorias en un anillo rojo que se completa al aparecer, el récord en una barra partida (ganados, empatados, perdidos) y un tablero con partidos, puntos por partido, clubes y países.',['Los números cuentan hacia arriba.','Cita la fuente al pie.']],
+  ['gestion-2-ppm','Puntos por club','Un gráfico de barras con los puntos por partido de cada club (escala de 0 a 3) y una línea punteada con el promedio de la carrera. Cusco, el mejor, en dorado, y su 1.79 grande a la izquierda.',['Reemplaza a tu gráfico actual con una lectura más directa.']],
+  ['gestion-3-planilla','Planilla','Cuatro números grandes arriba y la planilla del récord por club (PJ, G, E, P, puntos por partido, % de victorias) con una mini barra por fila y el total al pie.',['La más completa para un dirigente.','Mobile: la planilla se desliza de costado.']],
+  ['gestion-4-pantalla','Pantalla de estadio','La foto del entrenamiento de fondo con un titular enorme ("155 partidos. 74 victorias. 1.67 puntos por partido.") que sube renglón por renglón, y abajo una columna por club con barras G/E/P.',['La más cinematográfica.']]]],
+ staff:['Staff',[
+  ['staff-1-retratos','Retratos','Una tarjeta alta por integrante, con el recorte sobre un degradé rojo, el rol arriba y el nombre grande abajo. Con mouse, la tarjeta muestra la tarea; en mobile se ve siempre.',['Mobile: de a dos, y el quinto centrado.']],
+  ['staff-2-grupal','Foto de equipo','El recorte del cuerpo técnico completo grande, con STAFF en contorno detrás, y a la derecha la lista numerada con rol, nombre y tarea.',['Usa la foto grupal que hoy tenés sin usar en el hero.']],
+  ['staff-3-riel','Fichas en riel','Cada integrante es una ficha con foto redonda, rol, nombre y tarea, en un riel que se recorre con flechas o deslizando, con una barra de avance.',['Ocupa poco alto.']],
+  ['staff-4-organigrama','Organigrama','Miguel arriba en una ficha roja con su recorte, y el cuerpo técnico abajo conectado con líneas doradas que se dibujan al aparecer.',['Deja claro quién conduce y quién acompaña.','Mobile: una columna con la línea a la izquierda.']]]],
+ galeria:['Galería',[
+  ['galeria-1-mosaico','Mosaico con pestañas','Grilla con una foto grande cada cinco y pestañas por club (FBC Melgar y Cusco FC). Cada foto se abre a pantalla completa.'],
+  ['galeria-2-carriles','Carriles','Dos filas de fotos que corren solas en sentidos opuestos. Se frenan al pasar el mouse y se abren grandes.',['La más liviana con pocas fotos.']],
+  ['galeria-3-album','Álbum editorial','Una foto destacada numerada y cuatro al costado, con pestañas por club.'],
+  ['galeria-4-hoja','Hoja de contactos','Un visor grande con la foto completa, sin recortes, y una tira de película numerada en blanco y negro al costado.']]],
+ prensa:['Prensa',[
+  ['prensa-1-titulares','Titulares','Lista limpia de las 3 notas: logo del medio, fecha, el titular grande y una flecha.'],
+  ['prensa-2-recortes','Recortes','Las notas como recortes de diario pegados con cinta.'],
+  ['prensa-3-destacada','Nota destacada','La nota de ESPN grande sobre la foto de Cusco, y las otras dos al costado.'],
+  ['prensa-4-publicaron','Lo publicaron','Una fila con los logos de los medios y las notas como citas en tarjetas.'],
+  ['prensa-5-zocalo','Zócalo','Una foto grande con la nota elegida en un zócalo y un dato (1.79 puntos por partido en Cusco); abajo, los medios para cambiar de nota.']]],
+ contacto:['Contacto',[
+  ['contacto-1-directorio','Directorio','Moon Sports Group, LED Sports e Instagram en renglones, cada uno con para qué escribir.'],
+  ['contacto-2-cierre','Cierre con foto','Una foto del entrenamiento de Melgar y "¿Jugamos juntos?" con las dos agencias en tarjetas.'],
+  ['contacto-3-motivo','¿Para qué escribís?','Elegís si sos un club, una marca o prensa y te muestra a quién escribirle.'],
+  ['contacto-4-tarjetas','Tarjetas grandes','Cuatro tarjetas grandes: Instagram, Transfermarkt, Moon Sports y LED Sports, la principal en dorado.']]],
+ footer:['Footer',[
+  ['footer-1-pulido','Pulido','Una línea: MR_, redes, copyright y el crédito.'],
+  ['footer-2-navegacion','Con navegación','Columnas con secciones, contactos y redes.'],
+  ['footer-3-firma','Firma','RONDELLI gigante en dorado como firma de cierre, con el escudo de Melgar y los links arriba.'],
+  ['footer-4-escudos','Escudos','La fila de escudos de toda la carrera sobre el pie.']]],
+}
+const ORDER=Object.keys(SECS),tabs=document.getElementById('tabs'),secs=document.getElementById('secs'),stage=document.getElementById('stage')
+let sec='navbar',cur={};try{const v=JSON.parse(localStorage.getItem('kitDT')||'{}');if(SECS[v.sec])sec=v.sec;cur=v.cur||{}}catch(e){}
+ORDER.forEach(k=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=SECS[k][0];b.onclick=()=>pickSec(k);secs.appendChild(b)})
+function pickSec(k){sec=k;[...secs.children].forEach((b,j)=>b.setAttribute('aria-selected',ORDER[j]===k));h1s.textContent=SECS[k][0];cnt.textContent=SECS[k][1].length
+ stage.classList.toggle('three',k==='navbar');moL.textContent='Menú abierto';note.innerHTML=NOTE[k]||NOTE._
+ tabs.innerHTML='';SECS[k][1].forEach((o,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML='<b>'+(i+1)+'</b>'+o[1];b.onclick=()=>sel(i);tabs.appendChild(b)});sel(Math.min(cur[k]||0,SECS[k][1].length-1))}
+function sel(i){cur[sec]=i;try{localStorage.setItem('kitDT',JSON.stringify({sec,cur}))}catch(e){}const [f,t,d,l]=SECS[sec][1][i]
+ ;[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));fd.src=fm.src=openD.href=f+'.html';fo.src=sec==='navbar'?f+'.html#open':'about:blank'
+ iNum.textContent=SECS[sec][0]+' · opción '+(i+1);iTitle.textContent=t;iDesc.textContent=d;iList.innerHTML=(l||[]).map(x=>'<li>'+x+'</li>').join('');fit()}
+function fit(){[[fd,1440],[fm,390],[fo,390]].forEach(([f,w])=>{const c=f.parentElement.clientWidth;if(c)f.style.transform='scale('+(c/w)+')'})}
+new ResizeObserver(fit).observe(stage);pickSec(sec)
+</script>
+<script src="player.js"></script><script src="bind.js"></script>
+</body></html>
