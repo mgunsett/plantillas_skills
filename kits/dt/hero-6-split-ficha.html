@@ -29,6 +29,10 @@ h1 .n2{display:block;font-size:clamp(84px,11.5vw,206px);color:var(--acc);margin-
 .panel:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--acc2)}
 .player{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:90%;z-index:3;filter:drop-shadow(-24px 20px 40px #00000055);animation:pl 1.4s var(--ease) .3s both}
 @keyframes pl{from{opacity:0;transform:translate(-40%,0)}}
+.dt3{display:flex;margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);align-self:flex-start}
+.dt3 div{padding:14px 34px 12px 0}.dt3 div+div{padding-left:22px;border-left:1px solid var(--line)}
+.dt3 b{display:block;font:400 34px/1 var(--disp);letter-spacing:.02em;color:var(--acc)}.dt3 .hl b{color:var(--acc2)}
+.dt3 small{display:block;margin-top:6px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gray)}
 .mt{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:38px;max-width:620px}
 .mc{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px;position:relative;overflow:hidden}
 .mc.nx{border-color:#d9b62766}.mc.nx:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc2)}
@@ -57,6 +61,7 @@ h1 .n2{display:block;font-size:clamp(84px,11.5vw,206px);color:var(--acc);margin-
     /* La parte que queda detrás del texto se funde para que el nombre y los números se lean */
     -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 48%,#0000002e 66%,#0000001f 100%);mask-image:linear-gradient(180deg,#000 0%,#000 48%,#0000002e 66%,#0000001f 100%)}
   .hero{--mh:0px}
+  .dt3{margin-top:16px;align-self:stretch}.dt3 div{flex:1;padding:10px 0 9px}.dt3 div+div{padding-left:14px}.dt3 b{font-size:28px}.dt3 small{font-size:10px;letter-spacing:.16em}
   .player{bottom:50%;max-height:46%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
   .txt{grid-row:2;justify-content:flex-start;padding:8px 20px 40px}
   .pos{font-size:11px;gap:8px;letter-spacing:.14em}.pos .cl img{width:20px;height:20px}
@@ -71,6 +76,7 @@ h1 .n2{display:block;font-size:clamp(84px,11.5vw,206px);color:var(--acc);margin-
     <span class="pos rv" style="animation-delay:.2s"><b>{{number}}</b>{{position}}</span>
     <h1><span class="n1 rv" style="animation-delay:.3s">{{first}}</span><span class="n2 rv" style="animation-delay:.4s">{{last}}</span></h1>
     <div class="idr rv" style="animation-delay:.5s"><span><img src="{{crest}}" alt="">{{club}}</span><i></i><span><img src="{{flag}}" alt="">{{nationality}}</span></div>
+    <div class="dt3 rv" style="animation-delay:.55s"><div><b>{{age}}</b><small>Edad</small></div><div><b>{{s.pj}}</b><small>Partidos</small></div><div class="hl"><b>{{s.goles}}</b><small>Victorias</small></div></div>
     <div class="mt rv" id="mt" style="animation-delay:.6s" role="group" aria-label="Partidos"></div>
   </div>
   <div class="vis">
