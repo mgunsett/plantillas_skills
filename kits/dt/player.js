@@ -38,7 +38,7 @@ window.P = {
   photos: {
     heroFront: 'img/recorte-frente.webp',     // recorte de frente, brazos cruzados
     heroBall: 'img/recorte-cuerpo.webp',      // recorte de cuerpo entero dando indicaciones
-    heroCelebrate: 'img/recorte-cuerpo.webp',
+    heroCelebrate: 'img/recorte-frente.webp',  // Hero 5 (Split con partidos)
     heroBack: 'img/recorte-frente.webp',
     heroWide: 'img/hero-ancho.webp',          // entrenamiento de Melgar, horizontal
     staff: 'img/recorte-staff.webp',          // recorte del cuerpo técnico completo
@@ -50,7 +50,7 @@ window.P = {
     heroFront: 'Miguel Rondelli de brazos cruzados con la ropa de FBC Melgar',
     heroWide: 'Miguel Rondelli da indicaciones en un entrenamiento de FBC Melgar',
     heroBall: 'Miguel Rondelli da indicaciones con una pelota en la mano',
-    heroCelebrate: 'Miguel Rondelli da indicaciones con una pelota en la mano',
+    heroCelebrate: 'Miguel Rondelli de brazos cruzados con la ropa de entrenamiento',
     heroBack: 'Miguel Rondelli de brazos cruzados',
     staff: 'Miguel Rondelli junto a su cuerpo técnico',
     portrait: 'Miguel Rondelli con una pizarra y una pelota en un entrenamiento',
