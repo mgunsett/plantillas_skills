@@ -7,7 +7,7 @@ El kit oscuro adaptado a la landing de un **entrenador**, armado para el redise�
 - **Secciones nuevas** (diseños propios del kit, con `dt.js`):
   - **Filosofía:** 1 Pizarra con pestañas · 2 Cuaderno táctico · 3 Charla técnica (scroll) · 4 Manifiesto (acordeón).
   - **Palmarés:** 1 Vitrina · 2 Línea dorada · 3 Acta · 4 Gran logro.
-  - **Gestión:** 1 Marcador (anillo de % de victorias) · 2 Puntos por club · 3 Planilla · 4 Pantalla de estadio.
+  - **Gestión:** 1 Marcador (anillo de % de victorias) · 2 Puntos por club · 3 Planilla · 4 Pantalla de estadio · 5 Tablero (la sección original de la web, ordenada en tarjetas).
   - **Staff:** 1 Retratos · 2 Foto de equipo · 3 Fichas en riel · 4 Organigrama.
 - **`dt.js`:** reveal al entrar en pantalla, conteo de números, íconos del palmarés y `DT.board(tipo)`, una pizarra SVG (posesion, presion, estructura, linea343) con jugadores y flechas que se animan.
 - **Comparador:** `index.html`. Para publicarlo: `node herramientas/previews/empaquetar.mjs ../kits/dt ./salida`, copiar `index.html` y resolver `{{full}}`.

@@ -1,0 +1,125 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gestión 5 · Tablero</title>
+<link rel="stylesheet" href="base.css">
+<!-- Gestión 5 · Tablero: la sección de estadísticas que ya tenía la web, ordenada como un tablero. Arriba cuatro números
+     clave; abajo, a la izquierda, la efectividad en un anillo sobre una foto en blanco y negro; a la derecha, el récord
+     total en una barra partida y una línea con los puntos por partido de cada club, con su escudo y el promedio de la
+     carrera. Todo se arma al aparecer. Datos: P.season, P.gfpj, P.clubs[].rec y P.photos.stats. -->
+<style>
+.tb5{display:grid;gap:18px}
+.card{position:relative;background:linear-gradient(180deg,#1a1618,#121012);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lb{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--acc2)}
+/* Fila de números clave */
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kp .card{padding:26px 26px 24px}
+.kp b{display:block;font:400 64px/.9 var(--disp);color:var(--ink)}
+.kp .hl b{color:var(--acc2)}
+.kp span{display:block;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+.kp .card:after{content:"";position:absolute;left:26px;bottom:0;width:44px;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) var(--d)}
+.tb5.in .kp .card:after{transform:none}
+/* Fila de abajo */
+.dn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:18px}
+.rt{display:grid;gap:18px;grid-template-rows:auto 1fr}
+/* Efectividad */
+.ef{min-height:520px;padding:28px;display:flex;flex-direction:column}
+.ef img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05) brightness(.55)}
+.ef:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0b0a0bcc 0%,#0b0a0b55 40%,#0b0a0be6 100%)}
+.ef>*:not(img){position:relative;z-index:2}
+.ring{position:relative;width:min(240px,74%);aspect-ratio:1;margin:auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}.ring .bk{stroke:#f7f4ee1f}
+.ring .fg{stroke:var(--acc2);stroke-linecap:round;stroke-dasharray:var(--c);stroke-dashoffset:var(--c);transition:stroke-dashoffset 1.6s var(--ease) .2s}
+.tb5.in .ring .fg{stroke-dashoffset:var(--o)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font:400 76px/1 var(--disp);color:var(--ink)}.ring b small{font-size:.42em;color:var(--acc2)}
+.ring .c>span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}
+.ef .ft{text-align:center;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#d9d3cc}
+/* Récord */
+.rc{padding:26px 28px 24px}
+.rc .hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.lg{display:flex;gap:18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.bar{display:flex;gap:3px;height:18px;margin-top:22px;border-radius:6px;overflow:hidden}
+.bar div{transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease) var(--d)}
+.tb5.in .bar div{transform:none}
+.w{background:var(--acc2)}.d{background:#8f878a}.l{background:var(--acc)}
+.nums{display:flex;gap:3px;margin-top:12px}
+.nums div b{display:block;font:400 32px/1 var(--disp)}
+.nums div span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+/* Línea de puntos por partido */
+.ln{padding:26px 28px 30px;display:flex;flex-direction:column}
+.ln .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ln .hd small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+.plot{position:relative;flex:1;min-height:270px;margin:26px 0 0 34px}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot .gl{stroke:#f7f4ee14;stroke-width:1}
+.plot .av{stroke:#f7f4ee66;stroke-width:1.2;stroke-dasharray:5 5}
+.plot .pth{fill:none;stroke:var(--acc2);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.plot .mk{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform 1.6s var(--ease) .3s}
+.plot .ar{fill:url(#g5a);opacity:0;transition:opacity 1s var(--ease) 1s}
+.tb5.in .plot .mk{transform:none}.tb5.in .plot .ar{opacity:1}
+.yt{position:absolute;left:-34px;transform:translateY(-50%);font-size:11px;letter-spacing:.08em;color:var(--gray)}
+.ln .hd small i{display:inline-block;width:18px;border-top:1.5px dashed #f7f4ee88;margin:0 8px 3px 0;vertical-align:middle}
+.pt{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .5s var(--ease) var(--d),transform .5s var(--ease) var(--d)}
+.tb5.in .pt{opacity:1}
+.pt .dot{width:16px;height:16px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 5px #d9b62726}
+.pt.top .dot{background:var(--ink);box-shadow:0 0 0 5px #d9b62766}
+.pt .v{position:absolute;bottom:calc(100% + 8px);font:400 26px/1 var(--disp);color:var(--ink)}
+.pt .cl{position:absolute;top:calc(100% + 10px);display:flex;flex-direction:column;align-items:center;gap:4px;white-space:nowrap}
+.pt .cl img{width:26px;height:26px;object-fit:contain}
+.pt .cl b{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.pt .cl small{font-size:10px;letter-spacing:.12em;color:var(--gray)}
+.src{margin-top:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a79ea199}
+@media (hover:hover) and (pointer:fine){.kp .card{transition:border-color .3s var(--ease),transform .3s var(--ease)}.kp .card:hover{border-color:#d9b62766;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.tb5 *{transition:none!important}}
+@media (max-width:900px){
+  .kp{grid-template-columns:1fr 1fr;gap:12px}.kp .card{padding:20px 18px}.kp b{font-size:46px}.kp span{font-size:10px;letter-spacing:.16em}.kp .card:after{left:18px}
+  .dn{grid-template-columns:1fr;gap:12px}.rt{gap:12px}
+  .ef{min-height:420px;padding:22px}.ring b{font-size:64px}
+  .rc,.ln{padding:22px 18px}.lg{gap:12px;font-size:10px}
+  .plot{min-height:240px;margin:22px 4px 0 30px}.pt .v{font-size:22px}.pt .cl b{font-size:10px}.pt .cl small{display:none}.pt .cl img{width:22px;height:22px}
+}
+</style></head><body>
+<section class="sec" id="stats">
+  <div class="sh"><div class="k">Estadísticas de gestión</div><h2>Números de carrera</h2></div>
+  <div class="tb5" id="tb5" data-rv></div>
+</section>
+<script src="player.js"></script><script src="kit.js"></script><script src="dt.js"></script><script src="bind.js"></script><script>
+const S=k=>SEASON_BY(k).v,pj=+S('pj'),w=+S('goles'),d=+S('asis'),l=+S('pclave'),tot=w+d+l,pct=w/tot*100,C=2*Math.PI*45
+const ppm=S('val'),R=CLUBS.filter(c=>c.rec).reverse(),best=Math.max(...R.map(c=>c.rec.ppm))
+// Escala del gráfico: de 0,2 por debajo del peor a 0,2 por encima del mejor, en pasos de 0,2
+const lo=Math.floor((Math.min(...R.map(c=>c.rec.ppm))-.2)*5)/5,hi=Math.ceil((best+.2)*5)/5,Y=v=>(1-(v-lo)/(hi-lo))*100
+const X=i=>R.length>1?6+i*88/(R.length-1):50
+const pts=R.map((c,i)=>[X(i),Y(c.rec.ppm)]),ticks=[];for(let t=lo;t<=hi+1e-9;t+=.2)ticks.push(+t.toFixed(1))
+const pr=n=>Math.round(n/tot*100)
+document.getElementById('tb5').innerHTML=`
+<div class="kp">
+  <div class="card" style="--d:.1s"><b data-to="${pj}">${pj}</b><span>Partidos dirigidos</span></div>
+  <div class="card hl" style="--d:.2s"><b data-to="${w}">${w}</b><span>Victorias</span></div>
+  <div class="card" style="--d:.3s"><b data-to="${ppm}">${ppm}</b><span>Puntos por partido</span></div>
+  <div class="card" style="--d:.4s"><b data-to="${P.gfpj}">${P.gfpj}</b><span>Goles a favor / PJ</span></div>
+</div>
+<div class="dn">
+  <div class="card ef"><img src="${P.photos.stats}" alt="" loading="lazy"><div class="lb">Efectividad</div>
+    <div class="ring" style="--c:${C};--o:${C*(1-pct/100)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bk" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45"/></svg>
+      <div class="c"><b><span data-to="${pct.toFixed(1)}" style="font:inherit;color:inherit">${pct.toFixed(1)}</span><small>%</small></b><span>de victorias</span></div></div>
+    <div class="ft">Carrera completa · ${tot} partidos</div></div>
+  <div class="rt">
+    <div class="card rc"><div class="hd"><div class="lb">Récord total · ${tot} partidos</div>
+      <div class="lg"><span><i style="background:var(--acc2)"></i>Victorias</span><span><i style="background:#8f878a"></i>Empates</span><span><i style="background:var(--acc)"></i>Derrotas</span></div></div>
+      <div class="bar" role="img" aria-label="${w} victorias, ${d} empates y ${l} derrotas"><div class="w" style="flex:${w};--d:.3s"></div><div class="d" style="flex:${d};--d:.45s"></div><div class="l" style="flex:${l};--d:.6s"></div></div>
+      <div class="nums"><div style="flex:${w}"><b data-to="${w}">${w}</b><span>V · ${pr(w)}%</span></div><div style="flex:${d}"><b data-to="${d}">${d}</b><span>E · ${pr(d)}%</span></div><div style="flex:${l}"><b data-to="${l}">${l}</b><span>D · ${pr(l)}%</span></div></div></div>
+    <div class="card ln"><div class="hd"><div class="lb">Puntos por partido según club</div><small><i></i>Carrera ${ppm} pts / PJ</small></div>
+      <div class="plot" role="img" aria-label="Puntos por partido: ${R.map(c=>c.n+' '+c.rec.ppm).join(', ')}">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g5a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9B627" stop-opacity=".22"/><stop offset="1" stop-color="#D9B627" stop-opacity="0"/></linearGradient></defs>
+          ${ticks.map(t=>`<line class="gl" x1="0" x2="100" y1="${Y(t)}" y2="${Y(t)}" vector-effect="non-scaling-stroke"/>`).join('')}
+          <line class="av" x1="0" x2="100" y1="${Y(+ppm)}" y2="${Y(+ppm)}" vector-effect="non-scaling-stroke"/>
+          <path class="ar" d="M${pts[0][0]} 100 L${pts.map(p=>p.join(' ')).join(' L')} L${pts.at(-1)[0]} 100Z"/>
+          <mask id="g5m" maskUnits="userSpaceOnUse" x="-5" y="-10" width="110" height="120"><rect class="mk" x="-5" y="-10" width="110" height="120" fill="#fff"/></mask>
+          <path class="pth" mask="url(#g5m)" d="M${pts.map(p=>p.join(' ')).join(' L')}" vector-effect="non-scaling-stroke"/></svg>
+        ${ticks.map(t=>`<span class="yt" style="top:${Y(t)}%">${t.toFixed(1)}</span>`).join('')}
+                ${R.map((c,i)=>`<div class="pt${c.rec.ppm===best?' top':''}" style="left:${pts[i][0]}%;top:${pts[i][1]}%;--d:${.5+i*.15}s"><i class="dot"></i><b class="v">${c.rec.ppm.toFixed(2)}</b><div class="cl"><img src="${c.l}" alt="Escudo de ${c.n}"><b>${c.n}</b><small>${c.y.replace(/\s/g,'')}</small></div></div>`).join('')}
+      </div></div>
+  </div>
+</div>
+<div class="src">Fuente: Transfermarkt y BeSoccer · Julio 2026</div>`
+DT.reveal('[data-rv]',.15);DT.count(document.getElementById('tb5'))
+</script></body></html>

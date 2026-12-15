@@ -44,6 +44,7 @@ window.P = {
     staff: 'img/recorte-staff.webp',          // recorte del cuerpo técnico completo
     portrait: 'img/retrato.webp',             // retrato vertical
     contact: 'img/g1.webp',
+    stats: 'img/stats.webp',                  // foto de fondo del tablero de Gestión 5 (va en blanco y negro)
     press: 'img/g5.webp',
   },
   alts: {
@@ -71,6 +72,8 @@ window.P = {
     { k: 'val', l: 'Puntos por partido', v: '1.67' },
     { k: 'min', l: '% de victorias', v: '47.7%' },
   ],
+  // Goles a favor por partido en toda la carrera (Transfermarkt / BeSoccer)
+  gfpj: '1.8',
   // Puntos por partido de cada etapa (rendimiento real, no atributos inventados)
   ppm: [['U. Católica', 1.69, '2021–22'], ['Emelec', 1.16, '2023'], ['Cusco FC', 1.79, '2023–26'], ['FBC Melgar', 1.64, '2026–']],
   // % de victorias por etapa (sale del récord de cada club; no son atributos inventados)
