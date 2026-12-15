@@ -107,11 +107,11 @@ window.P = {
 
   // Cuerpo técnico
   staff: [
-    { r: 'Asistente Técnico', n: 'Luciano Precone', img: 'img/staff_luciano_precone.webp', x: 'Ayuda directa en dirigir tareas tácticas y sistema de juego.' },
-    { r: 'Segundo Asistente', n: 'Gustavo Córdoba', img: 'img/staff_gustavo_cordoba.webp', x: 'Apoyo en entrenamientos y coordinación de logística del plantel.' },
-    { r: 'Preparador Físico', n: 'Guido Thompson', img: 'img/staff_guido_thompson.webp', x: 'Cargas, prevención de lesiones y puesta a punto del plantel.' },
-    { r: 'Preparador de Arqueros', n: 'Juan Esterilla', img: 'img/staff_juan_esterilla.webp', x: 'Entrenador físico y técnico de arqueros.' },
-    { r: 'Analista de Video', n: 'Miguel Cevallos', img: 'img/staff_miguel_cevallos.webp', x: 'Análisis de tácticas y preparación de informes de video.' },
+    { r: 'Asistente Técnico', n: 'Luciano Precone', img: 'img/staff_luciano_precone.webp', av: 'img/av_luciano_precone.webp', x: 'Ayuda directa en dirigir tareas tácticas y sistema de juego.' },
+    { r: 'Segundo Asistente', n: 'Gustavo Córdoba', img: 'img/staff_gustavo_cordoba.webp', av: 'img/av_gustavo_cordoba.webp', x: 'Apoyo en entrenamientos y coordinación de logística del plantel.' },
+    { r: 'Preparador Físico', n: 'Guido Thompson', img: 'img/staff_guido_thompson.webp', av: 'img/av_guido_thompson.webp', x: 'Cargas, prevención de lesiones y puesta a punto del plantel.' },
+    { r: 'Preparador de Arqueros', n: 'Juan Esterilla', img: 'img/staff_juan_esterilla.webp', av: 'img/av_juan_esterilla.webp', x: 'Entrenador físico y técnico de arqueros.' },
+    { r: 'Analista de Video', n: 'Miguel Cevallos', img: 'img/staff_miguel_cevallos.webp', av: 'img/av_miguel_cevallos.webp', x: 'Análisis de tácticas y preparación de informes de video.' },
   ],
 
   highlight: { yt: '', t: '', d: '', src: '', img: '', pos: '' },
