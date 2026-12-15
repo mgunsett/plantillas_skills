@@ -31,6 +31,12 @@ Hay dos estilos:
 | **Planes** (alcances de un servicio en un portfolio) | — | — | — | A Tabla · B Escalera (scroll) · ✅ C Mostrador (Portfolio, con avatar) | [15-planes](modelos/15-planes/) |
 | **Contacto de portfolio** (cierre de la página de un servicio) | — | — | — | A Borrador (scroll) · ✅ B Fichaje (Portfolio) · C Mano a mano (avatar) | [16-contacto-portfolio](modelos/16-contacto-portfolio/) |
 | **Footer de portfolio** (cierre de la página de un servicio) | — | — | — | A Túnel (scroll + avatar) · B Colofón · C Línea de fondo (el Portfolio mantuvo su footer original) | [17-footer-portfolio](modelos/17-footer-portfolio/) |
+| **Hero de portfolio** (home personal) | — | — | — | Original · A Portada (editorial) · B Live code · ✅ C Scroll (Portfolio) | [18-hero-portfolio](modelos/18-hero-portfolio/) |
+| **Perfil de portfolio** (home personal) | — | — | — | Original · A Manifiesto · B Ficha (bento) · C Recorrido · E Pizarra · ✅ D Terminal (Portfolio) | [19-perfil-portfolio](modelos/19-perfil-portfolio/) |
+| **Habilidades de portfolio** (home personal) | — | — | — | Original · A Bento · B Carril · C Índice · E Órbita · ✅ D Import (Portfolio) | [20-habilidades-portfolio](modelos/20-habilidades-portfolio/) |
+| **Proyectos de portfolio** (home personal) | — | — | — | Original · A Deploy · C Mazo · ✅ B Índice (Portfolio) | [21-proyectos-portfolio](modelos/21-proyectos-portfolio/) |
+| **Contacto de portfolio** (home personal) | — | — | — | Original · A Request · C Brief · ✅ B Cierre (Portfolio) | [22-contacto-portfolio-home](modelos/22-contacto-portfolio-home/) |
+| **Navbar de portfolio** (compartida por dos páginas) | — | — | — | Original · A Editor · B Índice · ✅ C Isla (Portfolio) | [23-navbar-portfolio](modelos/23-navbar-portfolio/) |
 
 ## Cuándo conviene cada uno
 
