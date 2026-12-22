@@ -119,3 +119,13 @@ Todas tienen un highlight principal de YouTube que se reproduce en el lugar y 3 
 - **O2 Video con ficha:** ficha apoyada sobre la esquina del video (título, duración, origen, Reproducir y YouTube); reels como fichas numeradas 01 a 03.
 - **O3 Escenario:** highlight de borde a borde con el título enorme; los 3 reels montados sobre el borde como celulares, el del medio más alto.
 - **O4 Transmisión:** repetición de TV con rótulo REPLAY y zócalo (escudo, título y duración) que barre al aparecer; reels como posteos de Instagram. React: [`react/VideosTransmision.jsx`](react/VideosTransmision.jsx).
+
+## Kit granate (Matías Di Benedetto)
+
+Carbón, arena y vino, con Bebas Neue y Barlow. Sale de [`kits/granate`](../../kits/granate/), que tiene también los demás modelos en esta paleta.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| G4 | **Paneles** | ✅ Aplicado en Matías Di Benedetto | [html](previews/granate-4-paneles.html) · ![](previews/granate-4-paneles.jpg) |
+
+- **React:** [`react/VideosPaneles.jsx`](react/VideosPaneles.jsx): cada video lleva `instagramId`, `fullTitle`, `club` (igual al nombre en `clubs`, para el escudo), `year`, `league` y `cover`. Un panel cerrado se abre con mouse, toque o teclado; el reel se ve en un visor. Necesita los archivos de [`_comun/granate`](../_comun/granate/).

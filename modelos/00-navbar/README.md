@@ -35,3 +35,18 @@ Cada preview trae debajo un hero y secciones de relleno para probar el estado al
 El C5 pasado al oscuro azul de Ronaldo: misma barra mínima y el índice a pantalla completa con la selfie sobre un degradé azul Vélez.
 
 - **React:** [`react/NavbarIndexAzul.jsx`](react/NavbarIndexAzul.jsx). Mismos datos que `NavbarIndex.jsx` (`initials`, `number`, `displayName`, `menuPortrait`, `menuPortraitAlt`, `contact`, `socialMedia`…) y espera el `LoadingContext` del starter para entrar después del preloader.
+
+## Kit granate (Matías Di Benedetto)
+
+Carbón, arena y vino, con Bebas Neue y Barlow. Sale de [`kits/granate`](../../kits/granate/), que tiene también los demás modelos en esta paleta.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| G10 | **Cajón con partido** | ✅ Aplicado en Matías Di Benedetto | [html](previews/granate-10-cajon.html) · ![](previews/granate-10-cajon.jpg) |
+| G11 | Burbuja | Alternativa | [html](previews/granate-11-burbuja.html) · ![](previews/granate-11-burbuja.jpg) |
+| G12 | Clásica | Alternativa | [html](previews/granate-12-clasica.html) · ![](previews/granate-12-clasica.jpg) |
+| G13 | Desplegable | Alternativa | [html](previews/granate-13-desplegable.html) · ![](previews/granate-13-desplegable.jpg) |
+| G14 | Editor | Alternativa | [html](previews/granate-14-editor.html) · ![](previews/granate-14-editor.jpg) |
+| G15 | Editorial | Alternativa | [html](previews/granate-15-editorial.html) · ![](previews/granate-15-editorial.jpg) |
+
+- **React:** [`react/NavbarCajonGranate.jsx`](react/NavbarCajonGranate.jsx): usa `number`, `lastName`, `shortName`, `position`, `currentClub` y `socialMedia` de `playerData`, y `useMatches` para el próximo partido. `LINKS` tiene que coincidir con los `id` de las secciones. Necesita los archivos de [`_comun/granate`](../_comun/granate/).

@@ -89,3 +89,13 @@ Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes e
 | O2 | Cierre con foto | Alternativa | [html](previews/oscuro-2-cierre.html) · ![](previews/oscuro-2-cierre.jpg) |
 | O3 | ¿Para qué escribís? | Alternativa | [html](previews/oscuro-3-motivo.html) · ![](previews/oscuro-3-motivo.jpg) |
 | O4 | **Tarjetas grandes** | ✅ Aplicado en Guido Mainero (React en [`react/ContactTarjetasOscuro.jsx`](react/ContactTarjetasOscuro.jsx)) | [html](previews/oscuro-4-tarjetas.html) · ![](previews/oscuro-4-tarjetas.jpg) |
+
+## Kit granate (Matías Di Benedetto)
+
+Carbón, arena y vino, con Bebas Neue y Barlow. Sale de [`kits/granate`](../../kits/granate/), que tiene también los demás modelos en esta paleta.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| G1 | **Directorio** | ✅ Aplicado en Matías Di Benedetto | [html](previews/granate-1-directorio.html) · ![](previews/granate-1-directorio.jpg) |
+
+- **React:** [`react/ContactDirectorioGranate.jsx`](react/ContactDirectorioGranate.jsx): `contact` (`title`, `label`, `image`, `handle`, `for`, `url`) y `socialMedia` (el primero es el Instagram del jugador; el resto va como botones). Necesita los archivos de [`_comun/granate`](../_comun/granate/).

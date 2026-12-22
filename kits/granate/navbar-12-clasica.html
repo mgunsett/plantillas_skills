@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Navbar · Barra clásica</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.x{position:relative;width:44px;height:44px;flex:none}.x i{position:absolute;left:11px;right:11px;top:21px;height:2px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}.x i:nth-child(1){transform:translateY(-6px)}.x i:nth-child(3){transform:translateY(6px)}
+.open .x i:nth-child(1){transform:rotate(45deg)}.open .x i:nth-child(2){opacity:0}.open .x i:nth-child(3){transform:rotate(-45deg)}
+.n{position:fixed;top:0;left:50%;width:min(1200px,100%);transform:translateX(-50%);z-index:80;display:flex;align-items:center;justify-content:space-between;padding:12px 32px;border-bottom:1px solid transparent;transition:background .35s,border-color .35s}
+.s .n{background:#211F1Ed9;border-color:#8B414980;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.lg{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 28px/1 var(--disp);letter-spacing:.06em;color:var(--ink)}
+.lg:before{content:"";width:5px;height:22px;background:var(--acc);transform:skewX(-12deg)}.lg i{font-style:normal;color:var(--acc2)}
+.lk{position:relative;display:flex;gap:4px}.lk a{position:relative;z-index:1;padding:7px 16px;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#E9E2D6;transition:color .25s}
+.lk a[aria-current]{color:#fff}.lk .pl{position:absolute;z-index:0;left:0;top:0;bottom:0;width:100px;border-radius:10px;background:var(--acc);transition:transform .5s var(--ease),width .5s var(--ease)}
+.ct{border:1px solid var(--acc2);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:background .25s,border-color .25s}
+@media (hover:hover) and (pointer:fine){.ct:hover{background:var(--acc);border-color:var(--acc)}.lk a:hover{color:var(--acc2)}.lk a[aria-current]:hover{color:#fff}}
+.x{display:none}
+.pn{position:fixed;inset:0;z-index:70;background:#211F1Ef5;padding:84px 32px 40px;overflow:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.open .pn{opacity:1;visibility:visible;transition:opacity .35s}
+.pn a{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #ffffff1a;text-decoration:none;font:400 40px/1.1 var(--disp);letter-spacing:.03em;opacity:0;transform:translateY(28px);transition:transform .45s var(--ease),opacity .45s}
+.open .pn a{opacity:1;transform:none}.pn a small{font:600 14px/1 var(--cond);letter-spacing:.12em;color:var(--acc2);min-width:24px}.pn a[aria-current]{color:var(--acc2)}
+@media (max-width:980px){.lk,.ct{display:none}.x{display:block}.n{padding:10px 16px}}@media (min-width:981px){.pn{display:none}}
+</style></head><body>
+<header class="n"><a class="lg" href="#hero" aria-label="Inicio · {{full}}"><span>{{initials}}<i>_</i></span></a><nav class="lk" id="lk" aria-label="Principal"></nav><a class="ct" href="#contact">Contacto</a><button class="x" id="mb" aria-expanded="false" aria-controls="pn" aria-label="Abrir menú"><i></i><i></i><i></i></button></header>
+<nav class="pn" id="pn" aria-label="Menú"></nav>
+<main id="demo"></main>
+<script src="player.js"></script><script src="kit.js"></script><script src="demo.js"></script><script src="navkit.js"></script>
+<script>
+const $=i=>document.getElementById(i)
+const mb=$('mb'),pn=$('pn')
+function tog(v){document.body.classList.toggle('open',v);mb.setAttribute('aria-expanded',v);mb.setAttribute('aria-label',v?'Cerrar menú':'Abrir menú')}
+mb.onclick=()=>tog(!document.body.classList.contains('open'))
+const lk=$('lk');lk.innerHTML='<span class="pl"></span>'+NAVL.slice(0,-1).map(([l,h])=>`<a href="${h}">${l}</a>`).join('')
+NK.links(pn,(l,h,i)=>`<a href="${h}" style="transition-delay:${.08+i*.06}s"><small>0${i+1}</small>${l}</a>`)
+const pl=lk.querySelector('.pl');let cu='#hero'
+function mark(h){cu=h;document.querySelectorAll('.lk a,.pn a').forEach(a=>a.getAttribute('href')===h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const a=lk.querySelector('[aria-current]');pl.style.opacity=a?1:0;if(a){pl.style.width=a.offsetWidth+'px';pl.style.transform=`translateX(${a.offsetLeft}px)`}}
+mark(cu);NK.spy(mark);addEventListener('resize',()=>mark(cu));document.fonts.ready.then(()=>mark(cu))
+NK.scroll(y=>document.body.classList.toggle('s',y>80))
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){tog(false);NK.go(e)}})
+addEventListener('keydown',e=>e.key==='Escape'&&tog(false))
+NK.autoOpen(()=>tog(true))
+</script>
+<script src="bind.js"></script>
+</body></html>

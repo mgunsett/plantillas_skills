@@ -79,3 +79,13 @@ Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes e
 | O5 | **Zócalo** | ✅ Aplicado en Guido Mainero (React en [`react/PressZocaloOscuro.jsx`](react/PressZocaloOscuro.jsx)) | [html](previews/oscuro-5-zocalo.html) · ![](previews/oscuro-5-zocalo.jpg) |
 
 - **O5 Zócalo:** el modelo 4 (Ivan Colman) pasado al kit oscuro. Cada nota necesita además `headline` (titular corto), `photo` y `photoPos`, y `stat` + `statLabel` para el recuadro dorado (opcional); `featured` marca la que arranca. Sin logo, el medio va con sus iniciales.
+
+## Kit granate (Matías Di Benedetto)
+
+Carbón, arena y vino, con Bebas Neue y Barlow. Sale de [`kits/granate`](../../kits/granate/), que tiene también los demás modelos en esta paleta.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| G3 | **Nota destacada** | ✅ Aplicado en Matías Di Benedetto | [html](previews/granate-3-destacada.html) · ![](previews/granate-3-destacada.jpg) |
+
+- **React:** [`react/PressDestacadaGranate.jsx`](react/PressDestacadaGranate.jsx): `press`: `outlet`, `date`, `title`, `url` y, en la primera, `photo` y `summary`. Sin `logo` muestra las iniciales del medio. Necesita los archivos de [`_comun/granate`](../_comun/granate/).

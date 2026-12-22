@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footer · Colofón</title>
+<link rel="stylesheet" href="base.css">
+<style>
+footer{padding:60px 24px 48px;text-align:center;max-width:920px;margin:0 auto;width:100%}
+.d{width:7px;height:7px;background:var(--acc2);transform:rotate(45deg);display:inline-block}.f{display:flex;align-items:center;justify-content:center;gap:16px}.f:before,.f:after{content:"";width:96px;height:1px;background:#ffffff4d}
+.cr{width:78px;height:78px;object-fit:contain;margin:34px auto 0}.nm{font:400 34px/1 var(--disp);letter-spacing:.05em;margin-top:14px}
+h2{font-size:13px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gray);margin:30px 0 8px}
+.l{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}.l a{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-size:20px;font-weight:600;background:linear-gradient(var(--acc2),var(--acc2)) 50% 85%/0 1px no-repeat;transition:background-size .25s,color .2s}.l a:hover,.l a:focus-visible{background-size:100% 1px;color:var(--acc2)}.l span+span:before{content:"·";padding:0 12px;color:var(--gray)}.l sup{font-size:12px;color:var(--acc2);margin:-10px 0 0 -4px}.l.s a{font-size:17px}
+.b{margin-top:42px;padding-top:26px;border-top:1px solid #ffffff33;display:flex;flex-direction:column;align-items:center;gap:16px}.cp{font-size:15px;color:var(--gray)}.dev{align-items:center}
+@media (max-width:700px){.l{column-gap:18px}.l span+span:before{display:none}.f:before,.f:after{width:56px}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+</style></head><body>
+<div class="pre">· fin de contacto ·</div>
+<footer><div class="f" aria-hidden="true"><i class="d"></i></div><img class="cr" src="{{crest}}" alt="Escudo de {{club}}"><p class="nm">{{full}}</p>
+<h2>Índice</h2><nav class="l" id="nv" aria-label="Secciones"></nav><h2>Redes</h2><div class="l s" id="so"></div><h2>Contacto</h2><div class="l s" id="rp"></div>
+<div class="b"><p class="cp">© {{year}} {{full}}. Todos los derechos reservados.</p><span id="dev"></span><i class="d" aria-hidden="true"></i></div></footer>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+const $=i=>document.getElementById(i)
+$('nv').innerHTML=NAVL.map(([l,h],i)=>`<span><a href="${h}">${l}<sup>0${i}</sup></a></span>`).join('')
+$('so').innerHTML=CONTACT.social.map(s=>`<span><a href="${s.u}" target="_blank" rel="noopener">${s.l}</a></span>`).join('')
+$('rp').innerHTML=CONTACT.reps.map(s=>`<span><a href="${s.u}" target="_blank" rel="noopener">${s.n}</a></span>`).join('')
+$('dev').outerHTML=DEV
+document.querySelectorAll('[data-top]').forEach(b=>b.onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})})
+</script>
+</body></html>

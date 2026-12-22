@@ -93,3 +93,13 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
   - **React:** [`react/StatsDossierAzul.jsx`](react/StatsDossierAzul.jsx). Lee `stats` (atributos), `seasonStats`, `number`, `position`, `age`, `height`, `weight`, `foot` y `birthPlace`.
   - **Temporada:** `useSeasonStats` (API-Football vía Firestore) con respaldo en `playerData.seasonStats`; los rótulos se buscan sin acentos con `seasonTiles()`. Copiá [`03-estadisticas/react/useSeasonStats.js`](useSeasonStats.js) a `src/hooks/` y [`seasonTiles.js`](seasonTiles.js) a `src/lib/`. Si el proyecto no tiene la sincronización, el hook puede devolver `null` y se usan los valores fijos.
   - Lo monta `StatsSection.jsx` junto con la grilla de clubes, dentro de la sección `#estadisticas`.
+
+## Kit granate (Matías Di Benedetto)
+
+Carbón, arena y vino, con Bebas Neue y Barlow. Sale de [`kits/granate`](../../kits/granate/), que tiene también los demás modelos en esta paleta.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| G1 | **Marcador** | ✅ Aplicado en Matías Di Benedetto | [html](previews/granate-1-marcador.html) · ![](previews/granate-1-marcador.jpg) |
+
+- **React:** [`react/StatsMarcadorGranate.jsx`](react/StatsMarcadorGranate.jsx): con datos de API-Football usa `seasonTiles(season)`; si no, `playerData.seasonStats` (el primero va en grande). El radar y las barras salen de `playerData.stats`. Necesita los archivos de [`_comun/granate`](../_comun/granate/).

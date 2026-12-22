@@ -110,3 +110,13 @@ Seis opciones armadas sobre el hero real de la landing (`kits/oscuro/matchbox-*.
 | O6 | **Tarjeta en filas** | ✅ Aplicado en Guido Mainero | [html](previews/oscuro-6-filas.html) |
 
 - **O6 · React:** [`react/MatchBoxFilas.jsx`](react/MatchBoxFilas.jsx). Reemplaza al `MatchBox.jsx` del starter con la misma API (`variant="float"` en desktop, `variant="strip"` en mobile) y usa `useMatches`. Tema: `brand.amber` (filete y ganador), `brand.bone`, `brand.gray` y `brand.dark`. Las siglas salen de una tabla de equipos argentinos y, si no está, de las 3 primeras letras; si el escudo no carga, muestra la sigla.
+
+## Kit granate (Matías Di Benedetto)
+
+Carbón, arena y vino, con Bebas Neue y Barlow. Sale de [`kits/granate`](../../kits/granate/), que tiene también los demás modelos en esta paleta.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| G4 | **Píldora** | ✅ Aplicado en Matías Di Benedetto | [html](previews/granate-4-pildora.html) · ![](previews/granate-4-pildora.jpg) |
+
+- **React:** [`react/MatchPill.jsx`](react/MatchPill.jsx): recibe `last` y `next` de `useMatches`. Va fuera del contenedor del hero que tenga máscara, dentro del `sticky`. En celular horizontal, los dos partidos van lado a lado. Un equipo llamado `Rival` se muestra con "?". Necesita los archivos de [`_comun/granate`](../_comun/granate/).

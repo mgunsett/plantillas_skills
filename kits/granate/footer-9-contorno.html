@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footer · Firma en contorno</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.lgo{display:inline-flex;align-items:center;gap:10px;font:400 36px/1 var(--disp);letter-spacing:.06em;color:var(--ink);text-decoration:none}.lgo:before{content:"";width:5px;height:26px;background:var(--acc);transform:skewX(-12deg)}.lgo i{font-style:normal;color:var(--acc2)}
+.cp{font-size:15px;font-weight:500;color:var(--gray)}
+.tp{display:inline-flex;align-items:center;gap:8px;padding:11px 15px 11px 17px;border:1px solid #ffffff40;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink);transition:border-color .2s,transform .16s var(--ease)}.tp:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.tp:hover{border-color:var(--acc2)}}
+footer{background:var(--deep);border-top:1px solid var(--line);overflow:hidden}
+.w{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:36px 60px 0;flex-wrap:wrap}.r{display:flex;align-items:center;gap:22px}
+.sg{margin-top:26px;font:400 21.4vw/.8 var(--disp);text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px #DBCCAF73;margin-bottom:-4vw;user-select:none;transition:-webkit-text-stroke-color .4s}.sg span{-webkit-text-stroke-color:#C27A81}
+@media (hover:hover) and (pointer:fine){footer:hover .sg{-webkit-text-stroke-color:#DBCCAFb0}}
+@media (max-width:800px){.w{flex-direction:column;align-items:flex-start;padding:34px 20px 0}.sg{-webkit-text-stroke-width:1px}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+</style></head><body>
+<div class="pre">· fin de contacto ·</div>
+<footer><div class="w"><a class="lgo" href="#hero" data-top aria-label="{{full}}, ir al inicio"><span>{{initials}}<i>_</i></span></a><p class="cp">© {{year}} {{full}}. Todos los derechos reservados.</p><div class="r"><span id="dev"></span><button class="tp" data-top>Volver arriba <span aria-hidden="true">↑</span></button></div></div><div class="sg" aria-hidden="true">{{last}}<span>{{number}}</span></div></footer>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+const $=i=>document.getElementById(i)
+$('dev').outerHTML=DEV
+document.querySelectorAll('[data-top]').forEach(b=>b.onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})})
+</script>
+</body></html>

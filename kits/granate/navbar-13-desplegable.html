@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Navbar · Menú desplegable</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.x{position:relative;width:44px;height:44px;flex:none}.x i{position:absolute;left:11px;right:11px;top:21px;height:2px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}.x i:nth-child(1){transform:translateY(-6px)}.x i:nth-child(3){transform:translateY(6px)}
+.open .x i:nth-child(1){transform:rotate(45deg)}.open .x i:nth-child(2){opacity:0}.open .x i:nth-child(3){transform:rotate(-45deg)}
+.n{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+.s .n,.open .n{background:#211F1Ee6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.s .n{border-color:var(--line)}
+.r{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 84px}
+.mb{display:flex;align-items:center;gap:4px;color:var(--acc2);font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}.mb em{font-style:normal;color:var(--ink)}
+.ct{border:1px solid var(--acc2);border-radius:8px;padding:12px 18px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s}
+.w{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}.open .w{grid-template-rows:1fr}
+.w>div{overflow:hidden;visibility:hidden;transition:visibility 0s .4s}.open .w>div{visibility:visible;transition:none}
+.in{max-width:1280px;margin:0 auto;padding:36px 84px 40px}
+.g{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.g a{display:flex;align-items:center;gap:16px;padding:14px 0;text-decoration:none;font:400 40px/1.1 var(--disp);letter-spacing:.03em;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s,color .25s}
+.open .g a{opacity:1;transform:none}.g small{font:600 14px/1 var(--cond);letter-spacing:.2em;color:var(--acc2);width:24px}.g i{width:24px;height:1px;background:var(--acc2);transform-origin:0 50%;transition:transform .3s}
+.g a[aria-current]{color:var(--acc2)}
+.f{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--gray)}.f div{display:flex;gap:22px}.f a{text-decoration:none;color:var(--ink);font-weight:600;letter-spacing:.06em}
+@media (hover:hover) and (pointer:fine){.g a:hover{color:var(--acc2)}.g a:hover i{transform:scaleX(1.5)}.ct:hover{background:var(--acc2);color:var(--on-acc2)}}
+@media (max-width:760px){.r{padding:0 14px 0 8px;height:64px}.mb em{display:none}.in{padding:12px 22px 28px}.g{grid-template-columns:1fr}.g a{font-size:34px;padding:11px 0}.g i{width:16px}.f{flex-direction:column;align-items:flex-start}.open .w>div{max-height:calc(100 * var(--sv) - 64px);overflow:auto}}
+</style></head><body>
+<header class="n"><div class="r"><button class="mb" id="mb" aria-expanded="false" aria-controls="pn" aria-label="Abrir menú"><span class="x"><i></i><i></i><i></i></span><em>Menú</em></button><a class="ct" href="#contact">Contacto</a></div>
+<div class="w" id="pn"><div><div class="in"><nav class="g" id="g" aria-label="Principal"></nav><div class="f"><span>{{position}} · {{clubFull}}</span><div id="so"></div></div></div></div></div></header>
+<main id="demo"></main>
+<script src="player.js"></script><script src="kit.js"></script><script src="demo.js"></script><script src="navkit.js"></script>
+<script>
+const $=i=>document.getElementById(i)
+const mb=$('mb'),pn=$('pn')
+function tog(v){document.body.classList.toggle('open',v);mb.setAttribute('aria-expanded',v);mb.setAttribute('aria-label',v?'Cerrar menú':'Abrir menú')}
+mb.onclick=()=>tog(!document.body.classList.contains('open'))
+NK.links($('g'),(l,h,i)=>`<a href="${h}" style="transition-delay:${.1+i*.05}s"><small>0${i+1}</small><i></i>${l}</a>`)
+$('so').innerHTML=CONTACT.social.map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.l}</a>`).join('')
+NK.spy(h=>document.querySelectorAll('.g a').forEach(a=>a.getAttribute('href')===h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')))
+NK.scroll(y=>document.body.classList.toggle('s',y>60))
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){tog(false);NK.go(e)}})
+addEventListener('keydown',e=>e.key==='Escape'&&tog(false))
+NK.autoOpen(()=>tog(true))
+</script>
+<script src="bind.js"></script>
+</body></html>
