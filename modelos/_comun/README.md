@@ -14,3 +14,5 @@ Los componentes `*Granate.jsx`, `MatchPill.jsx`, `VideosPaneles.jsx` y `FooterCl
 
 - `ui.js` y `matches.js` van en `src/utils/`; `useReveal.js` y `useOverlay.js`, en `src/hooks/`; `SectionTitle.jsx`, en `src/components/UI/`.
 - En `theme.js` piden, dentro de `brand`: `base`, `deep`, `surface`, `surface2`, `line`, `wine`, `wineDeep`, `wineText` y `onAmber`, además de `amber`, `bone` y `gray`. Valores usados: `#211F1E`, `#171514`, `#2A2725`, `#3B322E`, `#FFFFFF1F`, `#8B4149`, `#74333B`, `#C27A81`, `#211F1E`.
+- En `theme.js`, `fonts.title` define la tipografía de h2 y h3 (en Di Benedetto, Dela Gothic One, la del hero).
+- `screen` y `frame` (en `ui.js`) hacen que cada sección ocupe el alto visible en escritorio, también con el zoom al 90 % y al 80 %.
