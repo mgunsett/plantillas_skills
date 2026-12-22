@@ -104,3 +104,13 @@ Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes e
 - **Mesa de fotos (C5 / A7):** las fotos como copias impresas tiradas sobre una mesa, giradas y con número y categoría al pie. Se arrastran (la que tocás pasa adelante), un toque abre el visor (`lb.js`) y "Ordenar" las vuelve a acomodar. Los filtros sacan de la mesa las que no van. En mobile, riel de copias con scroll-snap. Archivos: `kits/claro/galeria-5-mesa.html`, `kits/azul/galeria-7-mesa.html`.
 - **Columnas en movimiento (C6 / A8, aplicado en JP Ruiz Gomez):** muro de 4 columnas (2 en mobile) que suben y bajan solas con CSS `animation` (cada una a su velocidad, las pares al revés), con máscara que funde arriba y abajo. Título, contador y filtros al costado. Se frena con hover, al tocar en mobile o con el botón "Pausar el muro"; con `prefers-reduced-motion` queda quieto y se recorre con scroll. Las fotos se repiten para que el giro no tenga cortes (las copias con `aria-hidden` y `tabIndex=-1`). Archivos: `kits/claro/galeria-6-columnas.html`, `kits/azul/galeria-8-columnas.html`.
   - **React:** [`react/GalleryColumnas.jsx`](react/GalleryColumnas.jsx). Usa `playerData.gallery` (`src`, `alt`, `category`) y el `Lightbox` exportado de `GallerySection.jsx` del starter. Colores del tema: `brand.dorado` (filtro activo, pausa), `brand.amber` (título y contador), `brand.gray`, `brand.amberLight` y `brand.brown`. Tipografía Nippo.
+
+## Kit granate (Matías Di Benedetto)
+
+Carbón, arena y vino, con Bebas Neue y Barlow. Sale de [`kits/granate`](../../kits/granate/), que tiene también los demás modelos en esta paleta.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| G1 | **Mosaico con pestañas** | ✅ Aplicado en Matías Di Benedetto | [html](previews/granate-1-mosaico.html) · ![](previews/granate-1-mosaico.jpg) |
+
+- **React:** [`react/GalleryMosaicoGranate.jsx`](react/GalleryMosaicoGranate.jsx): `gallery` (`src`, `alt`, `category`, `pos` opcional) y `galleryTabs` (`key`, `label`). Necesita los archivos de [`_comun/granate`](../_comun/granate/).

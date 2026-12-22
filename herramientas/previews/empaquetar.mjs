@@ -37,12 +37,12 @@ const dataUri = rel => {
 }
 const read = f => fs.readFileSync(path.join(KIT, f), 'utf8')
 
-const files = fs.readdirSync(KIT).filter(f => /^[a-z]+-\d-[\w-]+\.html$/.test(f) && (!only.length || only.includes(f.replace('.html', ''))))
+const files = fs.readdirSync(KIT).filter(f => /^[a-z]+-\d+-[\w-]+\.html$/.test(f) && (!only.length || only.includes(f.replace('.html', ''))))
 const chrome = process.env.CHROME || ['/usr/bin/google-chrome', '/opt/pw-browsers/chromium'].find(p => fs.existsSync(p))
 const browser = await chromium.launch({ ...(chrome ? { executablePath: chrome } : {}), args: ['--no-sandbox'] })
 
 for (const f of files) {
-  const [, sec, num, slug] = f.match(/^([a-z]+)-(\d)-([\w-]+)\.html$/)
+  const [, sec, num, slug] = f.match(/^([a-z]+)-(\d+)-([\w-]+)\.html$/)
   // 1) Qué fotos usa de verdad la página (para no meter las 50 en cada archivo)
   const used = new Set()
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })

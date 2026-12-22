@@ -69,3 +69,13 @@ Opciones en paleta oscura azul (fondo `#050B14`, azul Vélez `#4D93D6` y dorado 
 
 - **A7 / C7. Fichas en riel (aplicado en JP Ruiz Gomez):** una ficha por club en un riel horizontal con scroll-snap, del club actual hacia atrás. Banda con años y número de etapa, escudo en un aro (el actual iluminado), nombre, país y vínculo o títulos. Flechas con `scrollTo` (nunca `scrollIntoView`) que se apagan en los extremos, barra de avance y teclado. Archivos: `kits/<azul|claro>/clubes-7-fichas.html`.
   - **React:** [`react/ClubsFichas.jsx`](react/ClubsFichas.jsx). Usa `playerData.clubs` (`name`, `country`, `years`, `logo`, `titles`, `info`; el primero es el actual) y los colores del tema.
+
+## Kit granate (Matías Di Benedetto)
+
+Carbón, arena y vino, con Bebas Neue y Barlow. Sale de [`kits/granate`](../../kits/granate/), que tiene también los demás modelos en esta paleta.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| G2 | **Grilla de escudos** | ✅ Aplicado en Matías Di Benedetto | [html](previews/granate-2-grilla.html) · ![](previews/granate-2-grilla.jpg) |
+
+- **React:** [`react/ClubsGridGranate.jsx`](react/ClubsGridGranate.jsx): `clubs`: el primero es el actual; `info` se muestra como etiqueta (por ejemplo, Préstamo). La baldosa de totales ocupa el hueco que quede. Necesita los archivos de [`_comun/granate`](../_comun/granate/).

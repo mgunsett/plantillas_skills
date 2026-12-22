@@ -7,3 +7,10 @@ Los componentes React de Navbar Cajón, Hero Portada, Clubes Fichas, Videos Mazo
    `breakpoints: { base: '0em', xs: '23.76em', sm: '30em', mob: '37.51em', md: '48em', tab: '51.26em', lg: '62em', xl: '80em', '2xl': '96em' }`
    (`tab` = más de 820 px: desktop; por debajo, layout de celular).
 3. Los colores salen de `brand.*`, así que siguen a `PALETTE` de `theme.js` (la Firma pide `export const PALETTE`).
+
+## Kit granate (`_comun/granate/`)
+
+Los componentes `*Granate.jsx`, `MatchPill.jsx`, `VideosPaneles.jsx` y `FooterClasico.jsx` comparten estos archivos:
+
+- `ui.js` y `matches.js` van en `src/utils/`; `useReveal.js` y `useOverlay.js`, en `src/hooks/`; `SectionTitle.jsx`, en `src/components/UI/`.
+- En `theme.js` piden, dentro de `brand`: `base`, `deep`, `surface`, `surface2`, `line`, `wine`, `wineDeep`, `wineText` y `onAmber`, además de `amber`, `bone` y `gray`. Valores usados: `#211F1E`, `#171514`, `#2A2725`, `#3B322E`, `#FFFFFF1F`, `#8B4149`, `#74333B`, `#C27A81`, `#211F1E`.

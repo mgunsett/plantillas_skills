@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Navbar · Índice editorial</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.x{position:relative;width:44px;height:44px;flex:none}.x i{position:absolute;left:11px;right:11px;top:21px;height:2px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}.x i:nth-child(1){transform:translateY(-6px)}.x i:nth-child(3){transform:translateY(6px)}
+.open .x i:nth-child(1){transform:rotate(45deg)}.open .x i:nth-child(2){opacity:0}.open .x i:nth-child(3){transform:rotate(-45deg)}
+.n{position:fixed;top:0;left:0;right:0;z-index:80;transition:transform .35s var(--ease)}.hid:not(.open) .n:not(:focus-within){transform:translateY(-100%)}
+.r{display:flex;align-items:center;gap:24px;height:68px;padding:0 48px;border-bottom:1px solid transparent;transition:background .35s,border-color .35s}.s .r,.open .r{background:#211F1Eeb;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.s .r{border-color:var(--line)}
+.bd{display:flex;align-items:center;gap:14px;text-decoration:none;font:400 26px/1 var(--disp);letter-spacing:.04em;white-space:nowrap}.bd small{font:500 12px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:#D9D0C2;padding-left:14px;border-left:1px solid #ffffff40}
+.lk{position:relative;display:flex;gap:10px;margin-left:auto}.lk a{display:flex;gap:4px;padding:14px 10px;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#D9D0C2;transition:color .2s}.lk a[aria-current]{color:#fff}.lk small{font-size:11px;margin-top:-4px;color:var(--acc2)}
+.lk .u{position:absolute;left:0;bottom:8px;width:100px;height:2px;background:var(--acc2);transform-origin:0 50%;transition:transform .5s var(--ease),opacity .3s;opacity:0}
+.ct{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
+@media (hover:hover) and (pointer:fine){.lk a:hover{color:#fff}.ct:hover{background:var(--acc2);color:var(--on-acc2)}}
+.n .x{display:none}
+.pn{position:absolute;top:100%;left:0;right:0;height:calc(100 * var(--sv) - 64px);background:#211F1Ef7;overflow:auto;padding:24px 20px 28px;display:flex;flex-direction:column;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .4s var(--ease),visibility 0s .4s}.open .pn{clip-path:inset(0);visibility:visible;transition:clip-path .4s var(--ease)}
+.pn h3{font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);margin-bottom:8px}
+.pn nav a{display:flex;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font:400 36px/1.1 var(--disp);letter-spacing:.03em}.pn nav small{font:600 14px/1 var(--cond);letter-spacing:.2em;color:var(--acc2);width:24px}.pn nav a[aria-current]{color:var(--acc2)}.pn nav a[aria-current]:after{content:"Estás aquí";margin-left:auto;align-self:center;font:600 12px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--gray)}
+.pn .b{margin-top:auto;padding-top:24px}.pn .ct{height:56px;justify-content:space-between;font-size:16px}.pn .so{display:flex;gap:24px;margin-top:18px}.pn .so a{text-decoration:none;font-size:15px;font-weight:600;color:var(--gray)}
+@media (max-width:1100px){.lk,.bd small{display:none}.r{padding:0 10px 0 16px;height:64px;gap:8px}.bd{margin-right:auto;font-size:24px}.r .ct{padding:0 13px;font-size:12px}.n .x{display:block}}@media (min-width:1101px){.pn{display:none}}
+</style></head><body>
+<header class="n"><div class="r"><a class="bd" href="#hero" aria-label="Inicio · {{full}}">{{full}}<small>{{position}}</small></a><nav class="lk" id="lk" aria-label="Principal"></nav><a class="ct" href="#contact">Contacto <span aria-hidden="true">↗</span></a><button class="x" id="mb" aria-expanded="false" aria-controls="pn" aria-label="Abrir menú"><i></i><i></i><i></i></button></div>
+<div class="pn" id="pn"><h3>Índice</h3><nav id="ix" aria-label="Menú"></nav><div class="b"><a class="ct" href="#contact">Contacto <span aria-hidden="true">↗</span></a><div class="so" id="so"></div></div></div></header>
+<main id="demo"></main>
+<script src="player.js"></script><script src="kit.js"></script><script src="demo.js"></script><script src="navkit.js"></script>
+<script>
+const $=i=>document.getElementById(i)
+const mb=$('mb'),pn=$('pn')
+function tog(v){document.body.classList.toggle('open',v);mb.setAttribute('aria-expanded',v);mb.setAttribute('aria-label',v?'Cerrar menú':'Abrir menú')}
+mb.onclick=()=>tog(!document.body.classList.contains('open'))
+const lk=$('lk');lk.innerHTML=NAVL.slice(1,-1).map(([l,h],i)=>`<a href="${h}"><small>0${i+1}</small>${l}</a>`).join('')+'<span class="u"></span>'
+NK.links($('ix'),(l,h,i)=>`<a href="${h}"><small>0${i}</small>${l}</a>`)
+$('so').innerHTML=CONTACT.social.map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.l}</a>`).join('')
+const u=lk.querySelector('.u')
+NK.spy(h=>{document.querySelectorAll('.lk a,.pn nav a').forEach(a=>a.getAttribute('href')===h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const a=lk.querySelector('[aria-current]');u.style.opacity=a?1:0;if(a)u.style.transform=`translateX(${a.offsetLeft+10}px) scaleX(${(a.offsetWidth-20)/100})`})
+NK.scroll((y,down)=>{document.body.classList.toggle('s',y>60);document.body.classList.toggle('hid',down&&y>160)})
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){tog(false);NK.go(e)}})
+addEventListener('keydown',e=>e.key==='Escape'&&tog(false))
+NK.autoOpen(()=>tog(true))
+</script>
+<script src="bind.js"></script>
+</body></html>

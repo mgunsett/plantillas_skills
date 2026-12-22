@@ -1,0 +1,31 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footer · Línea de fondo</title>
+<link rel="stylesheet" href="base.css">
+<style>
+footer{position:relative;isolation:isolate;overflow:hidden;padding-top:56px;--k:#DBCCAF80}
+footer:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(180deg,#8B414926 0 56px,transparent 56px 112px);-webkit-mask:linear-gradient(180deg,transparent,#000 180px);mask:linear-gradient(180deg,transparent,#000 180px)}
+.nm{text-align:center;font:400 34px/1 var(--disp);letter-spacing:.04em}
+.ml{position:relative;width:220px;height:88px;margin:16px auto 0}.ml svg{position:absolute;inset:0;overflow:visible;fill:none;stroke:var(--k);stroke-width:2}.ml img{position:absolute;left:50%;bottom:8px;width:56px;height:56px;margin-left:-28px;object-fit:contain}
+path{stroke-dasharray:1;animation:p .8s ease-in-out .8s both}@keyframes p{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ga{width:min(820px,calc(100% - 40px));margin:0 auto;border:2px solid var(--k);border-bottom:0;padding:34px 40px 0;animation:ap .6s var(--ease) .3s both}@keyframes ap{from{opacity:0;transform:translateY(12px)}}
+h2{font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gray);text-align:center;margin-bottom:10px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-around;column-gap:24px}li a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-size:18px;font-weight:600;transition:color .2s}li i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--gray);position:relative}li i:after{content:"";position:absolute;inset:-1.5px;border-radius:50%;background:var(--acc2);transform:scale(0);transition:transform .2s}li small{font-size:13px;color:var(--gray)}li a:hover,li a:focus-visible{color:var(--acc2)}li a:hover i:after,li a:focus-visible i:after{transform:none}
+.pp{width:7px;height:7px;border-radius:50%;background:var(--k);margin:24px auto 14px}.rp{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;text-align:center}.rp a{text-decoration:none;font-size:18px;font-weight:600}.rp small{display:block;font-size:13px;font-weight:500;color:var(--gray)}
+.ch{width:min(360px,86%);margin:28px auto 0;border:2px solid var(--k);border-bottom:0;padding:16px 0 18px}.so{display:flex;justify-content:center;gap:10px}.so a{width:46px;height:46px;display:grid;place-items:center;font-size:22px;color:var(--acc2)}.so img{width:22px;height:22px}
+.ln{position:relative;height:2px;background:var(--k);animation:l .7s var(--ease) both}@keyframes l{from{transform:scaleX(0)}}.ln:before,.ln:after{content:"";position:absolute;bottom:2px;width:24px;height:24px;border:2px solid var(--k)}.ln:before{left:-2px;border-width:2px 2px 0 0;border-radius:0 24px 0 0}.ln:after{right:-2px;border-width:2px 0 0 2px;border-radius:24px 0 0 0}
+.b{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;padding:0 60px 28px}.cp{font-size:15px;color:var(--gray);padding-top:18px}.ne{width:150px;height:48px;border:2px solid var(--k);border-top:0;background:repeating-linear-gradient(45deg,#ffffff40 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,#ffffff40 0 1px,transparent 1px 9px)}.dv{justify-self:end;padding-top:14px}
+@media (max-width:760px){.ga{padding:28px 14px 0}ul{grid-template-columns:auto auto}.b{grid-template-columns:1fr;justify-items:center;text-align:center;padding:0 20px 28px}.ne{order:-1;width:120px;height:40px}.dv{justify-self:center;padding:0}.cp{padding:0}.nm{font-size:30px}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+</style></head><body>
+<div class="pre">· fin de contacto ·</div>
+<footer><p class="nm">{{full}}</p><div class="ml"><svg viewBox="0 0 220 88" aria-hidden="true"><path pathLength="1" d="M2 88 A 108 86 0 0 1 218 88"/></svg><img src="{{crest}}" alt="Escudo de {{club}}"></div>
+<div class="ga"><nav aria-label="Secciones"><h2>Secciones</h2><ul id="nv"></ul></nav><div class="pp" aria-hidden="true"></div><h2>Contacto</h2><div class="rp" id="rp"></div><div class="ch"><h2>Redes</h2><div class="so" id="so"></div></div></div>
+<div class="ln" aria-hidden="true"></div><div class="b"><p class="cp">© {{year}} {{full}}. Todos los derechos reservados.</p><div class="ne" aria-hidden="true"></div><div class="dv"><span id="dev"></span></div></div></footer>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+const $=i=>document.getElementById(i)
+$('nv').innerHTML=NAVL.map(([l,h],i)=>`<li><a href="${h}"><i></i><small>0${i}</small>${l}</a></li>`).join('')
+$('rp').innerHTML=CONTACT.reps.map(r=>`<a href="${r.u}" target="_blank" rel="noopener">${r.n}<small>${r.role}</small></a>`).join('')
+const [ig,tm]=CONTACT.social;$('so').innerHTML=`<a href="${ig.u}" target="_blank" rel="noopener" aria-label="Instagram">${IG}</a><a href="${tm.u}" target="_blank" rel="noopener" aria-label="Transfermarkt"><img src="img/tm.svg" alt=""></a>`
+$('dev').outerHTML=DEV
+document.querySelectorAll('[data-top]').forEach(b=>b.onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})})
+</script>
+</body></html>

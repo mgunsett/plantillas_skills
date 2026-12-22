@@ -1,0 +1,168 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparador Di Benedetto</title>
+<meta name="claude:search" content="Comparador de diseños para la landing de un futbolista: se elige sección y opción, y se ve cada diseño en escritorio y en celular con una ficha corta. Permite marcar una opción por sección y copiar la lista elegida.">
+<style>
+@font-face{font-family:'Bebas Neue';src:url(fonts/BebasNeue.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;src:url(fonts/BarlowCondensed-600.woff2) format('woff2')}
+:root{--bg:#F1E9DA;--panel:#FFFDF6;--line:#DBCCAF;--fg:#241312;--muted:#6E5F54;--acc:#74333B;--acc2:#74333B;color-scheme:light;--display:'Bebas Neue',Impact,sans-serif;--cond:'Barlow Condensed','Arial Narrow',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#211F1E;--panel:#2D2A28;--line:#4A433E;--fg:#FBF4E4;--muted:#AFA08D;--acc:#DBCCAF;--acc2:#8B4149;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#211F1E;--panel:#2D2A28;--line:#4A433E;--fg:#FBF4E4;--muted:#AFA08D;--acc:#DBCCAF;--acc2:#8B4149;color-scheme:dark}
+*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:1560px;margin:0 auto;padding:28px 16px 48px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.k{font:600 12px/1.2 var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+h1{font:400 clamp(34px,4.4vw,56px)/1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin-top:8px;color:var(--acc)}h1 span{color:var(--acc2)}
+.tabs,.secs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.secs button{font:600 13px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:999px;cursor:pointer}
+.tabs button b{color:var(--acc2);margin-right:8px}
+.tabs button[aria-selected="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc)}.tabs button[aria-selected="true"] b{color:var(--bg)}
+.secs button[aria-selected="true"]{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+#tabs{margin-bottom:20px}
+.tabs .rec:after{content:"Recomendada";margin-left:8px;font-size:11px;letter-spacing:.04em;text-transform:none;opacity:.8}
+.secs button.ok:after,.tabs button.ok:before{content:"✓ "}
+.pick[hidden]{display:none}.pick{font:600 15px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;padding:15px 22px;border-radius:999px;border:0;background:var(--acc2);color:#fff;cursor:pointer;margin-top:18px}
+.pick[aria-pressed="true"]{background:none;color:var(--fg);box-shadow:inset 0 0 0 2px var(--acc2)}
+.sum{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.sum h2{font:400 28px/1 var(--display);letter-spacing:.02em;color:var(--acc)}
+.sum ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 20px;margin-top:14px}
+.sum li{color:var(--muted);font-size:15px;line-height:1.4}.sum li b{color:var(--fg);font-weight:600}
+.sum textarea{display:none;width:100%;height:150px;margin-top:12px;font:16px/1.4 system-ui;background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:10px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;align-items:start}
+.stage.three{grid-template-columns:minmax(0,1fr) 240px 240px}
+.dev{min-width:0}.dev .lbl{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.frame{position:relative;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#000}
+.frame.d{aspect-ratio:1440/900}.frame.m{aspect-ratio:390/844;border-radius:26px;border-width:6px;border-color:#2A2118}
+.frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+#mo{display:none}.three #mo{display:block}
+.info{margin-top:22px;border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+.info h2{font:400 34px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;color:var(--acc);margin-top:8px}
+.info p{color:var(--muted);line-height:1.6;margin-top:10px;max-width:72ch}
+.info ul{margin-top:10px;padding-left:18px;color:var(--muted);line-height:1.6}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:14px;line-height:1.55;color:var(--muted)}
+.note b{color:var(--fg)}
+a.open{color:var(--acc2);font:600 12px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+@media (max-width:1000px){.stage,.stage.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dev.d{grid-column:1/-1}.stage:not(.three) .dev.m{grid-column:1/-1;max-width:300px;margin:0 auto;width:100%}.info{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap">
+  <header class="top"><div><h1>Matías Di Benedetto</h1><p style="margin-top:8px;color:var(--muted)"><span id="h1s"></span>: <span id="cnt"></span> para tu landing</p></div><div class="secs" role="tablist" id="secs" aria-label="Sección"></div></header>
+  <div class="tabs" role="tablist" id="tabs" aria-label="Opción"></div>
+  <div class="stage" id="stage">
+    <div class="dev d"><div class="lbl"><span class="k">Desktop 1440</span><a class="open" id="openD" target="_blank">Abrir completo ↗</a></div><div class="frame d"><iframe id="fd" title="Vista desktop" width="1440" height="900"></iframe></div></div>
+    <div class="dev m"><div class="lbl"><span class="k">Mobile 390</span></div><div class="frame m"><iframe id="fm" title="Vista mobile" width="390" height="844"></iframe></div></div>
+    <div class="dev m" id="mo"><div class="lbl"><span class="k" id="moL"></span></div><div class="frame m"><iframe id="fo" title="Vista mobile con el menú abierto" width="390" height="844"></iframe></div></div>
+  </div>
+  <section class="info"><div aria-live="polite"><div class="k" id="iNum"></div><h2 id="iTitle"></h2><p id="iDesc"></p><ul id="iList"></ul><button class="pick" id="pick" type="button"></button></div><div class="note" id="note"></div></section>
+  <section class="sum"><h2>Tu selección</h2><ul id="selL"></ul><button class="pick" id="copy" type="button">Copiar mi selección</button><textarea id="ta" readonly aria-label="Selección en texto"></textarea></section>
+</div>
+<script>
+// Cada opción: [archivo, título, descripción, detalles, recomendada]
+const NOTE={_:'<b>Datos de tu landing.</b> Fotos, escudos, clubes, contactos y números salen de <i>playerData</i>.',
+ navbar:'<b>Pruébalo con scroll.</b> Abajo del hero hay secciones de relleno para ver el estado al bajar y cómo marca la sección activa.<br><br><b>Catálogo completo.</b> Los códigos O y C son de los kits oscuro y claro; P, del navbar de portfolio. Los que se repiten entre kits van una sola vez, porque solo cambiaban los colores.',
+ footer:'<b>Catálogo completo.</b> N, C, A y O son los kits neón, claro, azul y oscuro; los que se repiten entre kits van una sola vez. Los de portfolio están adaptados a tus datos.',
+ hero:'<b>Paleta tomada del hero.</b> Fondo #211F1E, arena #DBCCAF, vino #8B4149, gris arena #AFA08D y blanco.',
+ matchbox:'<b>Sobre tu hero actual.</b> El último partido es la final ante Alianza Lima (13 de diciembre) y el próximo está a confirmar: en la landing salen del panel /admin, como hoy.',
+ stats:'<b>Números de tu landing.</b> Son los valores fijos de la temporada 2025 / 2026. En la web los reemplazan los de API-Football cuando están cargados.',
+ videos:'<b>Tus 3 reels actuales.</b> Las portadas son fotos de la galería; en la landing, cada una abre el reel en Instagram.',
+ galeria:'<b>Las 10 fotos de tu landing,</b> separadas por camiseta: de crema y de granate.',
+ prensa:'<b>Sección nueva.</b> Tu menú ya tenía "Prensa" pero la sección no existía. Busqué 3 notas reales (Infobae, Depor y RPP). Sin logos cargados van las iniciales del medio.'}
+const SECS={
+ navbar:['Navbar',[
+  ["navbar-1-capsula", "Cápsula con dorsal", "Cápsula flotante centrada, con el 5 en un círculo, los links con una píldora que se desliza hasta la sección activa y Contacto destacado.", ["Se esconde al bajar y vuelve al subir.", "Mobile: el menú es una hoja que sube desde abajo."], 0, "O1 y C1"],
+  ["navbar-2-escudo", "Escudo al centro", "Barra a todo el ancho con el escudo de la U y el nombre al centro, y los links a los lados.", ["Transparente sobre el hero y oscura al bajar.", "Mobile: cajón lateral con el 5 gigante de fondo."], 1, "O2 y C2"],
+  ["navbar-3-riel", "Riel lateral", "Riel vertical fijo a la izquierda con un índice numerado. El nombre de cada sección aparece al pasar el mouse.", ["Corre todo el contenido 84 px, incluido tu hero.", "Mobile: cabecera mínima arriba y barra de secciones abajo, tipo app. No tiene menú que abrir."], 0, "O3 y C3"],
+  ["navbar-4-zocalo", "Zócalo de partido", "Una franja arriba con el último resultado, el próximo partido y la temporada corriendo; debajo, la barra con el 5 y el nombre.", ["Al bajar, la franja se esconde.", "Los partidos salen del panel /admin."], 0, "O4 y C4"],
+  ["navbar-5-indice", "Índice a pantalla completa", "Barra mínima con MENÚ, que abre a pantalla completa con los links gigantes y tu retrato.", ["Ya tiene componente en React."], 0, "O5, C5 y azul"],
+  ["navbar-6-isla", "Cápsula e isla", "Arriba, una cápsula con el escudo, el nombre y los links. Al pasar el hero aparece abajo una isla con el dorsal, la sección actual y MENÚ.", ["El anillo del dorsal marca cuánto falta para terminar la página.", "En mobile funciona igual, a mano del pulgar."], 0, "O6"],
+  ["navbar-7-pestanas", "Barra con pestañas", "Barra compacta con una línea que se desliza bajo la sección activa.", ["Mobile sin hamburguesa: las secciones quedan a la vista en una fila de pestañas."], 0, "O7"],
+  ["navbar-8-pizarra", "Pizarra táctica", "Sin barra: dos fichas en las esquinas. PIZARRA abre una cancha donde cada sección es un jugador en su posición.", ["La sección activa lleva tu dorsal.", "En mobile la cancha se pone vertical."], 0, "O8"],
+  ["navbar-10-cajon", "Cajón con partido", "Barra con el dorsal y un botón cuadrado que abre un cajón desde la derecha con las secciones y el próximo partido.", ["Botones directos a Instagram y Transfermarkt.", "Ya tiene componente en React."], 0, "C6"],
+  ["navbar-11-burbuja", "Botón flotante", "Sin barra: tus iniciales y una píldora MENÚ. Al tocarla, un círculo crece hasta cubrir la pantalla.", ["La foto del menú cambia según el link.", "En mobile el botón va abajo al centro."], 0, "C7"],
+  ["navbar-12-clasica", "Barra clásica", "La barra del starter: iniciales con el bastón vino, links con píldora en la sección activa y Contacto con contorno.", ["Toma fondo al bajar.", "Mobile: menú a pantalla completa con las secciones numeradas."], 0, "Starter"],
+  ["navbar-13-desplegable", "Menú desplegable", "Solo MENÚ a la izquierda y Contacto a la derecha. El panel baja desde la barra con las secciones en dos columnas.", ["Deja el hero casi limpio.", "Viene de tu portfolio; el botón a la otra página pasó a ser Contacto."], 0, "P original"],
+  ["navbar-14-editor", "Editor", "La barra imita un editor de código: ruta de la sección a la izquierda, secciones como pestañas y una línea de progreso.", ["Mobile: explorador de archivos con las secciones.", "Viene de tu portfolio, así que habla más de desarrollo que de fútbol."], 0, "P-A"],
+  ["navbar-15-editorial", "Índice editorial", "Nombre completo a la izquierda, índice numerado con un subrayado que viaja a la sección activa y Contacto destacado.", ["Se esconde al bajar y vuelve al subir.", "Viene de tu portfolio; el botón a la otra página pasó a ser Contacto."], 0, "P-B"]]],
+ matchbox:['Partidos',[
+  ['matchbox-1-zocalo','Zócalo de TV','Una barra al pie del hero con el último resultado y el próximo partido.',['Deja limpio el costado del hero.']],
+  ['matchbox-3-tickets','Dos entradas','Los dos partidos como entradas de cancha: la usada, oscura; la próxima, en crema.',['Mobile: lado a lado abajo.']],
+  ['matchbox-4-pildora','Píldora','Una píldora con el próximo partido, que al tocarla abre los dos.',['Es la que menos espacio ocupa.']],
+  ['matchbox-6-filas','Tarjeta en filas','Tarjeta de vidrio con una fila por partido, en el lugar de la MatchBox actual.',['El cambio más chico respecto de lo que tienes.']]]],
+ stats:['Estadísticas',[
+  ['stats-8-grilla','Grilla','Una tarjeta grande con tu recorte y los 49 partidos, cinco tarjetas con el resto y abajo el perfil y los atributos en radar.',['Los números cuentan hacia arriba al aparecer.'],1],
+  ['stats-1-marcador','Marcador','Los 49 partidos en un bloque gigante, el resto en un tablero, y al pie la ficha con radar y barras.'],
+  ['stats-3-radar','Radar central','Los 6 atributos en un radar con la media al centro, rodeado por los números de la temporada.'],
+  ['stats-4-dossier','Dossier','Estilo revista: la temporada en una grilla tipográfica y los atributos en un ranking.',['Es la evolución del dossier que usás hoy.']],
+  ['stats-5-odometro','Odómetro','La sección queda fija y cada tramo de scroll cambia de número, con dígitos que giran.',['Probalo con scroll en Abrir completo.']]]],
+ clubes:['Clubes',[
+  ['clubes-8-recorrido','Recorrido','Del club actual al debut sobre una línea, con una tarjeta alta por club. Universitario va primero, con sus 3 títulos.',['Se recorre con flechas o deslizando.'],1],
+  ['clubes-2-grilla','Grilla de escudos','Una baldosa por club con el escudo grande de fondo y una final con los totales.'],
+  ['clubes-5-pasaporte','Pasaporte','Tu ficha como hoja de datos y un sello por club, del debut a la U.',['Los sellos se estampan uno por uno.']],
+  ['clubes-6-estante','Estante','Cada club es una caja con los colores de su camiseta; la elegida sale y gira en 3D.'],
+  ['clubes-7-color','Color de club','Cada club ocupa la pantalla con su color, el nombre enorme y el escudo al centro.']]],
+ videos:['Videos',[
+  ['videos-4-paneles','Paneles','Los 3 videos como paneles altos: el activo se abre a color y los otros quedan en gris.',['Mobile: se abren hacia abajo, como acordeón.'],1],
+  ['videos-1-programa','Programa','El video elegido grande y al costado la lista con los demás.'],
+  ['videos-2-stories','Stories','Los reels como historias de Instagram, con barras de avance.'],
+  ['videos-3-temporadas','Temporadas',"Una columna por video, con el año gigante arriba.",['Tienes dos de 2025 y uno de 2023.']]]],
+ galeria:['Galería',[
+  ['galeria-1-mosaico','Mosaico con pestañas','Grilla con fotos grandes y pestañas por camiseta. Cada foto se abre a pantalla completa.',[],1],
+  ['galeria-2-carriles','Carriles','Dos filas de fotos que corren solas en sentidos opuestos.',['Funciona bien con pocas fotos.']],
+  ['galeria-3-album','Álbum editorial','Una foto destacada y cuatro al costado, que pasan de a cinco.'],
+  ['galeria-4-hoja','Hoja de contactos','Un visor grande con la foto sin recortes y una tira de película al costado.',['Muestra enteras las verticales y las horizontales.']]]],
+ prensa:['Prensa',[
+  ['prensa-5-zocalo','Zócalo','Cada nota como gráfico de TV: foto de fondo, titular y un dato. Debajo, un canal por medio.',[],1],
+  ['prensa-1-titulares','Titulares','Lista limpia con medio, fecha y titular grande.'],
+  ['prensa-2-recortes','Recortes','Cada nota como un recorte de diario pegado con cinta.'],
+  ['prensa-3-destacada','Nota destacada','La nota de Infobae grande con foto de fondo y las otras dos al costado.'],
+  ['prensa-4-publicaron','Lo publicaron','Una franja con los medios y debajo los titulares como citas.']]],
+ contacto:['Contacto',[
+  ['contacto-1-directorio','Directorio','Un renglón por contacto: Moon Sports Group, LED Sports e Instagram, con para qué escribirle a cada uno.',['La más clara para un club o una marca.'],1],
+  ['contacto-2-cierre','Cierre con foto','Media pantalla con la foto del festejo en el vestuario y del otro lado las dos agencias.'],
+  ['contacto-3-motivo','¿Para qué escribís?','El visitante elige club, marca o prensa y ve a quién escribirle.'],
+  ['contacto-4-tarjetas','Tarjetas grandes','Cuatro tarjetas en 2x2 con el logo de fondo.',['La más parecida a la de hoy.']]]],
+ footer:['Footer',[
+  ["footer-3-firma", "Firma", "DI BENEDETTO gigante a todo el ancho, con el escudo, los links y Volver arriba.", ["Ya tiene componente en React."], 1, "N3, C3, A3 y O3"],
+  ["footer-1-pulido", "Pulido", "Una sola línea con redes, derechos y crédito.", ["Ya tiene componente en React."], 0, "N1, C1, A1 y O1"],
+  ["footer-2-navegacion", "Con navegación", "Columnas con secciones, contactos y redes.", [], 0, "N2, C2, A2 y O2"],
+  ["footer-4-escudos", "Escudos", "Una franja con los escudos de todos tus clubes.", ["En gris, con Universitario a color."], 0, "N4, C4, A4 y O4"],
+  ["footer-5-dorsal", "Dorsal", "Escudo, apellido y bio corta, columnas de secciones, contacto y redes, con el 5 calado gigante de fondo.", [], 0, "C5 y A5"],
+  ["footer-6-partido", "Fixture", "Arriba, el último resultado y el próximo partido. Debajo, logo, secciones y redes.", ["Los partidos salen del panel /admin.", "Repite información si ya eliges Partidos en el hero."], 0, "C6 y A6"],
+  ["footer-7-clasico", "Clásico", "El del starter: el mismo logo del navbar, derechos al centro, y Volver arriba junto al crédito.", ["El más corto de todos."], 0, "Clásico 1"],
+  ["footer-8-fila", "Fila de links", "Logo, secciones y redes en una sola fila, y abajo los derechos.", [], 0, "Clásico 2"],
+  ["footer-9-contorno", "Firma en contorno", "Una fila simple y DI BENEDETTO 5 gigante, solo en contorno y cortado por el borde de la página.", ["Más liviana que la Firma llena."], 0, "Clásico 3"],
+  ["footer-10-tunel", "Túnel", "Subes por la manga del túnel: tu recorte aparece en un arco vino junto a los links, las redes y el contacto.", ["En la landing, el recorte sube siguiendo el scroll. Aquí se anima al abrir."], 0, "Portfolio A"],
+  ["footer-11-colofon", "Colofón", "Todo centrado y sobrio, como la última página de un libro.", ["Los links se subrayan desde el centro."], 0, "Portfolio B"],
+  ["footer-12-linea", "Línea de fondo", "El último tramo de la cancha: tu escudo en la medialuna, los links en el área y las redes en el área chica, junto al arco.", ["Las líneas se pintan al aparecer."], 0, "Portfolio C"]]]
+}
+{
+const $=i=>document.getElementById(i),ORDER=Object.keys(SECS),KEY='diBenedettoComparador'
+let sec='navbar',cur={},pick={}
+try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');if(SECS[v.sec])sec=v.sec;cur=v.cur||{};for(const k in v.pick||{})if(SECS[k]&&SECS[k][1].some(o=>o[0]===v.pick[k]))pick[k]=v.pick[k]}catch(e){}
+const ELEGIDO={"navbar": "navbar-10-cajon", "matchbox": "matchbox-4-pildora", "stats": "stats-1-marcador", "clubes": "clubes-2-grilla", "videos": "videos-4-paneles", "galeria": "galeria-1-mosaico", "prensa": "prensa-3-destacada", "contacto": "contacto-1-directorio", "footer": "footer-7-clasico"}
+let v2;try{v2=localStorage.getItem(KEY+'V2');localStorage.setItem(KEY+'V2',1)}catch(e){}
+if(!v2){Object.assign(pick,ELEGIDO);}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({sec,cur,pick}))}catch(e){}}
+const label=k=>{const i=SECS[k][1].findIndex(o=>o[0]===pick[k]);return i<0?'':(i+1)+'. '+SECS[k][1][i][1]}
+ORDER.forEach(k=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=SECS[k][0];b.onclick=()=>pickSec(k);$('secs').appendChild(b)})
+function marks(){[...$('secs').children].forEach((b,j)=>{b.setAttribute('aria-selected',ORDER[j]===sec);b.classList.toggle('ok',!!pick[ORDER[j]])})
+ const o=SECS[sec][1],on=pick[sec]===o[cur[sec]][0]
+ ;[...$('tabs').children].forEach((b,j)=>b.classList.toggle('ok',pick[sec]===o[j][0]))
+ $('pick').hidden=sec==='hero';$('pick').setAttribute('aria-pressed',on);$('pick').textContent=on?'Elegida (toca para quitar)':'Elegir esta opción'
+ $('selL').innerHTML=ORDER.map(k=>`<li>${SECS[k][0]}<br><b>${label(k)||'Sin elegir'}</b></li>`).join('')
+ $('ta').value=ORDER.map(k=>SECS[k][0]+': '+(label(k)||'sin elegir')).join('\n')}
+function pickSec(k){sec=k;const L=SECS[k][1];$('h1s').textContent=SECS[k][0];$('cnt').textContent=L.length+(L.length>1?' opciones':' opción')
+ $('stage').classList.toggle('three',k==='navbar'||k==='matchbox');$('moL').textContent=k==='navbar'?'Menú abierto':'Al tocar';$('note').innerHTML=NOTE[k]||NOTE._
+ $('tabs').innerHTML='';L.forEach((o,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');if(o[4])b.className='rec';b.innerHTML='<b>'+(i+1)+'</b>'+o[1];b.onclick=()=>sel(i);$('tabs').appendChild(b)})
+ sel(Math.min(cur[k]||0,L.length-1))}
+function sel(i){cur[sec]=i;save();const [f,t,d,l]=SECS[sec][1][i]
+ ;[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i))
+ $('fd').src=$('fm').src=$('openD').href=f+'.html';$('fo').src=(sec==='navbar'||sec==='matchbox')?f+'.html#open':'about:blank'
+ $('iNum').textContent=SECS[sec][0]+', opción '+(i+1)+(SECS[sec][1][i][5]?' (catálogo: '+SECS[sec][1][i][5]+')':'');$('iTitle').textContent=t;$('iDesc').textContent=d;$('iList').innerHTML=(l||[]).map(x=>'<li>'+x+'</li>').join('');marks();fit()}
+$('pick').onclick=()=>{const f=SECS[sec][1][cur[sec]][0];if(pick[sec]===f)delete pick[sec];else pick[sec]=f;save();marks()}
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('ta').value);b.textContent='Copiado'}catch(e){$('ta').style.display='block';$('ta').select();b.textContent='Copia el texto de abajo'}setTimeout(()=>b.textContent='Copiar mi selección',2500)}
+function fit(){[['fd',1440],['fm',390],['fo',390]].forEach(([f,w])=>{const c=$(f).parentElement.clientWidth;if(c)$(f).style.transform='scale('+(c/w)+')'})}
+const ro=new ResizeObserver(fit);ro.observe($('stage'));pickSec(sec)
+}
+</script>
+</body></html>

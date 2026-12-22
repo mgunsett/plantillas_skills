@@ -95,3 +95,20 @@ Versiones del kit neón pasadas a la paleta oscura (marrón y dorado). Fuentes e
 | O2 | Con navegación | Alternativa | [html](previews/oscuro-2-navegacion.html) · ![](previews/oscuro-2-navegacion.jpg) |
 | O3 | Firma | Alternativa | [html](previews/oscuro-3-firma.html) · ![](previews/oscuro-3-firma.jpg) |
 | O4 | Escudos | Alternativa | [html](previews/oscuro-4-escudos.html) · ![](previews/oscuro-4-escudos.jpg) |
+
+## Kit granate (Matías Di Benedetto)
+
+Carbón, arena y vino, con Bebas Neue y Barlow. Sale de [`kits/granate`](../../kits/granate/), que tiene también los demás modelos en esta paleta.
+
+| # | Modelo | Estado | Preview |
+|---|---|---|---|
+| G5 | Dorsal | Alternativa | [html](previews/granate-5-dorsal.html) · ![](previews/granate-5-dorsal.jpg) |
+| G6 | Fixture | Alternativa | [html](previews/granate-6-partido.html) · ![](previews/granate-6-partido.jpg) |
+| G7 | **Clásico** | ✅ Aplicado en Matías Di Benedetto | [html](previews/granate-7-clasico.html) · ![](previews/granate-7-clasico.jpg) |
+| G8 | Fila de links | Alternativa | [html](previews/granate-8-fila.html) · ![](previews/granate-8-fila.jpg) |
+| G9 | Firma en contorno | Alternativa | [html](previews/granate-9-contorno.html) · ![](previews/granate-9-contorno.jpg) |
+| G10 | Túnel | Alternativa | [html](previews/granate-10-tunel.html) · ![](previews/granate-10-tunel.jpg) |
+| G11 | Colofón | Alternativa | [html](previews/granate-11-colofon.html) · ![](previews/granate-11-colofon.jpg) |
+| G12 | Línea de fondo | Alternativa | [html](previews/granate-12-linea.html) · ![](previews/granate-12-linea.jpg) |
+
+- **React:** [`react/FooterClasico.jsx`](react/FooterClasico.jsx): `initials`, `shortName` y el logo `@assets/logo_sport.webp` para el crédito. Necesita los archivos de [`_comun/granate`](../_comun/granate/).

@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footer · Clásico</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.lgo{display:inline-flex;align-items:center;gap:10px;font:400 36px/1 var(--disp);letter-spacing:.06em;color:var(--ink);text-decoration:none}.lgo:before{content:"";width:5px;height:26px;background:var(--acc);transform:skewX(-12deg)}.lgo i{font-style:normal;color:var(--acc2)}
+.cp{font-size:15px;font-weight:500;color:var(--gray)}
+.tp{display:inline-flex;align-items:center;gap:8px;padding:11px 15px 11px 17px;border:1px solid #ffffff40;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink);transition:border-color .2s,transform .16s var(--ease)}.tp:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.tp:hover{border-color:var(--acc2)}}
+footer{background:var(--deep);border-top:1px solid var(--line);padding:60px 40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}.r{display:flex;justify-content:flex-end;align-items:center;gap:20px}
+@media (max-width:760px){footer{grid-template-columns:1fr;justify-items:center;text-align:center;padding:42px 20px}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+</style></head><body>
+<div class="pre">· fin de contacto ·</div>
+<footer><a class="lgo" href="#hero" data-top aria-label="{{full}}, ir al inicio"><span>{{initials}}<i>_</i></span></a><p class="cp">© {{year}} {{full}}. Todos los derechos reservados.</p><div class="r"><button class="tp" data-top>Volver arriba <span aria-hidden="true">↑</span></button><span id="dev"></span></div></footer>
+<script src="player.js"></script><script src="kit.js"></script><script src="bind.js"></script><script>
+const $=i=>document.getElementById(i)
+$('dev').outerHTML=DEV
+document.querySelectorAll('[data-top]').forEach(b=>b.onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})})
+</script>
+</body></html>
